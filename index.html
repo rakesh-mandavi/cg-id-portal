@@ -16,6 +16,7 @@
   <!-- Export & QR Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
@@ -141,7 +142,7 @@
       <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
           <h1 class="text-base sm:text-xl font-extrabold leading-tight">शासकीय कर्मचारी परिचय पत्र पोर्टल</h1>
-          <p class="text-[11px] sm:text-xs text-amber-300 font-semibold mt-0.5">छत्तीसगढ़ शासन (वित्त विभाग) • कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा</p>
+          <p class="text-[11px] sm:text-xs text-amber-300 font-semibold mt-0.5">छत्तीसगढ़ शासन (वित्त विभाग) • कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</p>
         </div>
         <span id="gw-cloud-status-pill" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10.5px] font-extrabold text-amber-200 shrink-0">
           🔄 क्लाउड कनेक्ट हो रहा है...
@@ -251,7 +252,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">पदस्थापना स्थल (Posting) <span class="text-rose-600">*</span></label>
-                <input id="pub-posting" type="text" required value="कार्यालय जिला कोषालय अधिकारी, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
+                <input id="pub-posting" type="text" required value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
@@ -474,7 +475,7 @@
 
         <div class="relative z-10 space-y-1.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-[10.5px] font-bold text-amber-300 shadow-sm">
-            <span>🏛️ कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</span>
+            <span>🏛️ कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</span>
           </div>
           <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">📋 कर्मचारी आवेदन अनुमोदन डैशबोर्ड</h2>
           <p class="text-xs text-indigo-100/90">
@@ -666,12 +667,12 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-0.5">कार्यालय का नाम</label>
-            <input id="inp-office-title" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
+            <input id="inp-office-title" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
               class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-0.5">वापसी पता (पिछले भाग की नीली पट्टी हेतु)</label>
-            <input id="inp-return-address" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
+            <input id="inp-return-address" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
               class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -782,7 +783,7 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-0.5">पदस्थापना स्थल</label>
-                <input id="inp-posting" type="text" value="कार्यालय जिला कोषालय अधिकारी, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
+                <input id="inp-posting" type="text" value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)"
                   class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
@@ -790,7 +791,7 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-0.5">स्थायी निवास पता</label>
               <textarea id="inp-address" rows="2"
-                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">वार्ड क्र. 05, मेन रोड, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</textarea>
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</textarea>
             </div>
           </div>
         </div>
@@ -1042,6 +1043,7 @@ DAKSHIN BASTAR DANTEWADA</textarea>
             <label for="inp-qr-mode" class="text-[11px] font-extrabold text-indigo-900">📊 पिछले भाग का कोड प्रकार</label>
             <select id="inp-qr-mode" onchange="renderScannableCode()" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-[11px] font-bold">
               <option value="text" selected>📝 QR कोड (सीधा टेक्स्ट विवरण)</option>
+              <option value="compact">⚡ QR कोड (संक्षिप्त English — फास्ट स्कैन)</option>
               <option value="barcode">📊 बारकोड (Emp. Code — सैंपल फ़ॉर्मेट)</option>
             </select>
           </div>
@@ -1073,7 +1075,7 @@ DAKSHIN BASTAR DANTEWADA</textarea>
                     <div class="min-w-0">
                       <div id="disp-govt-title" class="text-[13.5px] font-extrabold text-amber-300 leading-[1.35]">छत्तीसगढ़ शासन (वित्त विभाग)</div>
                       <div id="disp-govt-title-en" class="text-[8.4px] font-extrabold text-white tracking-wide leading-[1.35] whitespace-nowrap">GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)</div>
-                      <div id="disp-office-title" class="text-[9px] font-semibold text-amber-100 leading-[1.35]">कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</div>
+                      <div id="disp-office-title" class="text-[8.6px] font-semibold text-amber-100 leading-[1.3]">कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</div>
                     </div>
                   </div>
                   <div class="shrink-0 flex flex-col items-end justify-center gap-1">
@@ -1147,9 +1149,9 @@ DAKSHIN BASTAR DANTEWADA</textarea>
                           <div class="font-extrabold text-amber-700">सेवानिवृत्ति तक</div>
                         </div>
                       </div>
-                      <div class="pt-0.5 border-t border-slate-100 text-[9px] leading-[1.35]">
+                      <div class="pt-0.5 border-t border-slate-100 text-[8.6px] leading-[1.3]">
                         <span class="font-semibold text-slate-500">पदस्थापना:</span>
-                        <strong id="disp-posting" class="text-slate-900 ml-0.5">कार्यालय जिला कोषालय अधिकारी, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</strong>
+                        <strong id="disp-posting" class="text-slate-900 ml-0.5">कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</strong>
                       </div>
                     </div>
                   </div>
@@ -1224,7 +1226,7 @@ DAKSHIN BASTAR DANTEWADA</div>
                     </div>
                     <div>
                       <div class="font-semibold text-slate-600">स्थायी निवास पता (Permanent Address):</div>
-                      <div id="disp-address" class="font-extrabold text-slate-950 mt-0.5 text-[9.3px] leading-snug">वार्ड क्र. 05, मेन रोड, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</div>
+                      <div id="disp-address" class="font-extrabold text-slate-950 mt-0.5 text-[9.3px] leading-snug">वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</div>
                     </div>
                   </div>
 
@@ -1244,9 +1246,9 @@ DAKSHIN BASTAR DANTEWADA</div>
                 </div>
 
                 <!-- निचली गहरी नीली वापसी पता पट्टी -->
-                <div id="card-back-footer" class="relative z-10 px-3.5 py-1.5 flex items-center justify-between gap-2 text-[8.3px] leading-[1.25] shrink-0" style="background: #1e3a8a;">
+                <div id="card-back-footer" class="relative z-10 px-3.5 py-1.5 flex items-center justify-between gap-2 text-[8px] leading-[1.25] shrink-0" style="background: #1e3a8a;">
                   <span class="font-extrabold text-amber-300 shrink-0">वापसी पता:</span>
-                  <span id="disp-return-address" class="font-bold text-white text-right">कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</span>
+                  <span id="disp-return-address" class="font-bold text-white text-right">कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</span>
                 </div>
               </div>
             </div>
@@ -1680,45 +1682,81 @@ DAKSHIN BASTAR DANTEWADA</div>
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // यदि आप इस फ़ाइल को Netlify / GitHub Pages पर होस्ट कर रहे हैं, तो नीचे अपना firebaseConfig पेस्ट कर सकते हैं:
-    const CUSTOM_FIREBASE_CONFIG = null;
+    // छत्तीसगढ़ शासन परिचय पत्र पोर्टल — आधिकारिक Firebase कॉन्फ़िगरेशन (cg-govt-id)
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDnpkiyqCPaeymZcRpm1IoJDLSP2-JKzqU",
+      authDomain: "cg-govt-id.firebaseapp.com",
+      projectId: "cg-govt-id",
+      storageBucket: "cg-govt-id.firebasestorage.app",
+      messagingSenderId: "389721484293",
+      appId: "1:389721484293:web:6abbb8683f2152f416806c",
+      measurementId: "G-5FTGBCEFWW"
+    };
+    const STORAGE_KEY_SAVED_FB_CONFIG = 'cg_id_portal_firebase_config_v1';
 
     let fbApp = null;
     let fbAuth = null;
     let fbDb = null;
     let fbUser = null;
+    let firestoreConnected = false;
     let unsubApps = null;
     let unsubSettings = null;
-    let activeAppId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'cg-emp-id-portal';
+    let activeAppId = 'cg-emp-id-portal';
+    let lastCloudState = { initialized: false, connected: false, detail: 'क्लाउड कनेक्ट हो रहा है...' };
+
+    function reportCloudStatus(connected, detail) {
+      lastCloudState = { initialized: true, connected: Boolean(connected), detail: detail || '' };
+      if (typeof window.updateCloudStatusUI === 'function') {
+        window.updateCloudStatusUI(lastCloudState.connected, lastCloudState.detail);
+      }
+    }
 
     function resolveFirebaseConfig(overrideConfig) {
       if (overrideConfig && typeof overrideConfig === 'object' && overrideConfig.apiKey && overrideConfig.projectId) {
-        return overrideConfig;
+        return { config: overrideConfig, source: 'override' };
+      }
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY_SAVED_FB_CONFIG);
+        if (savedRaw) {
+          const parsedSaved = JSON.parse(savedRaw);
+          if (parsedSaved && parsedSaved.apiKey && parsedSaved.projectId) {
+            return { config: parsedSaved, source: 'saved' };
+          }
+        }
+      } catch (e) {}
+      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+        return { config: CUSTOM_FIREBASE_CONFIG, source: 'custom' };
       }
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
         try {
           const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, source: 'sandbox' };
+          }
         } catch (e) {}
       }
-      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
-        return CUSTOM_FIREBASE_CONFIG;
-      }
-      return null;
+      return { config: null, source: 'none' };
     }
 
     async function connectCloudDatabase(overrideConfig = null) {
-      const config = resolveFirebaseConfig(overrideConfig);
+      const resolved = resolveFirebaseConfig(overrideConfig);
+      const config = resolved.config;
       if (!config) {
-        if (typeof window.updateCloudStatusUI === 'function') {
-          window.updateCloudStatusUI(false, 'क्लाउड कॉन्फ़िगरेशन उपलब्ध नहीं (लोकल मोड सक्रिय)');
-        }
+        reportCloudStatus(false, 'क्लाउड कॉन्फ़िगरेशन उपलब्ध नहीं (लोकल मोड सक्रिय)');
         return false;
       }
+
+      // GitHub Pages व प्रीव्यू दोनों पर एक ही Firestore पाथ रखने हेतु
+      activeAppId = (resolved.source === 'sandbox' && typeof __app_id !== 'undefined' && __app_id)
+        ? __app_id
+        : 'cg-emp-id-portal';
 
       try {
         if (unsubApps) { unsubApps(); unsubApps = null; }
         if (unsubSettings) { unsubSettings(); unsubSettings = null; }
+        firestoreConnected = false;
+        fbUser = null;
+
         for (const existing of getApps()) {
           await deleteApp(existing);
         }
@@ -1727,18 +1765,23 @@ DAKSHIN BASTAR DANTEWADA</div>
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(fbAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(fbAuth);
+        let authWarning = '';
+        try {
+          if (resolved.source === 'sandbox' && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(fbAuth, __initial_auth_token);
+          } else {
+            await signInAnonymously(fbAuth);
+          }
+          fbUser = fbAuth.currentUser;
+        } catch (authErr) {
+          authWarning = authErr && authErr.code ? authErr.code : (authErr.message || 'auth-error');
         }
 
-        fbUser = fbAuth.currentUser;
-        if (!fbUser) return false;
-
-        // 1. रीयल-टाइम आवेदन सूची सिंक (Strict Public Collection Path — No compound queries)
+        // 1. रीयल-टाइम आवेदन सूची सिंक (Public Collection Path)
         const appsColRef = collection(fbDb, 'artifacts', activeAppId, 'public', 'data', 'id_applications');
         unsubApps = onSnapshot(appsColRef, (snapshot) => {
+          firestoreConnected = true;
+          reportCloudStatus(true, `प्रोजेक्ट: ${config.projectId} (लाइव सिंक सक्रिय)`);
           const list = [];
           snapshot.forEach((docSnap) => {
             list.push({ ...docSnap.data(), id: docSnap.id });
@@ -1748,9 +1791,11 @@ DAKSHIN BASTAR DANTEWADA</div>
             window.onCloudApplicationsUpdated(list);
           }
         }, (err) => {
-          if (typeof window.updateCloudStatusUI === 'function') {
-            window.updateCloudStatusUI(false, 'क्लाउड रीड त्रुटि: ' + (err.message || 'Permission denied'));
-          }
+          firestoreConnected = false;
+          const hint = authWarning
+            ? `Auth त्रुटि (${authWarning}) — Firebase Console में Anonymous Auth व Authorized Domain चालू करें`
+            : `Firestore नियम त्रुटि (${err.code || err.message || 'permission-denied'}) — Rules पब्लिश करें`;
+          reportCloudStatus(false, hint);
         });
 
         // 2. रीयल-टाइम पोर्टल सेटिंग्स (ID क्रमांक, लोगो व एडमिन क्रेडेंशियल्स)
@@ -1762,25 +1807,28 @@ DAKSHIN BASTAR DANTEWADA</div>
           }
         }, (err) => {});
 
-        if (typeof window.updateCloudStatusUI === 'function') {
-          window.updateCloudStatusUI(true, `प्रोजेक्ट: ${config.projectId}`);
+        if (fbUser) {
+          reportCloudStatus(true, `प्रोजेक्ट: ${config.projectId} (लाइव सिंक सक्रिय)`);
+        }
+        if (overrideConfig && overrideConfig.apiKey && overrideConfig.projectId) {
+          try { localStorage.setItem(STORAGE_KEY_SAVED_FB_CONFIG, JSON.stringify(overrideConfig)); } catch (e) {}
         }
         return true;
       } catch (err) {
         fbDb = null;
         fbUser = null;
-        if (typeof window.updateCloudStatusUI === 'function') {
-          window.updateCloudStatusUI(false, 'कनेक्शन विफल: ' + (err.message || 'Error'));
-        }
+        firestoreConnected = false;
+        reportCloudStatus(false, 'कनेक्शन विफल: ' + (err.message || 'Error'));
         return false;
       }
     }
 
     window.CloudBridge = {
-      isConnected: () => Boolean(fbDb && fbUser),
+      isConnected: () => Boolean(fbDb && (firestoreConnected || fbUser)),
+      getStatus: () => ({ ...lastCloudState }),
       connect: connectCloudDatabase,
       async addApplication(appPayload) {
-        if (!fbDb || !fbUser) return null;
+        if (!fbDb || (!firestoreConnected && !fbUser)) return null;
         const cleanPayload = { ...appPayload };
         delete cleanPayload.id;
         const colRef = collection(fbDb, 'artifacts', activeAppId, 'public', 'data', 'id_applications');
@@ -1788,19 +1836,19 @@ DAKSHIN BASTAR DANTEWADA</div>
         return createdRef.id;
       },
       async updateApplication(docId, patchObj) {
-        if (!fbDb || !fbUser || !docId) return false;
+        if (!fbDb || (!firestoreConnected && !fbUser) || !docId) return false;
         const docRef = doc(fbDb, 'artifacts', activeAppId, 'public', 'data', 'id_applications', docId);
         await updateDoc(docRef, patchObj);
         return true;
       },
       async deleteApplication(docId) {
-        if (!fbDb || !fbUser || !docId) return false;
+        if (!fbDb || (!firestoreConnected && !fbUser) || !docId) return false;
         const docRef = doc(fbDb, 'artifacts', activeAppId, 'public', 'data', 'id_applications', docId);
         await deleteDoc(docRef);
         return true;
       },
       async saveSettings(settingsPatch) {
-        if (!fbDb || !fbUser) return false;
+        if (!fbDb || (!firestoreConnected && !fbUser)) return false;
         const settingsDocRef = doc(fbDb, 'artifacts', activeAppId, 'public', 'data', 'portal_settings', 'main_config');
         await setDoc(settingsDocRef, settingsPatch, { merge: true });
         return true;
@@ -2903,7 +2951,7 @@ DAKSHIN BASTAR DANTEWADA</div>
       const slipText = [
         '====================================================',
         'शासकीय कर्मचारी परिचय पत्र पोर्टल — ADMIN RECOVERY SLIP',
-        'कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)',
+        'कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)',
         '====================================================',
         `Admin ID        : ${adminId}`,
         `Password        : ${password}`,
@@ -3363,6 +3411,10 @@ DAKSHIN BASTAR DANTEWADA</div>
       document.getElementById('inp-father').value = app.father || '';
       document.getElementById('inp-posting').value = app.posting || '';
       document.getElementById('inp-address').value = app.address || '';
+      const inpPhoto = document.getElementById('inp-photo');
+      const inpSign = document.getElementById('inp-sign');
+      if (inpPhoto) inpPhoto.value = '';
+      if (inpSign) inpSign.value = '';
 
       document.getElementById('disp-photo').src = app.photoDataUrl || DEFAULT_AVATAR_SVG;
       const signImg = document.getElementById('disp-sign');
@@ -3464,9 +3516,14 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     async function openFinalApprovalModal() {
-      showToast('🪪 फाइनल कार्ड प्रीव्यू तैयार हो रहा है...');
-      syncCardFromEditor();
-      await captureBothCards();
+      try {
+        showToast('🪪 फाइनल कार्ड प्रीव्यू तैयार हो रहा है...');
+        syncCardFromEditor();
+        await captureBothCards();
+      } catch (e) {
+        showToast('❌ फाइनल कार्ड प्रीव्यू तैयार करने में त्रुटि आई।');
+        return;
+      }
 
       document.getElementById('final-front-img').src = cachedFrontDataUrl;
       document.getElementById('final-back-img').src = cachedBackDataUrl;
@@ -3475,9 +3532,12 @@ DAKSHIN BASTAR DANTEWADA</div>
       if (directFront) directFront.src = cachedFrontDataUrl;
       if (directBack) directBack.src = cachedBackDataUrl;
 
-      const app = activeProcessingAppId ? allApplications.find((a) => a.id === activeProcessingAppId) : null;
+      const targetAppId = activeProcessingAppId || activeApprovedAppId;
+      const app = targetAppId ? allApplications.find((a) => a.id === targetAppId) : null;
       const fy = getCurrentFinancialYear();
-      const expectedId = app ? (app.idNo || getNextIdNumberPreview(fy)) : document.getElementById('inp-id-no').value.trim();
+      const expectedId = app
+        ? (document.getElementById('inp-id-no').value.trim() || app.idNo || getNextIdNumberPreview(fy))
+        : document.getElementById('inp-id-no').value.trim();
 
       document.getElementById('final-approval-header').className = 'bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0';
       document.getElementById('final-approval-badge').className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold';
@@ -3514,7 +3574,8 @@ DAKSHIN BASTAR DANTEWADA</div>
 
     async function finalizeApprovalOfActiveApp() {
       const fy = getCurrentFinancialYear();
-      let app = activeProcessingAppId ? allApplications.find((a) => a.id === activeProcessingAppId) : null;
+      const targetAppId = activeProcessingAppId || activeApprovedAppId;
+      let app = targetAppId ? allApplications.find((a) => a.id === targetAppId) : null;
       let generatedId = '';
 
       if (app) {
@@ -3536,10 +3597,11 @@ DAKSHIN BASTAR DANTEWADA</div>
         const signImg = document.getElementById('disp-sign');
         if (signImg && !signImg.classList.contains('hidden') && signImg.src) app.signDataUrl = signImg.src;
 
-        generatedId = app.idNo || allocateNextIdNumber(fy);
+        const editedIdNo = (document.getElementById('inp-id-no')?.value || '').trim();
+        generatedId = app.idNo ? (editedIdNo || app.idNo) : allocateNextIdNumber(fy);
         app.status = 'approved';
         app.idNo = generatedId;
-        app.approvedAt = new Date().toISOString();
+        app.approvedAt = app.approvedAt || new Date().toISOString();
 
         saveLocalFallbackStorage();
         if (window.CloudBridge?.isConnected()) {
@@ -3556,7 +3618,11 @@ DAKSHIN BASTAR DANTEWADA</div>
 
       document.getElementById('inp-id-no').value = generatedId;
       syncCardFromEditor();
-      await captureBothCards();
+      try {
+        await captureBothCards();
+      } catch (e) {
+        showToast('⚠️ कार्ड स्वीकृत हो गया, लेकिन प्रीव्यू छवि बनने में त्रुटि आई।');
+      }
 
       document.getElementById('final-front-img').src = cachedFrontDataUrl;
       document.getElementById('final-back-img').src = cachedBackDataUrl;
@@ -3644,7 +3710,13 @@ DAKSHIN BASTAR DANTEWADA</div>
     // =========================================================================
     // 8. लाइव कार्ड एडिटर, थीम, टिंट्स, लोगो बैकग्राउंड क्लीनर, मुहर एवं QR/बारकोड
     // =========================================================================
+    function invalidateCardCache() {
+      cachedFrontDataUrl = '';
+      cachedBackDataUrl = '';
+    }
+
     function renderAllLogos() {
+      invalidateCardCache();
       const svg = customLogoDataUrl
         ? `<img src="${customLogoDataUrl}" alt="Logo" class="w-full h-full object-contain rounded-full" />`
         : getCGEmblemSVG('w-full h-full');
@@ -3718,6 +3790,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function applyHeaderTheme(idx) {
+      invalidateCardCache();
       const theme = HEADER_THEMES[idx] || HEADER_THEMES[0];
       document.getElementById('card-front-header').style.background = theme.grad;
       document.getElementById('card-back-header').style.background = theme.grad;
@@ -3727,6 +3800,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function applyCustomHeaderTheme() {
+      invalidateCardCache();
       const startColor = document.getElementById('inp-custom-header-start').value || '#9a2a0a';
       const endColor = document.getElementById('inp-custom-header-end').value || '#263987';
       const customGrad = `linear-gradient(90deg, ${startColor} 0%, ${endColor} 100%)`;
@@ -3736,6 +3810,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function applyCustomCardTint(hex) {
+      invalidateCardCache();
       document.getElementById('id-card-front').style.backgroundColor = hex;
       document.getElementById('id-card-back').style.backgroundColor = hex;
       document.getElementById('inp-custom-tint').value = hex;
@@ -3765,6 +3840,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     function toggleSealAdjuster() { toggleCollapsibleBox('seal-adjuster-body', 'btn-toggle-seal-adjuster', renderOfficeSeal); }
 
     function updateLogoAdjustments() {
+      invalidateCardCache();
       const wmSizeVal = document.getElementById('inp-wm-size')?.value || '180';
       const wmOpacityVal = document.getElementById('inp-wm-opacity')?.value || '20';
       ['front-watermark-slot', 'back-watermark-slot'].forEach((slotId) => {
@@ -3804,6 +3880,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function updateBackgroundTextWatermark() {
+      invalidateCardCache();
       const enText = (document.getElementById('inp-bg-text-en')?.value || '').trim();
       const hiText = (document.getElementById('inp-bg-text-hi')?.value || '').trim();
       const sizeVal = Number(document.getElementById('inp-bg-text-size')?.value ?? 10);
@@ -3907,6 +3984,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function clearAuthSignature() {
+      invalidateCardCache();
       const img = document.getElementById('disp-auth-sign');
       img.src = ''; img.classList.add('hidden');
       document.getElementById('inp-auth-sign').value = '';
@@ -3914,6 +3992,7 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function renderOfficeSeal() {
+      invalidateCardCache();
       const show = document.getElementById('chk-show-seal')?.checked !== false;
       const frontSlot = document.getElementById('front-seal-overlay');
       const inlineSlot = document.getElementById('seal-inline-preview');
@@ -3972,6 +4051,7 @@ DAKSHIN BASTAR DANTEWADA</div>
       if (type === 'sign' || type === 'authSign') {
         try {
           const transparentImg = await removeSignatureBackground(file, 600);
+          invalidateCardCache();
           if (type === 'sign') {
             const img = document.getElementById('disp-sign');
             img.src = transparentImg; img.classList.remove('hidden');
@@ -3989,23 +4069,25 @@ DAKSHIN BASTAR DANTEWADA</div>
       const reader = new FileReader();
       reader.onload = async (ev) => {
         if (type === 'photo') {
+          invalidateCardCache();
           document.getElementById('disp-photo').src = ev.target.result;
         } else if (type === 'logo') {
           rawCustomLogoDataUrl = ev.target.result;
-          logoBgRemoveEnabled = document.getElementById('chk-logo-bg-remove')?.checked !== false;
-          logoInnerWhiteEnabled = document.getElementById('chk-logo-inner-white')?.checked === true;
-          if (logoBgRemoveEnabled) {
-            customLogoDataUrl = await removeLogoBackground(rawCustomLogoDataUrl, logoCleanTolerance, logoInnerWhiteEnabled);
-            showToast('✨ लोगो का बैकग्राउंड हटाकर पारदर्शी व सुरक्षित कर दिया गया!');
-          } else {
+          try {
+            if (logoBgRemoveEnabled) {
+              customLogoDataUrl = await removeLogoBackground(rawCustomLogoDataUrl, logoCleanTolerance, logoInnerWhiteEnabled);
+            } else {
+              customLogoDataUrl = rawCustomLogoDataUrl;
+            }
+          } catch (e) {
             customLogoDataUrl = rawCustomLogoDataUrl;
-            showToast('✅ कस्टम आधिकारिक लोगो अपडेट व सुरक्षित हो गया।');
           }
           try { localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO, customLogoDataUrl); } catch (e) {}
           if (window.CloudBridge?.isConnected()) {
             window.CloudBridge.saveSettings({ customLogoDataUrl }).catch(() => {});
           }
           renderAllLogos();
+          showToast(logoBgRemoveEnabled ? '✨ लोगो का बैकग्राउंड हटाकर अपडेट व सुरक्षित कर दिया गया।' : '✅ कस्टम आधिकारिक लोगो अपडेट व सुरक्षित हो गया।');
         }
       };
       reader.readAsDataURL(file);
@@ -4043,8 +4125,8 @@ DAKSHIN BASTAR DANTEWADA</div>
       const fy = getCurrentFinancialYear();
       document.getElementById('inp-govt-title').value = 'छत्तीसगढ़ शासन (वित्त विभाग)';
       document.getElementById('inp-govt-title-en').value = 'GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)';
-      document.getElementById('inp-office-title').value = 'कार्यालय कलेक्टर (कोषालय शाखा), दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
-      document.getElementById('inp-return-address').value = 'कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
+      document.getElementById('inp-office-title').value = 'कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
+      document.getElementById('inp-return-address').value = 'कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
       document.getElementById('inp-name-en').value = 'SHRI RAJENDRA KUMAR';
       document.getElementById('inp-name').value = 'श्री राजेंद्र कुमार';
       document.getElementById('inp-designation').value = 'सहायक ग्रेड-2';
@@ -4057,31 +4139,106 @@ DAKSHIN BASTAR DANTEWADA</div>
       document.getElementById('inp-mobile').value = '9826100001';
       document.getElementById('inp-emergency').value = '9826100002';
       document.getElementById('inp-father').value = 'श्री रामलाल वर्मा';
-      document.getElementById('inp-posting').value = 'कार्यालय जिला कोषालय अधिकारी, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
-      document.getElementById('inp-address').value = 'वार्ड क्र. 05, मेन रोड, दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449';
+      document.getElementById('inp-posting').value = 'कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
+      document.getElementById('inp-address').value = 'वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449';
       document.getElementById('inp-authority').value = 'COLLECTOR\nDAKSHIN BASTAR DANTEWADA';
       document.getElementById('disp-photo').src = DEFAULT_AVATAR_SVG;
       document.getElementById('disp-sign').classList.add('hidden');
       document.getElementById('disp-sign-placeholder').classList.remove('hidden');
+      const inpPhoto = document.getElementById('inp-photo');
+      const inpSign = document.getElementById('inp-sign');
+      if (inpPhoto) inpPhoto.value = '';
+      if (inpSign) inpSign.value = '';
       clearAuthSignature();
       syncCardFromEditor();
     }
 
-    function buildCrispPrintQrDataUrl(qrText, correctLevel) {
-      const tempHolder = document.createElement('div');
-      const qrInstance = new QRCode(tempHolder, { text: qrText, width: 256, height: 256, colorDark: '#000000', colorLight: '#ffffff', correctLevel });
-      const model = qrInstance && qrInstance._oQRCode;
-      if (model && typeof model.getModuleCount === 'function') {
-        const count = model.getModuleCount(), qz = 3, total = count + qz * 2, cell = Math.max(8, Math.floor(640 / total)), sz = total * cell;
-        const canvas = document.createElement('canvas'); canvas.width = sz; canvas.height = sz;
-        const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, sz, sz);
-        ctx.fillStyle = '#000000';
-        for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (model.isDark(r, c)) ctx.fillRect((c + qz) * cell, (r + qz) * cell, cell, cell);
-        return canvas.toDataURL('image/png');
+    function renderQrMatrixToDataUrl(moduleCount, isDarkFn) {
+      const qz = 3;
+      const total = moduleCount + qz * 2;
+      const cell = Math.max(6, Math.floor(640 / total));
+      const sz = total * cell;
+      const canvas = document.createElement('canvas');
+      canvas.width = sz;
+      canvas.height = sz;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sz, sz);
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < moduleCount; r++) {
+        for (let c = 0; c < moduleCount; c++) {
+          if (isDarkFn(r, c)) {
+            ctx.fillRect((c + qz) * cell, (r + qz) * cell, cell, cell);
+          }
+        }
       }
-      const qrCanvas = tempHolder.querySelector('canvas');
-      return qrCanvas ? qrCanvas.toDataURL('image/png') : (tempHolder.querySelector('img')?.src || '');
+      return canvas.toDataURL('image/png');
+    }
+
+    function encodeUtf8Bytes(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return Array.from(new TextEncoder().encode(str));
+      }
+      const utf8 = unescape(encodeURIComponent(str));
+      const bytes = [];
+      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+      return bytes;
+    }
+
+    function buildCrispPrintQrDataUrl(qrText, asciiFallbackText) {
+      const primaryText = (qrText || 'CG GOVT ID').trim();
+      const safeFallback = (asciiFallbackText || 'CG GOVT ID').trim();
+
+      // 1. प्राथमिक इंजन: qrcode-generator (हिंदी UTF-8 + लंबे टेक्स्ट हेतु 100% स्थिर)
+      if (typeof window.qrcode === 'function') {
+        window.qrcode.stringToBytes = encodeUtf8Bytes;
+        const levels = ['M', 'L'];
+        for (const lvl of levels) {
+          try {
+            const qr = window.qrcode(0, lvl);
+            qr.addData(primaryText, 'Byte');
+            qr.make();
+            return renderQrMatrixToDataUrl(qr.getModuleCount(), (r, c) => qr.isDark(r, c));
+          } catch (e) {}
+        }
+        try {
+          const qr = window.qrcode(0, 'L');
+          qr.addData(safeFallback, 'Byte');
+          qr.make();
+          return renderQrMatrixToDataUrl(qr.getModuleCount(), (r, c) => qr.isDark(r, c));
+        } catch (e) {}
+      }
+
+      // 2. द्वितीयक फॉलबैक: qrcodejs (L-लेवल व ASCII सेफ़ फॉलबैक के साथ)
+      if (typeof window.QRCode !== 'undefined') {
+        const candidates = [
+          { text: primaryText, level: window.QRCode.CorrectLevel.L },
+          { text: safeFallback, level: window.QRCode.CorrectLevel.L }
+        ];
+        for (const cand of candidates) {
+          try {
+            const tempHolder = document.createElement('div');
+            const qrInstance = new window.QRCode(tempHolder, {
+              text: cand.text,
+              width: 256,
+              height: 256,
+              colorDark: '#000000',
+              colorLight: '#ffffff',
+              correctLevel: cand.level
+            });
+            const model = qrInstance && qrInstance._oQRCode;
+            if (model && typeof model.getModuleCount === 'function') {
+              return renderQrMatrixToDataUrl(model.getModuleCount(), (r, c) => model.isDark(r, c));
+            }
+            const qrCanvas = tempHolder.querySelector('canvas');
+            if (qrCanvas) return qrCanvas.toDataURL('image/png');
+            const qrImg = tempHolder.querySelector('img');
+            if (qrImg && qrImg.src) return qrImg.src;
+          } catch (e) {}
+        }
+      }
+      return '';
     }
 
     function buildBarcodeSVG(codeText) {
@@ -4098,12 +4255,13 @@ DAKSHIN BASTAR DANTEWADA</div>
     }
 
     function renderScannableCode() {
+      invalidateCardCache();
       const box = document.getElementById('card-qr-box');
       const container = document.getElementById('card-qr-container');
       if (!box) return;
       box.innerHTML = '';
       const mode = document.getElementById('inp-qr-mode')?.value || 'text';
-      const empCode = document.getElementById('inp-emp-code').value.trim();
+      const empCode = (document.getElementById('inp-emp-code')?.value || '').trim();
 
       if (mode === 'barcode') {
         container.className = 'w-[122px] shrink-0 bg-white/95 rounded-lg border border-slate-200 p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';
@@ -4111,29 +4269,33 @@ DAKSHIN BASTAR DANTEWADA</div>
         box.innerHTML = buildBarcodeSVG(empCode || '11024589');
         return;
       }
-      if (typeof QRCode === 'undefined') return;
 
-      container.className = 'shrink-0 bg-white rounded-lg border border-slate-300 p-[2px] shadow-sm flex flex-col items-center justify-center';
+      container.className = 'shrink-0 bg-white rounded-lg border border-slate-300 p-[3px] shadow-sm flex flex-col items-center justify-center';
       box.className = 'flex flex-col items-center justify-center';
 
-      const idNo = document.getElementById('inp-id-no').value.trim();
-      const nameEn = document.getElementById('inp-name-en').value.trim().toUpperCase();
-      const designation = document.getElementById('inp-designation').value.trim();
-      const blood = document.getElementById('inp-blood').value.trim();
-      const mobile = document.getElementById('inp-mobile').value.trim();
-      const dor = document.getElementById('inp-dor').value.trim();
+      const idNo = (document.getElementById('inp-id-no')?.value || '').trim();
+      const nameEn = (document.getElementById('inp-name-en')?.value || '').trim().toUpperCase();
+      const designation = (document.getElementById('inp-designation')?.value || '').trim();
+      const blood = (document.getElementById('inp-blood')?.value || '').trim();
+      const mobile = (document.getElementById('inp-mobile')?.value || '').trim();
+      const dor = (document.getElementById('inp-dor')?.value || '').trim();
 
-      const qrText = `CG GOVT ID\nID: ${idNo}\nName: ${nameEn}\nDesig: ${designation}\nEmp: ${empCode}\nBlood: ${blood}\nMob: ${mobile}\nValid: ${dor}`;
+      const compactText = `CG GOVT ID\nID: ${idNo}\nName: ${nameEn}\nEmp: ${empCode}\nBlood: ${blood}\nMob: ${mobile}\nValid: ${dor}`;
+      const fullText = `CG GOVT ID\nID: ${idNo}\nName: ${nameEn}\nDesig: ${designation}\nEmp: ${empCode}\nBlood: ${blood}\nMob: ${mobile}\nValid: ${dor}`;
+      const qrText = mode === 'compact' ? compactText : fullText;
 
-      try {
-        const qrImgSrc = buildCrispPrintQrDataUrl(qrText, QRCode.CorrectLevel.M);
-        if (qrImgSrc) {
-          box.innerHTML = `
-            <img src="${qrImgSrc}" alt="QR Code" class="w-[82px] h-[82px] block qr-crisp-img" />
-            <div class="text-[7.5px] font-extrabold text-slate-900 tracking-widest font-mono leading-none mt-[1px] mb-[2px]">${escapeHtml(empCode || 'EMP CODE')}</div>
-          `;
-        }
-      } catch (e) { box.textContent = 'QR'; }
+      const qrImgSrc = buildCrispPrintQrDataUrl(qrText, compactText);
+      if (qrImgSrc) {
+        box.innerHTML = `
+          <img src="${qrImgSrc}" alt="QR Code" class="w-[78px] h-[78px] block qr-crisp-img" />
+          <div class="text-[7.5px] font-extrabold text-slate-900 tracking-widest font-mono leading-none mt-[2px] mb-[1px]">${escapeHtml(empCode || 'EMP CODE')}</div>
+        `;
+      } else {
+        // यदि ऑफ़लाइन होने के कारण QR लाइब्रेरी लोड न हुई हो तो बारकोड दिखाएँ
+        container.className = 'w-[122px] shrink-0 bg-white/95 rounded-lg border border-slate-200 p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';
+        box.className = 'w-full flex flex-col items-center justify-center';
+        box.innerHTML = buildBarcodeSVG(empCode || '11024589');
+      }
     }
 
     function updateResponsiveCardScale() {
@@ -4422,9 +4584,20 @@ DAKSHIN BASTAR DANTEWADA</div>
       } else {
         showGatewayOverlay('apply');
       }
+
+      if (window.CloudBridge && typeof window.CloudBridge.getStatus === 'function') {
+        const st = window.CloudBridge.getStatus();
+        if (st && st.initialized) {
+          window.updateCloudStatusUI(st.connected, st.detail);
+        }
+      }
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('load', () => {
+      renderScannableCode();
+      updateResponsiveCardScale();
+    });
   </script>
 </body>
 </html>
