@@ -21,6 +21,12 @@ body{font-family:'Inter','Noto Sans Devanagari',sans-serif;background-color:#eef
 .card-scale-inner{width:520px;height:328px;transform-origin:top left;transition:transform .15s ease;will-change:transform}
 .qr-crisp-img{image-rendering:pixelated;image-rendering:crisp-edges}
 .theme-swatch-active{box-shadow:0 0 0 2px #fff,0 0 0 4px #4f46e5;transform:scale(1.08)}
+.fi{width:100%;padding:6px 12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;outline:none}.fi:focus{box-shadow:0 0 0 2px #6366f1}
+.fp{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;outline:none}.fp:focus{box-shadow:0 0 0 2px #10b981}
+.fl{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:2px}
+.fpl{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+.sbox{background:#f8fafc;padding:10px 12px;border-radius:12px;border:1px solid #e2e8f0}
+.mbg{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.8);padding:16px;overflow-y:auto}.mbg.flex{display:flex}
 @page{size:A4 portrait;margin:10mm}
 @media print{
 html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -33,6 +39,7 @@ body>*:not(#direct-print-sheet){display:none!important}
 </style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900">
+
 <div id="portal-gateway-overlay" class="flex min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-3 sm:p-5 items-center justify-center">
   <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
     <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
@@ -50,8 +57,8 @@ body>*:not(#direct-print-sheet){display:none!important}
       <button type="button" id="gw-tab-btn-track" onclick="switchGatewayTab('track')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white hover:bg-sky-50 text-sky-900 border border-sky-200 shadow-sm">🔍 स्टेटस / कार्ड देखें</button>
       <button type="button" id="gw-tab-btn-admin" onclick="switchGatewayTab('admin')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 shadow-sm">🔐 Admin ID (डैशबोर्ड)</button>
     </div>
-<!-- END PART 1 -->
-<div id="gateway-tab-apply" class="p-4 sm:p-6 space-y-4">
+
+    <div id="gateway-tab-apply" class="p-4 sm:p-6 space-y-4">
       <div class="text-center border-b border-slate-200 pb-3">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">📝 कर्मचारी परिचय पत्र आवेदन फ़ॉर्म</h2>
         <p class="text-[11px] text-slate-500 mt-0.5">विवरण भरकर सबमिट करें — अनुमोदन पर वित्तीय वर्ष (<strong id="pub-fy-label" class="text-indigo-700">2026-27</strong>) का क्रमिक ID क्र. स्वतः जारी होगा</p>
@@ -59,36 +66,36 @@ body>*:not(#direct-print-sheet){display:none!important}
       <div id="public-apply-form-wrap">
         <form id="public-staff-apply-form" onsubmit="handlePublicApplicationSubmit(event)" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">कर्मचारी का नाम (English) <span class="text-rose-600">*</span></label><input id="pub-name-en" type="text" required maxlength="80" placeholder="e.g. SHRI RAJENDRA KUMAR" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-emerald-500" /></div>
-            <div><div class="flex items-center justify-between mb-1"><label class="text-xs font-bold text-slate-700">कर्मचारी का नाम (हिंदी) <span class="text-rose-600">*</span></label><label class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-indigo-700 cursor-pointer"><input id="pub-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="pub-name-hi" type="text" required maxlength="80" placeholder="श्री राजेंद्र कुमार" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
+            <div><label class="fpl">कर्मचारी का नाम (English) <span class="text-rose-600">*</span></label><input id="pub-name-en" type="text" required maxlength="80" placeholder="e.g. SHRI RAJENDRA KUMAR" class="fp uppercase" /></div>
+            <div><div class="flex items-center justify-between mb-1"><label class="text-xs font-bold text-slate-700">कर्मचारी का नाम (हिंदी) <span class="text-rose-600">*</span></label><label class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-indigo-700 cursor-pointer"><input id="pub-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="pub-name-hi" type="text" required maxlength="80" placeholder="श्री राजेंद्र कुमार" class="fp" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">पदनाम (Designation) <span class="text-rose-600">*</span></label><input id="pub-designation" type="text" required maxlength="80" placeholder="सहायक ग्रेड-2 / लेखापाल" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">कर्मचारी कोड (Emp. Code) <span class="text-rose-600">*</span></label><input id="pub-emp-code" type="text" required maxlength="30" placeholder="e.g. 11024589" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
+            <div><label class="fpl">पदनाम (Designation) <span class="text-rose-600">*</span></label><input id="pub-designation" type="text" required maxlength="80" placeholder="सहायक ग्रेड-2 / लेखापाल" class="fp" /></div>
+            <div><label class="fpl">कर्मचारी कोड (Emp. Code) <span class="text-rose-600">*</span></label><input id="pub-emp-code" type="text" required maxlength="30" placeholder="e.g. 11024589" class="fp" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">जन्म तिथि (DOB) <span class="text-rose-600">*</span></label><input id="pub-dob" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /><div id="pub-dor-hint" class="text-[10px] font-bold text-amber-700 mt-0.5">सेवानिवृत्ति (DOR): स्वतः गणना</div></div>
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">नियुक्ति तिथि (DOJ) <span class="text-rose-600">*</span></label><input id="pub-doj" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">रक्त समूह (Blood Group)</label><select id="pub-blood" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none focus:ring-2 focus:ring-emerald-500"><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
+            <div><label class="fpl">जन्म तिथि (DOB) <span class="text-rose-600">*</span></label><input id="pub-dob" type="date" required class="fp" /><div id="pub-dor-hint" class="text-[10px] font-bold text-amber-700 mt-0.5">सेवानिवृत्ति (DOR): स्वतः गणना</div></div>
+            <div><label class="fpl">नियुक्ति तिथि (DOJ) <span class="text-rose-600">*</span></label><input id="pub-doj" type="date" required class="fp" /></div>
+            <div><label class="fpl">रक्त समूह (Blood Group)</label><select id="pub-blood" class="fp"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर (WhatsApp हेतु) <span class="text-rose-600">*</span></label><input id="pub-mobile" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">आपातकालीन मोबाइल नंबर <span class="text-rose-600">*</span></label><input id="pub-emergency" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="आपातकालीन संपर्क नंबर" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
+            <div><label class="fpl">मोबाइल नंबर (WhatsApp हेतु) <span class="text-rose-600">*</span></label><input id="pub-mobile" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" class="fp" /></div>
+            <div><label class="fpl">आपातकालीन मोबाइल नंबर <span class="text-rose-600">*</span></label><input id="pub-emergency" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="आपातकालीन संपर्क नंबर" class="fp" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">पिता / पति का नाम <span class="text-rose-600">*</span></label><input id="pub-father" type="text" required maxlength="80" placeholder="श्री ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
-            <div><label class="block text-xs font-bold text-slate-700 mb-1">पदस्थापना स्थल (Posting) <span class="text-rose-600">*</span></label><input id="pub-posting" type="text" required maxlength="150" value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500" /></div>
+            <div><label class="fpl">पिता / पति का नाम <span class="text-rose-600">*</span></label><input id="pub-father" type="text" required maxlength="80" placeholder="श्री ..." class="fp" /></div>
+            <div><label class="fpl">पदस्थापना स्थल (Posting) <span class="text-rose-600">*</span></label><input id="pub-posting" type="text" required maxlength="150" value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="fp" /></div>
           </div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">स्थायी निवास पता (Permanent Address) <span class="text-rose-600">*</span></label><textarea id="pub-address" rows="2" required maxlength="240" placeholder="मकान नं., वार्ड/ग्राम, तहसील, जिला, पिनकोड" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500"></textarea></div>
+          <div><label class="fpl">स्थायी निवास पता (Permanent Address) <span class="text-rose-600">*</span></label><textarea id="pub-address" rows="2" required maxlength="240" placeholder="मकान नं., वार्ड/ग्राम, तहसील, जिला, पिनकोड" class="fp"></textarea></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
             <div>
-              <label for="pub-photo" class="block text-xs font-bold text-slate-700 mb-1">📷 पासपोर्ट फ़ोटो अपलोड करें <span class="text-rose-600">*</span></label>
+              <label for="pub-photo" class="fpl">📷 पासपोर्ट फ़ोटो अपलोड करें <span class="text-rose-600">*</span></label>
               <input id="pub-photo" type="file" accept="image/jpeg,image/png,image/webp" required onchange="handlePublicImageUpload(event,'photo')" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-800 cursor-pointer" />
               <div class="text-[9.5px] text-slate-500 font-semibold mt-0.5">केवल JPG/PNG/WEBP • अधिकतम 5MB</div>
               <div id="pub-photo-preview-wrap" class="mt-2 hidden items-center gap-2"><img id="pub-photo-preview" src="" alt="Preview" class="w-12 h-14 rounded-lg object-cover border border-slate-300" /><span class="text-[10.5px] font-bold text-emerald-700">✅ फ़ोटो चयनित</span></div>
             </div>
             <div>
-              <label for="pub-sign" class="block text-xs font-bold text-slate-700 mb-1">✍️ धारक के हस्ताक्षर अपलोड करें <span class="text-rose-600">*</span> <span class="text-[10px] font-extrabold text-emerald-700">(✨ ऑटो बैकग्राउंड रिमूव)</span></label>
+              <label for="pub-sign" class="fpl">✍️ धारक के हस्ताक्षर अपलोड करें <span class="text-rose-600">*</span> <span class="text-[10px] font-extrabold text-emerald-700">(✨ ऑटो रिमूव)</span></label>
               <input id="pub-sign" type="file" accept="image/jpeg,image/png,image/webp" required onchange="handlePublicImageUpload(event,'sign')" class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-100 file:text-teal-800 cursor-pointer" />
               <div class="text-[9.5px] text-slate-500 font-semibold mt-0.5">केवल JPG/PNG/WEBP • अधिकतम 5MB</div>
               <div id="pub-sign-preview-wrap" class="mt-2 hidden items-center gap-2"><img id="pub-sign-preview" src="" alt="Sign" class="h-10 max-w-[110px] rounded border border-slate-300 bg-white p-0.5 object-contain" /><span class="text-[10.5px] font-bold text-emerald-700">✅ हस्ताक्षर चयनित</span></div>
@@ -104,12 +111,13 @@ body>*:not(#direct-print-sheet){display:none!important}
         <p class="text-xs text-slate-600 max-w-md mx-auto">कार्यालय एडमिन द्वारा अनुमोदन के बाद आप अपनी जन्म तिथि से सत्यापन कर डिजिटल परिचय पत्र PDF डाउनलोड कर सकेंगे।</p>
         <div class="inline-block px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-900">आवेदन संदर्भ क्र.: <span id="pub-success-ref-id">--</span></div>
         <div class="pt-2 flex flex-wrap justify-center gap-2">
-          <button type="button" onclick="resetPublicApplyForm()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow cursor-pointer">➕ एक और आवेदन भरें</button>
-          <button type="button" onclick="switchGatewayTab('track')" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow cursor-pointer">🔍 अपना स्टेटस देखें</button>
-          <button type="button" onclick="switchGatewayTab('admin')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shadow cursor-pointer">🔐 Admin ID से डैशबोर्ड खोलें</button>
+          <button type="button" onclick="resetPublicApplyForm()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow cursor-pointer">➕ एक और आवेदन भरें</button>
+          <button type="button" onclick="switchGatewayTab('track')" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold shadow cursor-pointer">🔍 अपना स्टेटस देखें</button>
+          <button type="button" onclick="switchGatewayTab('admin')" class="px-5 py-2.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold shadow cursor-pointer">🔐 Admin ID से डैशबोर्ड खोलें</button>
         </div>
       </div>
     </div>
+
     <div id="gateway-tab-track" class="hidden p-4 sm:p-6 space-y-4">
       <div class="text-center border-b border-slate-200 pb-3">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 text-xl mb-2 shadow-inner">🛡️</div>
@@ -117,12 +125,13 @@ body>*:not(#direct-print-sheet){display:none!important}
         <p class="text-[11px] text-slate-500 mt-0.5">गोपनीयता सुरक्षा हेतु <strong>Emp. Code / मोबाइल / संदर्भ क्र.</strong> के साथ अपनी <strong>जन्म तिथि (DOB)</strong> से सत्यापन करें</p>
       </div>
       <form onsubmit="handlePublicStatusSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-        <div class="sm:col-span-5"><label for="track-query-input" class="block text-[11px] font-bold text-slate-700 mb-1">Emp. Code / मोबाइल / APP-क्र. <span class="text-rose-600">*</span></label><input id="track-query-input" type="text" required maxlength="40" placeholder="Emp. Code / मोबाइल / APP-xxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-sky-500" /></div>
-        <div class="sm:col-span-4"><label for="track-dob-input" class="block text-[11px] font-bold text-slate-700 mb-1">जन्म तिथि सत्यापन (DOB) <span class="text-rose-600">*</span></label><input id="track-dob-input" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-sky-500" /></div>
-        <div class="sm:col-span-3"><button type="submit" id="btn-track-search" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-md transition cursor-pointer">🔍 सत्यापित करें</button></div>
+        <div class="sm:col-span-5"><label for="track-query-input" class="fl">Emp. Code / मोबाइल / APP-क्र. <span class="text-rose-600">*</span></label><input id="track-query-input" type="text" required maxlength="40" placeholder="Emp. Code / मोबाइल / APP-xxxxxx" class="fp" /></div>
+        <div class="sm:col-span-4"><label for="track-dob-input" class="fl">जन्म तिथि सत्यापन (DOB) <span class="text-rose-600">*</span></label><input id="track-dob-input" type="date" required class="fp" /></div>
+        <div class="sm:col-span-3"><button type="submit" id="btn-track-search" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white text-xs font-extrabold shadow-md cursor-pointer">🔍 सत्यापित करें</button></div>
       </form>
       <div id="track-result-container" class="space-y-3"><div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">🔒 निजता सुरक्षा: केवल सही <strong>जन्म तिथि (DOB)</strong> का मिलान होने पर ही आपका स्टेटस व <strong>CR80 मानक PDF</strong> दिखाई देगा।</div></div>
     </div>
+
     <div id="gateway-tab-admin" class="hidden p-5 sm:p-7 space-y-4">
       <div class="text-center border-b border-slate-200 pb-3">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 text-xl mb-2 shadow-inner">🔐</div>
@@ -131,22 +140,22 @@ body>*:not(#direct-print-sheet){display:none!important}
       </div>
       <form onsubmit="handleAdminLoginSubmit(event)" class="max-w-md mx-auto space-y-3.5">
         <div id="admin-login-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 text-center"></div>
-        <div><label for="admin-login-id" class="block text-xs font-bold text-slate-700 mb-1">Admin ID (यूज़र आईडी) <span class="text-rose-600">*</span></label><input id="admin-login-id" type="text" required autocomplete="username" maxlength="40" placeholder="Admin ID दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-extrabold outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+        <div><label for="admin-login-id" class="fpl">Admin ID (यूज़र आईडी) <span class="text-rose-600">*</span></label><input id="admin-login-id" type="text" required autocomplete="username" maxlength="40" placeholder="Admin ID दर्ज करें" class="fp text-sm font-extrabold" /></div>
         <div>
-          <div class="flex items-center justify-between mb-1"><label for="admin-login-pass" class="block text-xs font-bold text-slate-700">पासवर्ड (Password) <span class="text-rose-600">*</span></label><button type="button" onclick="openForgotAdminModal()" class="text-[11px] font-extrabold text-indigo-700 hover:text-indigo-500 underline cursor-pointer">❓ ID या पासवर्ड भूल गए?</button></div>
-          <div class="relative"><input id="admin-login-pass" type="password" required autocomplete="current-password" maxlength="64" placeholder="पासवर्ड दर्ज करें" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500" /><button type="button" onclick="toggleInputVisibility('admin-login-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">👁️</button></div>
+          <div class="flex items-center justify-between mb-1"><label for="admin-login-pass" class="text-xs font-bold text-slate-700">पासवर्ड (Password) <span class="text-rose-600">*</span></label><button type="button" onclick="openForgotAdminModal()" class="text-[11px] font-extrabold text-indigo-700 underline cursor-pointer">❓ ID या पासवर्ड भूल गए?</button></div>
+          <div class="relative"><input id="admin-login-pass" type="password" required autocomplete="current-password" maxlength="64" placeholder="पासवर्ड दर्ज करें" class="fp pr-11 text-sm" /><button type="button" onclick="toggleInputVisibility('admin-login-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold text-slate-500 cursor-pointer">👁️</button></div>
         </div>
-        <button type="submit" id="btn-admin-login-submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-600 hover:to-blue-600 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-lg transition cursor-pointer">🔓 सुरक्षित लॉगिन करें एवं डैशबोर्ड खोलें</button>
-        <button type="button" onclick="switchGatewayTab('apply')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">⬅️ वापस कर्मचारी आवेदन फ़ॉर्म पर जाएँ</button>
+        <button type="submit" id="btn-admin-login-submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">🔓 सुरक्षित लॉगिन करें एवं डैशबोर्ड खोलें</button>
+        <button type="button" onclick="switchGatewayTab('apply')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">⬅️ वापस कर्मचारी आवेदन फ़ॉर्म पर जाएँ</button>
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[10.5px] text-slate-600 font-semibold text-center space-y-1">
           <div>🛡️ लगातार 5 गलत प्रयासों पर 5 मिनट का स्वतः सुरक्षा लॉकआउट लागू होता है।</div>
-          <div><button type="button" onclick="openForgotAdminModal()" class="text-indigo-700 hover:text-indigo-900 font-extrabold underline cursor-pointer">🔑 पासवर्ड रीसेट करने हेतु सुरक्षा प्रश्न या कार्यालय रिकवरी कोड उपयोग करें</button></div>
+          <div><button type="button" onclick="openForgotAdminModal()" class="text-indigo-700 font-extrabold underline cursor-pointer">🔑 पासवर्ड रीसेट करने हेतु सुरक्षा प्रश्न या कार्यालय रिकवरी कोड उपयोग करें</button></div>
         </div>
       </form>
     </div>
   </div>
 </div>
-<!-- END PART 2 -->
+
 <div id="main-app-shell" class="hidden min-h-screen flex-col dashboard-bg-canvas">
   <header class="sticky top-0 z-30 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white shadow-lg border-b border-indigo-500/30">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
@@ -156,8 +165,8 @@ body>*:not(#direct-print-sheet){display:none!important}
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button type="button" id="topbar-cloud-status-pill" onclick="openCloudConfigModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[10.5px] font-extrabold text-amber-200 transition cursor-pointer">🔄 क्लाउड सिंक</button>
-        <button type="button" id="nav-btn-dashboard" onclick="switchMainView('dashboard')" class="relative px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-xs font-extrabold shadow-md ring-1 ring-white/25 transition cursor-pointer flex items-center gap-1.5"><span>📋</span><span>आवेदन डैशबोर्ड</span><span id="pending-badge-count" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold leading-none shadow-sm">0</span></button>
-        <button type="button" onclick="logoutAdminToGateway(false)" class="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-extrabold shadow-sm ring-1 ring-white/20 transition cursor-pointer flex items-center gap-1"><span>🚪</span><span>लॉगआउट</span></button>
+        <button type="button" id="nav-btn-dashboard" onclick="switchMainView('dashboard')" class="relative px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-extrabold shadow-md ring-1 ring-white/25 cursor-pointer flex items-center gap-1.5"><span>📋</span><span>आवेदन डैशबोर्ड</span><span id="pending-badge-count" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold leading-none">0</span></button>
+        <button type="button" onclick="logoutAdminToGateway(false)" class="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-extrabold shadow-sm ring-1 ring-white/20 cursor-pointer flex items-center gap-1"><span>🚪</span><span>लॉगआउट</span></button>
       </div>
     </div>
   </header>
@@ -165,12 +174,13 @@ body>*:not(#direct-print-sheet){display:none!important}
   <section id="dashboard-page-view" class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-5">
     <div id="default-pass-warning-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 shadow-sm flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <div class="flex items-start gap-2.5 text-xs text-amber-950"><span class="text-lg leading-none">⚠️</span><div><div class="font-extrabold">सुरक्षा चेतावनी: आप अभी भी डिफ़ॉल्ट एडमिन पासवर्ड का उपयोग कर रहे हैं!</div><div class="text-[11px] font-semibold text-amber-800 mt-0.5">पोर्टल की पूर्ण सुरक्षा हेतु तुरंत अपना Admin पासवर्ड व सुरक्षा उत्तर बदलें (न्यूनतम 8 अक्षर + अंक)।</div></div></div>
-      <button type="button" onclick="openAdminCredsModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm cursor-pointer shrink-0">🔑 अभी पासवर्ड बदलें</button>
+      <button type="button" onclick="openAdminCredsModal()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm cursor-pointer shrink-0">🔑 अभी पासवर्ड बदलें</button>
     </div>
 
     <div class="flex flex-col items-start gap-2 -mb-2">
-      <button type="button" id="btn-dashboard-menu" onclick="toggleDashboardMenu(event)" aria-expanded="false" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 hover:from-indigo-800 hover:to-slate-800 text-white text-xs font-extrabold shadow-md ring-1 ring-indigo-400/30 transition cursor-pointer flex items-center gap-2"><span>☰</span><span>मेनू बार</span></button>
-      <div id="dashboard-menu-dropdown" class="hidden w-60 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 shadow-xl border border-indigo-100 py-1.5 text-xs font-bold overflow-hidden">
+      <button type="button" id="btn-dashboard-menu" onclick="toggleDashboardMenu(event)" aria-expanded="false" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white text-xs font-extrabold shadow-md ring-1 ring-indigo-400/30 cursor-pointer flex items-center gap-2"><span>☰</span><span>मेनू बार</span></button>
+      <div id="dashboard-menu-dropdown" class="hidden w-64 rounded-2xl bg-white/95 backdrop-blur-md text-slate-900 shadow-xl border border-indigo-100 py-1.5 text-xs font-bold overflow-hidden">
+        <button type="button" onclick="closeDashboardMenu();openMasterTemplateEditor();" class="w-full px-4 py-2.5 text-left hover:bg-indigo-50 flex items-center gap-2.5 cursor-pointer text-indigo-900"><span>🎨</span><span>मास्टर कार्ड सेटिंग्स (1-बार सेटअप)</span></button>
         <button type="button" onclick="closeDashboardMenu();openNewCardEditor();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-2.5 cursor-pointer"><span>🪪</span><span>नया कार्ड बनाएँ / कार्ड एडिटर</span></button>
         <button type="button" onclick="closeDashboardMenu();showGatewayOverlay('apply');" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-2.5 cursor-pointer"><span>📝</span><span>आवेदन फ़ॉर्म</span></button>
         <button type="button" onclick="closeDashboardMenu();copyPublicApplyLink();" class="w-full px-4 py-2.5 text-left hover:bg-sky-50 flex items-center gap-2.5 cursor-pointer"><span>🔗</span><span>आवेदन लिंक कॉपी करें</span></button>
@@ -193,6 +203,10 @@ body>*:not(#direct-print-sheet){display:none!important}
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-[10.5px] font-bold text-amber-300 shadow-sm"><span>🏛️ कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</span></div>
         <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">📋 कर्मचारी आवेदन अनुमोदन डैशबोर्ड</h2>
         <p class="text-xs text-indigo-100/90">वित्तीय वर्ष: <strong id="inbox-fy-display" class="text-amber-300">2026-27</strong> • अगला ID क्र.: <strong id="inbox-next-id-display" class="text-emerald-300 font-mono">CG/FIN/DNT/2026-27/0001</strong> • <span class="text-sky-200">🛡️ ऑटो-लॉकआउट: 15 मि. निष्क्रियता</span></p>
+      </div>
+      <div class="relative z-10 flex flex-col sm:items-end gap-1.5 shrink-0">
+        <button type="button" onclick="openMasterTemplateEditor()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-lg transition cursor-pointer flex items-center gap-1.5"><span>🎨</span><span>मास्टर कार्ड सेटिंग्स (1-बार सेटअप)</span></button>
+        <span id="dash-master-tpl-status" class="text-[10.5px] font-bold text-amber-200/90">ℹ️ डिफ़ॉल्ट टेम्पलेट सक्रिय</span>
       </div>
     </div>
 
@@ -217,22 +231,25 @@ body>*:not(#direct-print-sheet){display:none!important}
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <div class="sm:col-span-6 relative">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-            <input id="admin-search-input" type="text" oninput="onAdminSearchChange()" placeholder="नाम, Emp. Code, मोबाइल, पदनाम या ID क्र. खोजें..." class="w-full pl-8 pr-8 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="admin-search-input" type="text" oninput="onAdminSearchChange()" placeholder="नाम, Emp. Code, मोबाइल, पदनाम या ID क्र. खोजें..." class="fi pl-8 pr-8 py-2" />
             <button type="button" id="btn-clear-admin-search" onclick="clearAdminSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-600 text-xs font-extrabold cursor-pointer">✕</button>
           </div>
-          <div class="sm:col-span-3"><select id="admin-blood-filter" onchange="onAdminSearchChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500"><option value="all">🩸 सभी रक्त समूह</option><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
-          <div class="sm:col-span-3"><select id="admin-sort-select" onchange="onAdminSearchChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500"><option value="newest">🕒 नवीनतम पहले</option><option value="oldest">🕒 पुराना पहले</option><option value="name">🔤 नाम (A → Z)</option><option value="idno">🪪 ID क्रमांक अनुसार</option></select></div>
+          <div class="sm:col-span-3"><select id="admin-blood-filter" onchange="onAdminSearchChange()" class="fi py-2"><option value="all">🩸 सभी रक्त समूह</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="sm:col-span-3"><select id="admin-sort-select" onchange="onAdminSearchChange()" class="fi py-2"><option value="newest">🕒 नवीनतम पहले</option><option value="oldest">🕒 पुराना पहले</option><option value="name">🔤 नाम (A → Z)</option><option value="idno">🪪 ID क्रमांक अनुसार</option></select></div>
         </div>
         <div id="admin-bulk-toolbar" class="hidden flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-200/80 bg-violet-50/80 -mx-4 sm:-mx-5 px-4 sm:px-5 pb-2.5 -mb-3.5">
           <label class="inline-flex items-center gap-2 text-xs font-extrabold text-violet-950 cursor-pointer"><input id="chk-select-all-approved" type="checkbox" onchange="toggleSelectAllApproved(this.checked)" class="w-4 h-4 accent-violet-600 cursor-pointer" /><span>सभी स्वीकृत कार्ड चुनें</span><span id="bulk-selected-count" class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10.5px] font-extrabold">0 चयनित</span></label>
-          <span class="text-[11px] font-bold text-violet-800">💡 चयन के बाद ऊपर <strong>☰ मेनू बार</strong> से बल्क A4 प्रिंट / PDF या CSV रिपोर्ट खोलें</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openMasterTemplateEditor()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold shadow-sm cursor-pointer">🎨 सभी कार्ड का डिज़ाइन बदलें</button>
+            <button type="button" onclick="openBulkPrintModal()" class="px-3 py-1.5 rounded-xl bg-violet-700 hover:bg-violet-600 text-white text-[11px] font-extrabold shadow-sm cursor-pointer">🖨️ बल्क A4 प्रिंट / PDF</button>
+          </div>
         </div>
       </div>
       <div id="admin-inbox-list" class="p-4 sm:p-5 space-y-3 bg-gradient-to-b from-slate-50/50 to-indigo-50/25 min-h-[260px]"></div>
     </div>
   </section>
-<!-- END PART 3 -->
-<main id="editor-page-view" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+  <main id="editor-page-view" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     <div id="processing-app-banner" class="hidden lg:col-span-12 bg-gradient-to-r from-indigo-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-3.5 sm:p-4 shadow-lg border border-emerald-500/40 flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="space-y-0.5 min-w-0">
         <div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold">⚙️ आवेदन प्रोसेसिंग में</span><span id="proc-banner-name" class="text-sm font-extrabold text-white truncate">--</span><span id="proc-banner-meta" class="text-[11px] font-bold text-emerald-300 font-mono">--</span></div>
@@ -250,166 +267,202 @@ body>*:not(#direct-print-sheet){display:none!important}
         <p class="text-[11px] text-emerald-100">यह परिचय पत्र स्वीकृत है — प्रिंट प्रीव्यू, प्रिंट, PDF (A4) या WhatsApp PDF विकल्प उपयोग करें।</p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button type="button" onclick="openPrintPreview()" class="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">👁️ प्रिंट प्रीव्यू</button>
-        <button type="button" onclick="triggerPrintCards()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm cursor-pointer">🖨️ प्रिंट</button>
-        <button type="button" onclick="downloadBothPDF()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">📄 PDF (A4)</button>
-        <button type="button" onclick="openWhatsAppSendModal()" class="px-3 py-2 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">📲 WhatsApp PDF</button>
-        <button type="button" onclick="downloadCardPNG('front')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">⬇️ Front PNG</button>
-        <button type="button" onclick="downloadCardPNG('back')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">⬇️ Back PNG</button>
+        <button type="button" onclick="openPrintPreview()" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-extrabold cursor-pointer">👁️ प्रिंट प्रीव्यू</button>
+        <button type="button" onclick="triggerPrintCards()" class="px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ प्रिंट</button>
+        <button type="button" onclick="downloadBothPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 PDF (A4)</button>
+        <button type="button" onclick="openWhatsAppSendModal()" class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp PDF</button>
+        <button type="button" onclick="downloadCardPNG('front')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Front PNG</button>
+        <button type="button" onclick="downloadCardPNG('back')" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Back PNG</button>
       </div>
     </div>
 
     <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-        <div><h2 class="text-sm font-extrabold text-slate-900">📝 कार्ड विवरण एवं डिज़ाइन एडिटर</h2><p class="text-[11px] text-slate-500">यहाँ बदलाव करते ही दाईं ओर कार्ड तुरंत अपडेट होगा</p></div>
-        <button type="button" onclick="resetEditorForm()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">🔄 रीसेट</button>
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">📝 कार्ड विवरण एवं मास्टर डिज़ाइन एडिटर</h2>
+          <p class="text-[11px] text-slate-500">मास्टर सेटिंग्स 1 बार सेव करें — सभी कार्ड्स व बल्क PDF पर स्वतः लागू</p>
+        </div>
+        <button type="button" onclick="resetEditorForm()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">🔄 कर्मचारी रीसेट</button>
       </div>
 
-      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <label class="text-xs font-extrabold text-slate-800">🎨 16 विश्व-स्तरीय हेडर थीम्स:</label>
-          <span id="active-theme-name" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold truncate max-w-[170px]">छत्तीसगढ़ रॉयल</span>
-        </div>
-        <div id="theme-palette-grid" class="grid grid-cols-8 gap-1.5"></div>
-        <div class="pt-2 border-t border-slate-200 space-y-2">
-          <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold text-indigo-900">🌈 3-रंग कस्टम ग्रेडिएंट:</span><span id="lbl-header-angle" class="text-[10.5px] font-mono font-extrabold text-indigo-700">90°</span></div>
-          <div class="grid grid-cols-3 gap-2">
-            <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>बायाँ</span><input id="inp-custom-header-start" type="color" value="#9a2a0a" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
-            <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>मध्य</span><input id="inp-custom-header-mid" type="color" value="#9d300f" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
-            <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>दायाँ</span><input id="inp-custom-header-end" type="color" value="#263987" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
+      <!-- ===== एकीकृत मास्टर कार्ड डिज़ाइन एवं कार्यालय सेटिंग्स (सभी 10 सेटिंग्स एक साथ) ===== -->
+      <div class="rounded-2xl border-2 border-indigo-300 bg-indigo-50/40 overflow-hidden shadow-sm">
+        <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-amber-300">🏛️ मास्टर कार्ड डिज़ाइन व कार्यालय सेटिंग्स (1-बार सेटअप)</div>
+            <div id="master-tpl-status-text" class="text-[10px] text-indigo-200 font-semibold mt-0.5">16 थीम, 8 एंटी-कॉपी पैटर्न, लोगो, मुहर, शीर्षक व हस्ताक्षर एक साथ सेव करें</div>
           </div>
-          <div class="flex items-center gap-2"><span class="text-[10.5px] font-bold text-slate-600 shrink-0">दिशा (कोण):</span><input id="inp-custom-header-angle" type="range" min="0" max="360" step="5" value="90" oninput="applyCustomHeaderTheme()" class="flex-1 accent-indigo-600 cursor-pointer" /></div>
+          <button type="button" id="btn-toggle-master-design" onclick="toggleMasterDesignSection()" class="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer shrink-0">−</button>
         </div>
-      </div>
 
-      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <label class="text-xs font-extrabold text-slate-800">🛡️ 4 सुरक्षा पैटर्न (Security Patterns):</label>
-          <span id="active-pattern-name" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">🌊 गिलोशे वेव</span>
-        </div>
-        <div id="sec-pattern-grid" class="grid grid-cols-5 gap-1.5"></div>
-        <div class="grid grid-cols-12 gap-2 items-center pt-1.5 border-t border-slate-200">
-          <div class="col-span-8"><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>पैटर्न पारदर्शिता</span><span id="lbl-sec-pattern-opacity" class="text-indigo-700">11%</span></div><input id="inp-sec-pattern-opacity" type="range" min="3" max="30" step="1" value="11" oninput="renderSecurityPattern()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-          <div class="col-span-4 flex items-center justify-end gap-1.5"><label for="inp-sec-pattern-color" class="text-[10.5px] font-bold text-slate-600">रंग:</label><input id="inp-sec-pattern-color" type="color" value="#1e3a8a" oninput="renderSecurityPattern()" class="w-8 h-7 rounded cursor-pointer border border-slate-300 bg-white" /></div>
-        </div>
-      </div>
+        <div id="master-design-panel-body" class="p-3 space-y-3 bg-white/95">
+          <!-- 1. 16 Header Themes + 3-color gradient -->
+          <div class="sbox space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-slate-800">1️⃣ 🎨 16 विश्व-स्तरीय हेडर थीम्स:</label>
+              <span id="active-theme-name" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold truncate max-w-[160px]">छत्तीसगढ़ रॉयल</span>
+            </div>
+            <div id="theme-palette-grid" class="grid grid-cols-8 gap-1.5"></div>
+            <div class="pt-2 border-t border-slate-200 space-y-2">
+              <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold text-indigo-900">🌈 3-रंग कस्टम ग्रेडिएंट:</span><span id="lbl-header-angle" class="text-[10.5px] font-mono font-extrabold text-indigo-700">90°</span></div>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>बायाँ</span><input id="inp-custom-header-start" type="color" value="#9a2a0a" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
+                <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>मध्य</span><input id="inp-custom-header-mid" type="color" value="#9d300f" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
+                <label class="flex items-center justify-between gap-1 bg-white px-2 py-1 rounded-lg border border-slate-200 text-[10.5px] font-bold text-slate-600 cursor-pointer"><span>दायाँ</span><input id="inp-custom-header-end" type="color" value="#263987" oninput="applyCustomHeaderTheme()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent" /></label>
+              </div>
+              <div class="flex items-center gap-2"><span class="text-[10.5px] font-bold text-slate-600 shrink-0">दिशा (कोण):</span><input id="inp-custom-header-angle" type="range" min="0" max="360" step="5" value="90" oninput="applyCustomHeaderTheme()" class="flex-1 accent-indigo-600 cursor-pointer" /></div>
+            </div>
+          </div>
 
-      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-        <label class="block text-xs font-bold text-slate-700">🖌️ कार्ड बैकग्राउंड टिंट (12 रंग + कस्टम):</label>
-        <div id="tint-palette-grid" class="flex flex-wrap gap-1.5"></div>
-        <div class="flex items-center gap-2 pt-1"><label for="inp-custom-tint" class="text-[11px] font-bold text-slate-600">कस्टम कार्ड रंग:</label><input id="inp-custom-tint" type="color" value="#ffffff" oninput="applyCustomCardTint(this.value)" class="w-8 h-7 rounded cursor-pointer border border-slate-300 bg-white" /><span id="custom-tint-hex" class="text-[11px] font-mono font-bold text-slate-600">#ffffff</span></div>
-      </div>
-<!-- END PART 4 -->
-<div class="grid grid-cols-1 gap-2.5">
-        <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">शासन / विभाग शीर्षक (हिंदी)</label><input id="inp-govt-title" type="text" value="छत्तीसगढ़ शासन (वित्त विभाग)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" /></div>
-        <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">शासन / विभाग शीर्षक (English)</label><input id="inp-govt-title-en" type="text" value="GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-indigo-500" /></div>
-        <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">कार्यालय का नाम</label><input id="inp-office-title" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" /></div>
-        <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">वापसी पता (पिछले भाग की निचली पट्टी हेतु)</label><input id="inp-return-address" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500" /></div>
-      </div>
+          <!-- 2. 8 Anti-Copy Security Patterns -->
+          <div class="sbox space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-slate-800">2️⃣ 🛡️ 8 एंटी-कॉपी सुरक्षा पैटर्न (Copy-Proof):</label>
+              <span id="active-pattern-name" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">🌈 रेनबो बैंकनोट</span>
+            </div>
+            <div id="sec-pattern-grid" class="grid grid-cols-3 gap-1.5"></div>
+            <div class="grid grid-cols-12 gap-2 items-center pt-1.5 border-t border-slate-200">
+              <div class="col-span-8"><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>पैटर्न पारदर्शिता</span><span id="lbl-sec-pattern-opacity" class="text-indigo-700">12%</span></div><input id="inp-sec-pattern-opacity" type="range" min="3" max="30" step="1" value="12" oninput="renderSecurityPattern()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+              <div class="col-span-4 flex items-center justify-end gap-1.5"><label for="inp-sec-pattern-color" class="text-[10.5px] font-bold text-slate-600">रंग:</label><input id="inp-sec-pattern-color" type="color" value="#1e3a8a" oninput="renderSecurityPattern()" class="w-8 h-7 rounded cursor-pointer border border-slate-300 bg-white" /></div>
+            </div>
+            <div class="text-[10px] font-bold text-indigo-800 bg-indigo-50 px-2 py-1 rounded-lg border border-indigo-200">🔐 हर कार्ड पर कर्मचारी का यूनिक SHA-256 माइक्रो-फिंगरप्रिंट (SEC#) स्वतः जुड़ता है।</div>
+          </div>
 
-      <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200"><label for="inp-id-no" class="block text-[11px] font-extrabold text-indigo-900 mb-1">🪪 परिचय पत्र क्रमांक (ID No.)</label><input id="inp-id-no" type="text" value="CG/FIN/DNT/2026-27/0001" class="w-full px-3 py-1.5 rounded-xl border border-indigo-300 bg-white text-xs font-extrabold text-indigo-800 outline-none focus:ring-2 focus:ring-indigo-500" /></div>
+          <!-- 3. Card Background Tint -->
+          <div class="sbox space-y-2">
+            <label class="block text-xs font-bold text-slate-700">3️⃣ 🖌️ कार्ड बैकग्राउंड टिंट (12 रंग + कस्टम):</label>
+            <div id="tint-palette-grid" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex items-center gap-2 pt-1"><label for="inp-custom-tint" class="text-[11px] font-bold text-slate-600">कस्टम कार्ड रंग:</label><input id="inp-custom-tint" type="color" value="#ffffff" oninput="applyCustomCardTint(this.value)" class="w-8 h-7 rounded cursor-pointer border border-slate-300 bg-white" /><span id="custom-tint-hex" class="text-[11px] font-mono font-bold text-slate-600">#ffffff</span></div>
+          </div>
 
-      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div><span class="block text-xs font-extrabold text-slate-800">👤 कर्मचारी विवरण (Employee Details)</span><span class="text-[10px] font-semibold text-slate-500">नाम, पदनाम, Emp. Code, DOB/DOJ/DOR, मोबाइल व पता एडिट हेतु खोलें</span></div>
-          <button type="button" id="btn-toggle-emp-details" onclick="toggleCollapsibleBox('emp-details-adjuster-body','btn-toggle-emp-details')" class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer shrink-0">+</button>
-        </div>
-        <div id="emp-details-adjuster-body" class="hidden space-y-2.5 pt-2.5 border-t border-slate-200">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">कर्मचारी का नाम (English)</label><input id="inp-name-en" type="text" value="SHRI RAJENDRA KUMAR" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold uppercase outline-none" /></div>
-            <div><div class="flex items-center justify-between mb-0.5"><label class="text-[11px] font-bold text-slate-600">कर्मचारी का नाम (हिंदी)</label><label class="inline-flex items-center gap-1 text-[10px] font-extrabold text-indigo-700 cursor-pointer"><input id="inp-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="inp-name" type="text" value="श्री राजेंद्र कुमार" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
+          <!-- 4. Govt Titles, Office Name, Return Address -->
+          <div class="sbox space-y-2">
+            <div class="text-xs font-bold text-slate-700">4️⃣ 🏛️ शासन / विभाग शीर्षक, कार्यालय का नाम व वापसी पता:</div>
+            <div><label class="fl">शासन / विभाग शीर्षक (हिंदी)</label><input id="inp-govt-title" type="text" value="छत्तीसगढ़ शासन (वित्त विभाग)" class="fi" /></div>
+            <div><label class="fl">शासन / विभाग शीर्षक (English)</label><input id="inp-govt-title-en" type="text" value="GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)" class="fi uppercase" /></div>
+            <div><label class="fl">कार्यालय का नाम</label><input id="inp-office-title" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="fi" /></div>
+            <div><label class="fl">वापसी पता (पिछले भाग की निचली पट्टी हेतु)</label><input id="inp-return-address" type="text" value="कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="fi" /></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">पदनाम</label><input id="inp-designation" type="text" value="सहायक ग्रेड-2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">कर्मचारी कोड</label><input id="inp-emp-code" type="text" value="11024589" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-          </div>
-          <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">रक्त समूह</label><select id="inp-blood" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none"><option value="O+">O+</option><option value="O-">O-</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">जन्म तिथि (DOB)</label><input id="inp-dob" type="date" value="1986-05-15" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">नियुक्ति तिथि (DOJ)</label><input id="inp-doj" type="date" value="2012-07-01" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">सेवानिवृत्ति (DOR)</label><input id="inp-dor" type="text" value="31/05/2048" class="w-full px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-900 outline-none" /></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">मोबाइल नंबर</label><input id="inp-mobile" type="tel" maxlength="10" value="9826100001" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">आपातकालीन नंबर</label><input id="inp-emergency" type="tel" maxlength="10" value="9826100002" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">पिता / पति का नाम</label><input id="inp-father" type="text" value="श्री रामलाल वर्मा" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">पदस्थापना स्थल</label><input id="inp-posting" type="text" value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none" /></div>
-          </div>
-          <div><label class="block text-[11px] font-bold text-slate-600 mb-0.5">स्थायी निवास पता</label><textarea id="inp-address" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none">वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</textarea></div>
-        </div>
-      </div>
 
-      <div class="bg-emerald-50/80 p-3 rounded-xl border border-emerald-200"><label for="inp-authority" class="block text-[11px] font-extrabold text-emerald-900 mb-1">🔓 जारीकर्ता अधिकारी पदनाम (Editable):</label><textarea id="inp-authority" rows="2" class="w-full px-3 py-1.5 rounded-xl border border-emerald-300 bg-white text-xs font-extrabold text-slate-950 outline-none">COLLECTOR
+          <!-- 5. Issuing Authority & Officer Signature -->
+          <div class="bg-emerald-50/80 p-3 rounded-xl border border-emerald-200 space-y-2">
+            <div><label for="inp-authority" class="block text-[11px] font-extrabold text-emerald-900 mb-1">5️⃣ 🔓 जारीकर्ता अधिकारी पदनाम (Editable):</label><textarea id="inp-authority" rows="2" class="fi border-emerald-300 font-extrabold text-slate-950">COLLECTOR
 DAKSHIN BASTAR DANTEWADA</textarea></div>
+            <div class="pt-1.5 border-t border-emerald-200/80">
+              <div class="flex items-center justify-between gap-2 mb-1"><label for="inp-auth-sign" class="text-[11px] font-extrabold text-emerald-900">🖋️ जारीकर्ता अधिकारी हस्ताक्षर <span class="text-[9.5px] text-emerald-700">(✨ ऑटो रिमूव)</span></label><button type="button" onclick="clearAuthSignature()" class="px-2 py-0.5 rounded-md bg-white text-rose-700 border border-emerald-200 text-[10px] font-bold cursor-pointer">🔄 हटाएँ</button></div>
+              <input id="inp-auth-sign" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'authSign')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-100 file:text-emerald-800 cursor-pointer" />
+            </div>
+          </div>
 
-      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
-        <div class="text-xs font-extrabold text-slate-800 border-b border-slate-200 pb-1.5">🖼️ फ़ोटो, हस्ताक्षर, लोगो एवं मुहर सेटिंग्स</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div><label class="block text-[11px] font-bold text-slate-700 mb-1">📷 पासपोर्ट फ़ोटो बदलें</label><input id="inp-photo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'photo')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-100 file:text-indigo-800 cursor-pointer" /></div>
-          <div><label class="block text-[11px] font-bold text-slate-700 mb-1">✍️ धारक के हस्ताक्षर <span class="text-[9.5px] text-emerald-700">(✨ ऑटो रिमूव)</span></label><input id="inp-sign" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'sign')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-teal-100 file:text-teal-800 cursor-pointer" /></div>
-          <div class="sm:col-span-2"><div class="flex items-center justify-between gap-2 mb-1"><label class="block text-[11px] font-bold text-slate-700">🖋️ जारीकर्ता अधिकारी हस्ताक्षर</label><button type="button" onclick="clearAuthSignature()" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer">🔄 हटाएँ</button></div><input id="inp-auth-sign" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'authSign')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-100 file:text-emerald-800 cursor-pointer" /></div>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between gap-2"><label for="inp-logo" class="text-[11px] font-extrabold text-slate-800">🏛️ शासन लोगो अपलोड</label><button type="button" onclick="resetCustomLogo()" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer">🔄 डिफ़ॉल्ट लोगो</button></div>
-          <input id="inp-logo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'logo')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer" />
-          <div class="pt-2 border-t border-slate-100 space-y-2">
-            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-slate-700">⚙️ बैकग्राउंड लोगो एडजस्टर</span><button type="button" id="btn-toggle-logo-adjuster" onclick="toggleCollapsibleBox('logo-adjuster-body','btn-toggle-logo-adjuster')" class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer">+</button></div>
-            <div id="logo-adjuster-body" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>आकार</span><span id="lbl-wm-size" class="text-indigo-700">180px</span></div><input id="inp-wm-size" type="range" min="100" max="260" value="180" oninput="updateLogoAdjustments()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>पारदर्शिता</span><span id="lbl-wm-opacity" class="text-indigo-700">20%</span></div><input id="inp-wm-opacity" type="range" min="0" max="40" value="20" oninput="updateLogoAdjustments()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div class="sm:col-span-2 pt-2 border-t border-slate-100 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700 cursor-pointer"><input id="chk-logo-bg-remove" type="checkbox" checked onchange="toggleLogoBgRemove(this.checked)" class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer" /><span>✨ ऑटो बैकग्राउंड हटाएँ</span></label>
-                  <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700 cursor-pointer"><input id="chk-logo-inner-white" type="checkbox" onchange="toggleLogoInnerWhite(this.checked)" class="w-3.5 h-3.5 accent-indigo-600 cursor-pointer" /><span>अंदर का सफ़ेद भी हटाएँ</span></label>
+          <!-- 6. Govt Logo Upload & Watermark Adjuster -->
+          <div class="sbox space-y-2">
+            <div class="flex items-center justify-between gap-2"><label for="inp-logo" class="text-[11px] font-extrabold text-slate-800">6️⃣ 🏛️ शासन लोगो अपलोड (Govt Logo)</label><button type="button" onclick="resetCustomLogo()" class="px-2 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">🔄 डिफ़ॉल्ट लोगो</button></div>
+            <input id="inp-logo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'logo')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-100 file:text-amber-900 cursor-pointer" />
+            <div class="pt-2 border-t border-slate-200/70 space-y-2">
+              <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-slate-700">⚙️ बैकग्राउंड लोगो एडजस्टर</span><button type="button" id="btn-toggle-logo-adjuster" onclick="toggleCollapsibleBox('logo-adjuster-body','btn-toggle-logo-adjuster')" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer">+</button></div>
+              <div id="logo-adjuster-body" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>आकार</span><span id="lbl-wm-size" class="text-indigo-700">180px</span></div><input id="inp-wm-size" type="range" min="100" max="260" value="180" oninput="updateLogoAdjustments()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>पारदर्शिता</span><span id="lbl-wm-opacity" class="text-indigo-700">20%</span></div><input id="inp-wm-opacity" type="range" min="0" max="40" value="20" oninput="updateLogoAdjustments()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div class="sm:col-span-2 pt-2 border-t border-slate-200 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700 cursor-pointer"><input id="chk-logo-bg-remove" type="checkbox" checked onchange="toggleLogoBgRemove(this.checked)" class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer" /><span>✨ ऑटो बैकग्राउंड हटाएँ</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-slate-700 cursor-pointer"><input id="chk-logo-inner-white" type="checkbox" onchange="toggleLogoInnerWhite(this.checked)" class="w-3.5 h-3.5 accent-indigo-600 cursor-pointer" /><span>अंदर का सफ़ेद भी हटाएँ</span></label>
+                  </div>
+                  <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>सफाई स्तर</span><span id="lbl-logo-clean" class="text-emerald-700">45%</span></div><input id="inp-logo-clean" type="range" min="15" max="90" value="45" oninput="updateLogoCleanTolerance(this.value)" class="w-full accent-emerald-600 cursor-pointer" /></div>
                 </div>
-                <div><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>सफाई स्तर</span><span id="lbl-logo-clean" class="text-emerald-700">45%</span></div><input id="inp-logo-clean" type="range" min="15" max="90" value="45" oninput="updateLogoCleanTolerance(this.value)" class="w-full accent-emerald-600 cursor-pointer" /></div>
               </div>
             </div>
           </div>
-        </div>
-<!-- END PART 5 -->
-<div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between gap-2"><label for="inp-bg-text-en" class="text-[11px] font-extrabold text-slate-800">🔤 बैकग्राउंड टेक्स्ट एडजस्टर</label><button type="button" id="btn-toggle-bg-text" onclick="toggleCollapsibleBox('bg-text-adjuster-body','btn-toggle-bg-text')" class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer">+</button></div>
-          <div id="bg-text-adjuster-body" class="hidden space-y-2 pt-2 border-t border-slate-100">
-            <div class="flex items-center gap-2"><input id="inp-bg-text-en" type="text" value="GOVERNMENT OF CHHATTISGARH FINANCE DEPARTMENT" oninput="updateBackgroundTextWatermark()" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] font-bold uppercase outline-none" /><button type="button" onclick="resetBackgroundTextWatermark()" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer">🔄 रीसेट</button></div>
-            <input id="inp-bg-text-hi" type="text" value="छत्तीसगढ़ शासन वित्त विभाग" oninput="updateBackgroundTextWatermark()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] font-bold outline-none" />
-            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
-              <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>आकार</span><span id="lbl-bg-text-size" class="text-indigo-700">10px</span></div><input id="inp-bg-text-size" type="range" min="6" max="16" step="0.5" value="10" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>दूरी</span><span id="lbl-bg-text-gap" class="text-indigo-700">17px</span></div><input id="inp-bg-text-gap" type="range" min="14" max="48" step="1" value="17" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>पारदर्शिता</span><span id="lbl-bg-text-opacity" class="text-indigo-700">10%</span></div><input id="inp-bg-text-opacity" type="range" min="0" max="35" step="1" value="10" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>कोण</span><span id="lbl-bg-text-angle" class="text-indigo-700">-22°</span></div><input id="inp-bg-text-angle" type="range" min="-45" max="45" step="1" value="-22" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+
+          <!-- 7. Background Text Adjuster -->
+          <div class="sbox space-y-2">
+            <div class="flex items-center justify-between gap-2"><label for="inp-bg-text-en" class="text-[11px] font-extrabold text-slate-800">7️⃣ 🔤 बैकग्राउंड टेक्स्ट एडजस्टर</label><button type="button" id="btn-toggle-bg-text" onclick="toggleCollapsibleBox('bg-text-adjuster-body','btn-toggle-bg-text')" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer">+</button></div>
+            <div id="bg-text-adjuster-body" class="hidden space-y-2 pt-2 border-t border-slate-200">
+              <div class="flex items-center gap-2"><input id="inp-bg-text-en" type="text" value="GOVERNMENT OF CHHATTISGARH FINANCE DEPARTMENT" oninput="updateBackgroundTextWatermark()" class="fi flex-1 text-[11px] uppercase" /><button type="button" onclick="resetBackgroundTextWatermark()" class="px-2 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">🔄 रीसेट</button></div>
+              <input id="inp-bg-text-hi" type="text" value="छत्तीसगढ़ शासन वित्त विभाग" oninput="updateBackgroundTextWatermark()" class="fi text-[11px]" />
+              <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200">
+                <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>आकार</span><span id="lbl-bg-text-size" class="text-indigo-700">10px</span></div><input id="inp-bg-text-size" type="range" min="6" max="16" step="0.5" value="10" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>दूरी</span><span id="lbl-bg-text-gap" class="text-indigo-700">17px</span></div><input id="inp-bg-text-gap" type="range" min="14" max="48" step="1" value="17" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>पारदर्शिता</span><span id="lbl-bg-text-opacity" class="text-indigo-700">10%</span></div><input id="inp-bg-text-opacity" type="range" min="0" max="35" step="1" value="10" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div><div class="flex justify-between text-[10px] font-bold text-slate-600"><span>कोण</span><span id="lbl-bg-text-angle" class="text-indigo-700">-22°</span></div><input id="inp-bg-text-angle" type="range" min="-45" max="45" step="1" value="-22" oninput="updateBackgroundTextWatermark()" class="w-full accent-indigo-600 cursor-pointer" /></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2"><label class="text-[11px] font-extrabold text-slate-800">🔵 कार्यालयीन मुहर (Office Seal)</label><button type="button" onclick="resetCustomSeal()" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer">🔄 डिफ़ॉल्ट मुहर</button></div>
-          <input id="inp-seal-upload" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'seal')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-100 file:text-blue-800 cursor-pointer" />
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer"><input id="chk-show-seal" type="checkbox" checked onchange="renderOfficeSeal()" class="w-4 h-4 accent-indigo-600 cursor-pointer" /><span>कार्ड पर गोल मुहर दिखाएँ</span></label>
-            <button type="button" id="btn-toggle-seal-adjuster" onclick="toggleCollapsibleBox('seal-adjuster-body','btn-toggle-seal-adjuster',renderOfficeSeal)" class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer">+</button>
+
+          <!-- 8. Office Seal -->
+          <div class="sbox space-y-2.5">
+            <div class="flex items-center justify-between gap-2"><label class="text-[11px] font-extrabold text-slate-800">8️⃣ 🔵 कार्यालयीन मुहर (Office Seal)</label><button type="button" onclick="resetCustomSeal()" class="px-2 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">🔄 डिफ़ॉल्ट मुहर</button></div>
+            <input id="inp-seal-upload" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'seal')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-100 file:text-blue-800 cursor-pointer" />
+            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer"><input id="chk-show-seal" type="checkbox" checked onchange="renderOfficeSeal()" class="w-4 h-4 accent-indigo-600 cursor-pointer" /><span>कार्ड पर गोल मुहर दिखाएँ</span></label>
+              <button type="button" id="btn-toggle-seal-adjuster" onclick="toggleCollapsibleBox('seal-adjuster-body','btn-toggle-seal-adjuster',renderOfficeSeal)" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer">+</button>
+            </div>
+            <div id="seal-adjuster-body" class="hidden space-y-3 pt-2 border-t border-slate-200 text-xs">
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="setSealColor('#4338ca')" class="py-1.5 rounded-lg bg-indigo-700 text-white text-[11px] font-bold cursor-pointer">बैंगनी</button>
+                <button type="button" onclick="setSealColor('#1d4ed8')" class="py-1.5 rounded-lg bg-blue-700 text-white text-[11px] font-bold cursor-pointer">नीला</button>
+                <button type="button" onclick="setSealColor('#b91c1c')" class="py-1.5 rounded-lg bg-red-700 text-white text-[11px] font-bold cursor-pointer">लाल</button>
+                <button type="button" onclick="setSealOriginalColor()" class="py-1.5 rounded-lg bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer">असली</button>
+              </div>
+              <div class="flex items-center justify-between gap-2"><label for="inp-seal-custom-color" class="text-[11px] font-bold text-slate-600">कस्टम मुहर रंग:</label><input id="inp-seal-custom-color" type="color" value="#4338ca" oninput="setSealColor(this.value)" class="w-9 h-7 rounded cursor-pointer border border-slate-300 bg-white" /></div>
+              <div class="grid grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200">
+                <div><div class="flex justify-between text-[10.5px] font-bold text-slate-700"><span>आकार</span><span id="lbl-seal-size" class="text-indigo-700">46px</span></div><input id="inp-seal-size" type="range" min="38" max="62" value="46" oninput="updateSealSize(this.value)" class="w-full accent-indigo-600 cursor-pointer" /></div>
+                <div><div class="flex justify-between text-[10.5px] font-bold text-slate-700"><span>सफाई स्तर</span><span id="lbl-seal-clean" class="text-emerald-700">68%</span></div><input id="inp-seal-clean" type="range" min="25" max="95" value="68" oninput="updateSealCleanStrength(this.value)" class="w-full accent-emerald-600 cursor-pointer" /></div>
+              </div>
+              <div class="flex justify-center py-2 bg-slate-100/80 rounded-xl border border-dashed border-slate-300"><div id="seal-inline-preview" class="w-24 h-24 flex items-center justify-center"></div></div>
+            </div>
           </div>
-          <div id="seal-adjuster-body" class="hidden space-y-3 pt-2 border-t border-slate-100 text-xs">
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="setSealColor('#4338ca')" class="py-1.5 rounded-lg bg-indigo-700 text-white text-[11px] font-bold cursor-pointer">बैंगनी</button>
-              <button type="button" onclick="setSealColor('#1d4ed8')" class="py-1.5 rounded-lg bg-blue-700 text-white text-[11px] font-bold cursor-pointer">नीला</button>
-              <button type="button" onclick="setSealColor('#b91c1c')" class="py-1.5 rounded-lg bg-red-700 text-white text-[11px] font-bold cursor-pointer">लाल</button>
-              <button type="button" onclick="setSealOriginalColor()" class="py-1.5 rounded-lg bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer">असली</button>
-            </div>
-            <div class="flex items-center justify-between gap-2"><label for="inp-seal-custom-color" class="text-[11px] font-bold text-slate-600">कस्टम मुहर रंग:</label><input id="inp-seal-custom-color" type="color" value="#4338ca" oninput="setSealColor(this.value)" class="w-9 h-7 rounded cursor-pointer border border-slate-300 bg-white" /></div>
-            <div class="grid grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div><div class="flex justify-between text-[10.5px] font-bold text-slate-700"><span>आकार</span><span id="lbl-seal-size" class="text-indigo-700">46px</span></div><input id="inp-seal-size" type="range" min="38" max="62" value="46" oninput="updateSealSize(this.value)" class="w-full accent-indigo-600 cursor-pointer" /></div>
-              <div><div class="flex justify-between text-[10.5px] font-bold text-slate-700"><span>सफाई स्तर</span><span id="lbl-seal-clean" class="text-emerald-700">68%</span></div><input id="inp-seal-clean" type="range" min="25" max="95" value="68" oninput="updateSealCleanStrength(this.value)" class="w-full accent-emerald-600 cursor-pointer" /></div>
-            </div>
-            <div class="flex justify-center py-2 bg-slate-100/80 rounded-xl border border-dashed border-slate-300"><div id="seal-inline-preview" class="w-24 h-24 flex items-center justify-center"></div></div>
+
+          <!-- 9. Default QR / Barcode Mode -->
+          <div class="bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200 flex items-center justify-between gap-2">
+            <label for="inp-qr-mode" class="text-[11px] font-extrabold text-indigo-900">9️⃣ 📊 पिछले भाग का कोड प्रकार</label>
+            <select id="inp-qr-mode" onchange="renderScannableCode()" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-[11px] font-bold"><option value="text" selected>📝 QR कोड (सीधा टेक्स्ट)</option><option value="compact">⚡ QR कोड (संक्षिप्त English)</option><option value="barcode">📊 बारकोड (Emp. Code)</option></select>
+          </div>
+
+          <div class="pt-2 border-t border-indigo-200 flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="saveMasterCardTemplate()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md cursor-pointer">💾 सभी कार्ड्स हेतु मास्टर सेटिंग सेव करें</button>
+            <button type="button" onclick="resetMasterCardTemplate()" class="py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold cursor-pointer">🔄 मूल डिफ़ॉल्ट</button>
           </div>
         </div>
       </div>
 
-      <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 flex items-center justify-between gap-2">
-        <label for="inp-qr-mode" class="text-[11px] font-extrabold text-indigo-900">📊 पिछले भाग का कोड प्रकार</label>
-        <select id="inp-qr-mode" onchange="renderScannableCode()" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-[11px] font-bold"><option value="text" selected>📝 QR कोड (सीधा टेक्स्ट)</option><option value="compact">⚡ QR कोड (संक्षिप्त English)</option><option value="barcode">📊 बारकोड (Emp. Code)</option></select>
+      <!-- ===== व्यक्तिगत कर्मचारी विवरण ===== -->
+      <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200"><label for="inp-id-no" class="block text-[11px] font-extrabold text-indigo-900 mb-1">🪪 परिचय पत्र क्रमांक (ID No.)</label><input id="inp-id-no" type="text" value="CG/FIN/DNT/2026-27/0001" class="fi border-indigo-300 font-extrabold text-indigo-800" /></div>
+
+      <div class="sbox space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div><span class="block text-xs font-extrabold text-slate-800">👤 कर्मचारी विवरण (Individual Employee)</span><span class="text-[10px] font-semibold text-slate-500">नाम, पदनाम, Emp. Code, DOB/DOJ/DOR, मोबाइल, फ़ोटो व हस्ताक्षर</span></div>
+          <button type="button" id="btn-toggle-emp-details" onclick="toggleCollapsibleBox('emp-details-adjuster-body','btn-toggle-emp-details')" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer shrink-0">+</button>
+        </div>
+        <div id="emp-details-adjuster-body" class="hidden space-y-2.5 pt-2.5 border-t border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">कर्मचारी का नाम (English)</label><input id="inp-name-en" type="text" value="SHRI RAJENDRA KUMAR" class="fi uppercase" /></div>
+            <div><div class="flex items-center justify-between mb-0.5"><label class="text-[11px] font-bold text-slate-600">कर्मचारी का नाम (हिंदी)</label><label class="inline-flex items-center gap-1 text-[10px] font-extrabold text-indigo-700 cursor-pointer"><input id="inp-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="inp-name" type="text" value="श्री राजेंद्र कुमार" class="fi" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">पदनाम</label><input id="inp-designation" type="text" value="सहायक ग्रेड-2" class="fi" /></div>
+            <div><label class="fl">कर्मचारी कोड</label><input id="inp-emp-code" type="text" value="11024589" class="fi" /></div>
+          </div>
+          <div><label class="fl">रक्त समूह</label><select id="inp-blood" class="fi"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div><label class="fl">जन्म तिथि (DOB)</label><input id="inp-dob" type="date" value="1986-05-15" class="fi px-2.5" /></div>
+            <div><label class="fl">नियुक्ति तिथि (DOJ)</label><input id="inp-doj" type="date" value="2012-07-01" class="fi px-2.5" /></div>
+            <div><label class="fl">सेवानिवृत्ति (DOR)</label><input id="inp-dor" type="text" value="31/05/2048" class="fi px-2.5 border-amber-300 bg-amber-50 text-amber-900" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">मोबाइल नंबर</label><input id="inp-mobile" type="tel" maxlength="10" value="9826100001" class="fi" /></div>
+            <div><label class="fl">आपातकालीन नंबर</label><input id="inp-emergency" type="tel" maxlength="10" value="9826100002" class="fi" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">पिता / पति का नाम</label><input id="inp-father" type="text" value="श्री रामलाल वर्मा" class="fi" /></div>
+            <div><label class="fl">पदस्थापना स्थल</label><input id="inp-posting" type="text" value="कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)" class="fi" /></div>
+          </div>
+          <div><label class="fl">स्थायी निवास पता</label><textarea id="inp-address" rows="2" class="fi">वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200">
+            <div><label class="fl">📷 पासपोर्ट फ़ोटो बदलें</label><input id="inp-photo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'photo')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-100 file:text-indigo-800 cursor-pointer" /></div>
+            <div><label class="fl">✍️ धारक के हस्ताक्षर <span class="text-[9.5px] text-emerald-700">(✨ ऑटो रिमूव)</span></label><input id="inp-sign" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleEditorImageUpload(event,'sign')" class="w-full text-[10.5px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-teal-100 file:text-teal-800 cursor-pointer" /></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -473,8 +526,8 @@ DAKSHIN BASTAR DANTEWADA</div>
           </div>
         </div></div>
       </div>
-<!-- END PART 6 -->
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
         <div class="flex items-center justify-between mb-3"><span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">🔄 पिछला भाग (BACK SIDE) — मानक CR80 (85.6 × 54 mm)</span><span class="text-[11px] font-bold text-slate-500">सेवा विवरण एवं बारकोड / QR</span></div>
         <div class="card-scale-wrap"><div class="card-scale-inner">
           <div id="id-card-back" class="cr80-card flex flex-col justify-between">
@@ -513,14 +566,14 @@ DAKSHIN BASTAR DANTEWADA</div>
         <div class="text-xs font-extrabold text-emerald-950 text-center sm:text-left">✅ यदि कार्ड का पूरा विवरण व डिज़ाइन सही है, तो फाइनल कार्ड प्रीव्यू देखें और स्वीकृत करें:</div>
         <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
           <button type="button" onclick="openFinalApprovalModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-md cursor-pointer">✅ कन्फर्म करें और फाइनल कार्ड देखें</button>
-          <button type="button" id="btn-bottom-cancel-proc" onclick="cancelProcessingApplication()" class="hidden px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">✕ रद्द करें</button>
+          <button type="button" id="btn-bottom-cancel-proc" onclick="cancelProcessingApplication()" class="hidden px-3 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer">✕ रद्द करें</button>
         </div>
       </div>
     </div>
   </main>
 </div>
 
-<div id="final-approval-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-3 sm:p-5 overflow-y-auto">
+<div id="final-approval-modal" class="mbg">
   <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 my-auto">
     <div id="final-approval-header" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
       <div class="space-y-0.5"><div id="final-approval-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold">👁️ अंतिम समीक्षा</div><h3 id="final-approval-title" class="text-base sm:text-lg font-extrabold">🪪 फाइनल कार्ड प्रीव्यू एवं अंतिम स्वीकृति</h3><p id="final-approval-subtitle" class="text-[11px] text-slate-300">--</p></div>
@@ -534,7 +587,7 @@ DAKSHIN BASTAR DANTEWADA</div>
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm"><div class="text-xs font-extrabold text-slate-800 mb-2.5 border-b border-slate-100 pb-1.5">📋 सत्यापित कर्मचारी विवरण सारांश</div><div id="final-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div></div>
     </div>
     <div id="final-review-actions" class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-      <button type="button" onclick="closeModal('final-approval-modal')" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-extrabold cursor-pointer">⬅️ वापस एडिट करें</button>
+      <button type="button" onclick="closeModal('final-approval-modal')" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-900 text-xs font-extrabold cursor-pointer">⬅️ वापस एडिट करें</button>
       <button type="button" id="btn-final-approve-submit" onclick="finalizeApprovalOfActiveApp()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">✅ अंतिम स्वीकृत करें (Final Approve)</button>
     </div>
     <div id="final-approved-actions" class="hidden px-5 py-3.5 bg-emerald-50 border-t border-emerald-200 flex-wrap items-center justify-between gap-2 shrink-0">
@@ -551,15 +604,15 @@ DAKSHIN BASTAR DANTEWADA</div>
   </div>
 </div>
 
-<div id="app-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-3 sm:p-5">
+<div id="app-detail-modal" class="mbg">
   <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
     <div class="bg-indigo-950 text-white px-5 py-3.5 flex items-center justify-between shrink-0"><h3 class="text-sm font-extrabold">👁️ कर्मचारी आवेदन का पूरा विवरण</h3><button type="button" onclick="closeModal('app-detail-modal')" class="text-indigo-200 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div id="app-detail-body" class="p-4 sm:p-5 overflow-y-auto bg-slate-50 flex-1"></div>
     <div id="app-detail-footer" class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap justify-between items-center gap-2 shrink-0"></div>
   </div>
 </div>
-<!-- END PART 7 -->
-<div id="print-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4 overflow-y-auto">
+
+<div id="print-preview-modal" class="mbg">
   <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
     <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">👁️🖨️ CR80 प्रिंट प्रीव्यू (85.6 × 54 mm)</h3><p class="text-[10.5px] text-slate-300">प्रिंट से पहले Front व Back दोनों कार्ड जाँच लें</p></div><button type="button" onclick="closeModal('print-preview-modal')" class="text-slate-300 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div id="print-area-sheet" class="p-5 bg-slate-100 flex flex-col items-center gap-4 max-h-[70vh] overflow-y-auto">
@@ -573,53 +626,53 @@ DAKSHIN BASTAR DANTEWADA</div>
   </div>
 </div>
 
-<div id="whatsapp-send-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4">
+<div id="whatsapp-send-modal" class="mbg">
   <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-emerald-200">
     <div class="bg-green-700 text-white px-5 py-3.5 flex items-center justify-between"><h3 class="text-sm font-extrabold">📲 कर्मचारी को WhatsApp पर PDF भेजें</h3><button type="button" onclick="closeModal('whatsapp-send-modal')" class="text-green-100 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div class="p-5 space-y-3.5 text-xs">
       <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1"><div class="font-extrabold text-slate-900" id="wa-emp-name">--</div><div class="text-[11px] font-bold text-emerald-800">ID क्र.: <span id="wa-emp-id">--</span></div></div>
-      <div><label for="wa-mobile-input" class="block font-bold text-slate-700 mb-1">कर्मचारी का WhatsApp नंबर (10 अंक):</label><input id="wa-mobile-input" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold outline-none focus:ring-2 focus:ring-green-500" /></div>
+      <div><label for="wa-mobile-input" class="fpl">कर्मचारी का WhatsApp नंबर (10 अंक):</label><input id="wa-mobile-input" type="tel" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" class="fp text-sm font-extrabold" /></div>
       <div class="space-y-2 pt-1">
-        <button type="button" onclick="downloadPdfAndOpenWhatsApp()" class="w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-extrabold shadow cursor-pointer">📲 PDF के साथ WhatsApp भेजें / डाउनलोड करें</button>
-        <button type="button" onclick="sharePdfNativeMobile()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow cursor-pointer">📤 सीधा PDF फ़ाइल शेयर करें (Device Share)</button>
-        <a id="wa-direct-chat-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">💬 केवल WhatsApp संदेश खोलें</a>
+        <button type="button" onclick="downloadPdfAndOpenWhatsApp()" class="w-full py-2.5 rounded-xl bg-green-600 text-white font-extrabold shadow cursor-pointer">📲 PDF के साथ WhatsApp भेजें / डाउनलोड करें</button>
+        <button type="button" onclick="sharePdfNativeMobile()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold shadow cursor-pointer">📤 सीधा PDF फ़ाइल शेयर करें (Device Share)</button>
+        <a id="wa-direct-chat-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-slate-100 text-slate-800 font-bold">💬 केवल WhatsApp संदेश खोलें</a>
       </div>
     </div>
   </div>
 </div>
 
-<div id="delete-confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/75 p-4">
+<div id="delete-confirm-modal" class="mbg z-[60]">
   <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-rose-200">
     <div class="bg-rose-700 text-white px-5 py-3.5 flex items-center justify-between"><h3 class="text-sm font-extrabold">🗑️ आवेदन हटाने की पुष्टि</h3><button type="button" onclick="closeModal('delete-confirm-modal')" class="text-rose-100 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div class="p-5 space-y-4 text-xs"><p class="text-slate-700 font-semibold leading-relaxed">क्या आप वाकई इस आवेदन को स्थायी रूप से हटाना चाहते हैं?</p><div class="flex justify-end gap-2"><button type="button" onclick="closeModal('delete-confirm-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold cursor-pointer">रद्द करें</button><button type="button" onclick="confirmDeleteApplication()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold cursor-pointer">हाँ, हटाएँ</button></div></div>
   </div>
 </div>
 
-<div id="admin-creds-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/75 p-4 overflow-y-auto">
+<div id="admin-creds-modal" class="mbg z-[60]">
   <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200 my-auto">
     <div class="bg-indigo-950 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">🔑 Admin ID, पासवर्ड एवं सुरक्षा सेटिंग्स</h3><p class="text-[10px] text-emerald-300 font-semibold">🛡️ सॉल्टेड SHA-256 एन्क्रिप्शन सक्रिय</p></div><button type="button" onclick="closeModal('admin-creds-modal')" class="text-indigo-200 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <form onsubmit="saveAdminCredentialsForm(event)" class="p-5 space-y-3 text-xs">
       <div id="creds-form-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-center"></div>
       <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
         <label for="curr-admin-pass-input" class="block font-extrabold text-amber-950 mb-1">🔒 वर्तमान पासवर्ड (अनिवार्य) <span class="text-rose-600">*</span></label>
-        <div class="relative"><input id="curr-admin-pass-input" type="password" required autocomplete="current-password" placeholder="वर्तमान पासवर्ड लिखें" class="w-full px-3 py-2 pr-9 rounded-xl border border-amber-300 bg-white text-xs font-bold outline-none" /><button type="button" onclick="toggleInputVisibility('curr-admin-pass-input')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div>
+        <div class="relative"><input id="curr-admin-pass-input" type="password" required autocomplete="current-password" placeholder="वर्तमान पासवर्ड लिखें" class="fi pr-9 border-amber-300" /><button type="button" onclick="toggleInputVisibility('curr-admin-pass-input')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div><label for="new-admin-id-input" class="block font-bold text-slate-700 mb-1">नया Admin ID <span class="text-rose-600">*</span></label><input id="new-admin-id-input" type="text" required minlength="3" maxlength="40" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /></div>
-        <div><label for="new-admin-pass-input" class="block font-bold text-slate-700 mb-1">नया पासवर्ड <span class="text-rose-600">*</span></label><div class="relative"><input id="new-admin-pass-input" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="w-full px-3 py-2 pr-8 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /><button type="button" onclick="toggleInputVisibility('new-admin-pass-input')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div></div>
+        <div><label for="new-admin-id-input" class="fpl">नया Admin ID <span class="text-rose-600">*</span></label><input id="new-admin-id-input" type="text" required minlength="3" maxlength="40" class="fi font-extrabold" /></div>
+        <div><label for="new-admin-pass-input" class="fpl">नया पासवर्ड <span class="text-rose-600">*</span></label><div class="relative"><input id="new-admin-pass-input" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="fi pr-8 font-extrabold" /><button type="button" onclick="toggleInputVisibility('new-admin-pass-input')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div></div>
       </div>
       <div class="text-[10.5px] text-slate-500 font-semibold">ℹ️ पासवर्ड में कम से कम <strong>8 अक्षर</strong> और <strong>अंग्रेज़ी अक्षर + संख्या दोनों</strong> अनिवार्य हैं।</div>
       <div class="pt-2 border-t border-slate-200 space-y-2.5">
         <div class="text-[11px] font-extrabold text-indigo-900">🛡️ रिकवरी हेतु सुरक्षा प्रश्न अपडेट करें:</div>
-        <select id="new-admin-sec-q" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none"><option value="आपका गृह / पदस्थापना जिला कौन सा है?">आपका गृह / पदस्थापना जिला कौन सा है?</option><option value="आपका पसंदीदा कार्यालय / कोषालय कोड क्या है?">आपका पसंदीदा कार्यालय / कोषालय कोड क्या है?</option><option value="आपकी प्रथम पदस्थापना का शहर कौन सा है?">आपकी प्रथम पदस्थापना का शहर कौन सा है?</option><option value="आपका गुप्त रिकवरी शब्द (Secret Word) क्या है?">आपका गुप्त रिकवरी शब्द (Secret Word) क्या है?</option></select>
-        <div class="relative"><input id="new-admin-sec-a" type="password" minlength="3" maxlength="64" placeholder="नया गुप्त उत्तर (खाली छोड़ने पर पुराना रहेगा)" class="w-full px-3 py-2 pr-9 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /><button type="button" onclick="toggleInputVisibility('new-admin-sec-a')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div>
+        <select id="new-admin-sec-q" class="fi"><option value="आपका गृह / पदस्थापना जिला कौन सा है?">आपका गृह / पदस्थापना जिला कौन सा है?</option><option value="आपका पसंदीदा कार्यालय / कोषालय कोड क्या है?">आपका पसंदीदा कार्यालय / कोषालय कोड क्या है?</option><option value="आपकी प्रथम पदस्थापना का शहर कौन सा है?">आपकी प्रथम पदस्थापना का शहर कौन सा है?</option><option value="आपका गुप्त रिकवरी शब्द (Secret Word) क्या है?">आपका गुप्त रिकवरी शब्द (Secret Word) क्या है?</option></select>
+        <div class="relative"><input id="new-admin-sec-a" type="password" minlength="3" maxlength="64" placeholder="नया गुप्त उत्तर (खाली छोड़ने पर पुराना रहेगा)" class="fi pr-9 font-extrabold" /><button type="button" onclick="toggleInputVisibility('new-admin-sec-a')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 cursor-pointer">👁️</button></div>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-100"><button type="button" onclick="closeModal('admin-creds-modal')" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold cursor-pointer">रद्द करें</button><button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-extrabold cursor-pointer">🔐 एन्क्रिप्ट कर सुरक्षित करें</button></div>
     </form>
   </div>
 </div>
-<!-- END PART 8 -->
-<div id="forgot-admin-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/80 p-4">
+
+<div id="forgot-admin-modal" class="mbg z-[65]">
   <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200">
     <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">🔑 Admin ID / पासवर्ड रिकवरी</h3><p class="text-[10.5px] text-amber-300">बिना डेटा खोए लॉगिन सुरक्षित रूप से रीसेट करें</p></div><button type="button" onclick="closeModal('forgot-admin-modal')" class="text-indigo-200 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex gap-2">
@@ -630,10 +683,10 @@ DAKSHIN BASTAR DANTEWADA</div>
       <div id="rec-sec-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-center"></div>
       <form onsubmit="handleSecurityQuestionRecovery(event)" class="space-y-3">
         <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200"><div class="text-[10px] font-bold text-indigo-700">आपका सुरक्षा प्रश्न:</div><div id="rec-sec-question-display" class="font-extrabold text-slate-900 mt-0.5">--</div></div>
-        <div><label for="rec-sec-answer-input" class="block font-bold text-slate-700 mb-1">सुरक्षा उत्तर <span class="text-rose-600">*</span></label><input id="rec-sec-answer-input" type="password" required placeholder="अपना गोपनीय उत्तर लिखें" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold outline-none" /></div>
+        <div><label for="rec-sec-answer-input" class="fpl">सुरक्षा उत्तर <span class="text-rose-600">*</span></label><input id="rec-sec-answer-input" type="password" required placeholder="अपना गोपनीय उत्तर लिखें" class="fi py-2" /></div>
         <div class="grid grid-cols-2 gap-2.5">
-          <div><label for="rec-new-id" class="block font-bold text-slate-700 mb-1">नया Admin ID <span class="text-rose-600">*</span></label><input id="rec-new-id" type="text" required minlength="3" maxlength="40" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /></div>
-          <div><label for="rec-new-pass" class="block font-bold text-slate-700 mb-1">नया पासवर्ड <span class="text-rose-600">*</span></label><input id="rec-new-pass" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /></div>
+          <div><label for="rec-new-id" class="fpl">नया Admin ID <span class="text-rose-600">*</span></label><input id="rec-new-id" type="text" required minlength="3" maxlength="40" class="fi py-2 font-extrabold" /></div>
+          <div><label for="rec-new-pass" class="fpl">नया पासवर्ड <span class="text-rose-600">*</span></label><input id="rec-new-pass" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="fi py-2 font-extrabold" /></div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold shadow cursor-pointer">✅ सत्यापित करें एवं नया पासवर्ड सेट करें</button>
       </form>
@@ -642,10 +695,10 @@ DAKSHIN BASTAR DANTEWADA</div>
       <div id="rec-master-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-center"></div>
       <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-semibold">🛡️ कार्यालय प्रमुख द्वारा प्रदत्त गोपनीय <strong>कार्यालय रिकवरी कोड</strong> दर्ज कर नया मजबूत पासवर्ड सेट करें।</div>
       <form onsubmit="handleMasterCodeRecovery(event)" class="space-y-3">
-        <div><label for="rec-master-code-input" class="block font-bold text-slate-700 mb-1">कार्यालय रिकवरी कोड <span class="text-rose-600">*</span></label><input id="rec-master-code-input" type="password" required placeholder="गोपनीय रिकवरी कोड दर्ज करें" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-extrabold uppercase outline-none" /></div>
+        <div><label for="rec-master-code-input" class="fpl">कार्यालय रिकवरी कोड <span class="text-rose-600">*</span></label><input id="rec-master-code-input" type="password" required placeholder="गोपनीय रिकवरी कोड दर्ज करें" class="fi py-2 font-mono font-extrabold uppercase" /></div>
         <div class="grid grid-cols-2 gap-2.5">
-          <div><label for="rec-master-new-id" class="block font-bold text-slate-700 mb-1">नया Admin ID <span class="text-rose-600">*</span></label><input id="rec-master-new-id" type="text" required minlength="3" maxlength="40" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /></div>
-          <div><label for="rec-master-new-pass" class="block font-bold text-slate-700 mb-1">नया पासवर्ड <span class="text-rose-600">*</span></label><input id="rec-master-new-pass" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-extrabold outline-none" /></div>
+          <div><label for="rec-master-new-id" class="fpl">नया Admin ID <span class="text-rose-600">*</span></label><input id="rec-master-new-id" type="text" required minlength="3" maxlength="40" class="fi py-2 font-extrabold" /></div>
+          <div><label for="rec-master-new-pass" class="fpl">नया पासवर्ड <span class="text-rose-600">*</span></label><input id="rec-master-new-pass" type="password" required minlength="8" maxlength="64" placeholder="8+ अक्षर व अंक" class="fi py-2 font-extrabold" /></div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold shadow cursor-pointer">🔐 सत्यापित करें एवं नया पासवर्ड सेट करें</button>
       </form>
@@ -653,7 +706,7 @@ DAKSHIN BASTAR DANTEWADA</div>
   </div>
 </div>
 
-<div id="cloud-config-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/80 p-4 overflow-y-auto">
+<div id="cloud-config-modal" class="mbg z-[65]">
   <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-emerald-200 my-auto">
     <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">☁️ क्लाउड डेटाबेस एवं Firestore सुरक्षा नियम</h3><p class="text-[10.5px] text-emerald-200">सिंक व सर्वर-साइड सुरक्षा नियम कॉन्फ़िगर करें</p></div><button type="button" onclick="closeModal('cloud-config-modal')" class="text-emerald-200 hover:text-white text-lg font-bold cursor-pointer">✕</button></div>
     <div class="p-5 space-y-3.5 text-xs max-h-[82vh] overflow-y-auto">
@@ -679,15 +732,15 @@ service cloud.firestore {
 }</pre>
       </div>
       <form onsubmit="handleCustomCloudConfigSubmit(event)" class="space-y-2.5 pt-1 border-t border-slate-200">
-        <label for="inp-custom-firebase-json" class="block font-bold text-slate-700">कस्टम Firebase Config (JSON):</label>
-        <textarea id="inp-custom-firebase-json" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px] outline-none"></textarea>
+        <label for="inp-custom-firebase-json" class="fpl">कस्टम Firebase Config (JSON):</label>
+        <textarea id="inp-custom-firebase-json" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="fi font-mono text-[11px]"></textarea>
         <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('cloud-config-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold cursor-pointer">बंद करें</button><button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold shadow cursor-pointer">☁️ क्लाउड कनेक्ट करें</button></div>
       </form>
     </div>
   </div>
 </div>
 
-<div id="bulk-print-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/80 p-3 sm:p-5 overflow-y-auto">
+<div id="bulk-print-modal" class="mbg z-[65]">
   <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-violet-200 my-auto">
     <div class="bg-gradient-to-r from-violet-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0"><div><h3 class="text-sm sm:text-base font-extrabold">🖨️ बल्क A4 शीट प्रिंट एवं PDF जनरेटर</h3><p id="bulk-modal-subtitle" class="text-[11px] text-violet-200 mt-0.5">प्रति A4 पेज 4 कर्मचारी कार्ड (85.6 × 54 mm)</p></div><button type="button" onclick="closeModal('bulk-print-modal')" class="text-violet-200 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button></div>
     <div class="p-4 sm:p-5 overflow-y-auto bg-slate-50 flex-1 space-y-4">
@@ -710,7 +763,7 @@ service cloud.firestore {
   <div class="direct-print-block"><div class="direct-print-label">FRONT SIDE (85.6 × 54 mm)</div><img id="direct-print-front-img" src="" alt="Front Card" class="direct-print-img" /></div>
   <div class="direct-print-block"><div class="direct-print-label">BACK SIDE (85.6 × 54 mm)</div><img id="direct-print-back-img" src="" alt="Back Card" class="direct-print-img" /></div>
 </div>
-<!-- END PART 9 -->
+
 <script type="module">
 import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -779,11 +832,10 @@ window.CloudBridge={
 };
 connectCloudDatabase();
 </script>
-<!-- END PART 10 -->
 <script>
 'use strict';
 const $=(id)=>document.getElementById(id);
-const STORAGE_KEY_APPS='cg_id_portal_applications_v2',STORAGE_KEY_SEQ='cg_id_portal_fy_seq_v2',STORAGE_KEY_CUSTOM_LOGO='cg_id_portal_custom_logo_v2',STORAGE_KEY_ADMIN_CREDS='cg_id_portal_admin_creds_v2',STORAGE_KEY_LEGACY_CREDS='cg_id_portal_admin_creds_v1',STORAGE_KEY_LOGIN_GUARD='cg_id_portal_login_guard_v1';
+const STORAGE_KEY_APPS='cg_id_portal_applications_v2',STORAGE_KEY_SEQ='cg_id_portal_fy_seq_v2',STORAGE_KEY_CUSTOM_LOGO='cg_id_portal_custom_logo_v2',STORAGE_KEY_MASTER_TEMPLATE='cg_id_portal_master_template_v1',STORAGE_KEY_ADMIN_CREDS='cg_id_portal_admin_creds_v2',STORAGE_KEY_LEGACY_CREDS='cg_id_portal_admin_creds_v1',STORAGE_KEY_LOGIN_GUARD='cg_id_portal_login_guard_v1';
 const MAX_LOGIN_ATTEMPTS=5,LOCKOUT_DURATION_MS=300000,ADMIN_IDLE_TIMEOUT_MS=900000,ADMIN_IDLE_WARN_MS=840000;
 const BOOTSTRAP_SALT_PASS='cg_dnt_fin_salt_p1',BOOTSTRAP_SALT_SEC='cg_dnt_fin_salt_s1',BOOTSTRAP_SALT_MASTER='cg_dnt_fin_salt_m1';
 
@@ -806,7 +858,11 @@ const HEADER_THEMES=[
   {name:'रॉयल बर्गेन्डी-स्लेट',c1:'#500724',c2:'#831843',c3:'#1e293b',angle:95,foot:'#500724'}
 ];
 const SECURITY_PATTERNS=[
-  {id:'guilloche',icon:'🌊',name:'गिलोशे वेव',title:'बैंकनोट / पासपोर्ट शैली गिलोशे तरंग पैटर्न'},
+  {id:'rainbow_guilloche',icon:'🌈',name:'रेनबो बैंकनोट',title:'ड्यूल-टोन बैंकनोट रेनबो गिलोशे + एंटी-कॉपी फ्रेम'},
+  {id:'microprint_dna',icon:'🧬',name:'माइक्रो-DNA',title:'डबल-हेलिक्स तरंग + डायनामिक ID हैश माइक्रोप्रिंट'},
+  {id:'moire_vault',icon:'🔐',name:'मोइरे वॉल्ट',title:'ऑप्टिकल मोइरे एंटी-फोटोकॉपी इंटरफ़ेरेंस पैटर्न'},
+  {id:'chakra_shield',icon:'🛡️',name:'चक्र शील्ड',title:'रेडियल सुरक्षा चक्र + चारों कोनों पर एंटी-स्कैन शील्ड'},
+  {id:'guilloche',icon:'🌊',name:'गिलोशे वेव',title:'पासपोर्ट शैली मल्टी-हार्मोनिक गिलोशे तरंग'},
   {id:'lattice',icon:'🔷',name:'माइक्रो जाली',title:'सूक्ष्म जियोमेट्रिक डायमंड सुरक्षा जाली'},
   {id:'rosette',icon:'☸️',name:'चक्र रोसेट',title:'केंद्रीय एवं कोणीय स्पाइरोग्राफ सुरक्षा चक्र'},
   {id:'hexmesh',icon:'⬡',name:'हेक्स मेश',title:'क्रिप्टोग्राफिक हेक्सागोनल सुरक्षा ग्रिड'},
@@ -818,7 +874,8 @@ const DEFAULT_AVATAR_SVG='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(
 let allApplications=[],verifiedPublicAppsMap=new Map(),fySequenceMap={},isAdminLoggedIn=false,lastAdminActivityAt=Date.now(),idleWarnShown=false,idleCheckInterval=null,isCloudConnected=false,cloudStatusDetail='क्लाउड कनेक्ट हो रहा है...',isSubmittingPublicForm=false;
 let activeAdminFilter='all',adminSearchQuery='',adminBloodFilter='all',adminSortOrder='newest',selectedBulkIds=new Set(),cachedBulkPairs=[],activeProcessingAppId=null,activeApprovedAppId=null,lastApprovedManualId='',pendingDeleteAppId=null;
 let pubPhotoDataUrl='',pubSignDataUrl='',customLogoDataUrl='',rawCustomLogoDataUrl='',logoBgRemoveEnabled=true,logoInnerWhiteEnabled=false,logoCleanTolerance=45;
-let customSealDataUrl='',rawCustomSealDataUrl='',currentSealColor='#4338ca',sealUseOriginalColor=false,sealCleanStrength=68,sealSizePx=46,activeThemeIndex=0,activeSecurityPattern='guilloche',cachedFrontDataUrl='',cachedBackDataUrl='',toastTimer=null;
+let customSealDataUrl='',rawCustomSealDataUrl='',currentSealColor='#4338ca',sealUseOriginalColor=false,sealCleanStrength=68,sealSizePx=46,customAuthSignDataUrl='',savedMasterTemplate=null;
+let activeThemeIndex=0,activeSecurityPattern='rainbow_guilloche',cachedFrontDataUrl='',cachedBackDataUrl='',toastTimer=null;
 
 function encodeUtf8Bytes(str){if(typeof TextEncoder!=='undefined')return Array.from(new TextEncoder().encode(str));const u=unescape(encodeURIComponent(str)),b=[];for(let i=0;i<u.length;i++)b.push(u.charCodeAt(i));return b;}
 function sha256Hex(inputStr){
@@ -830,7 +887,7 @@ function sha256Hex(inputStr){
   for(let i=0;i<bytes.length;i+=64){
     for(let t=0;t<16;t++){const o=i+t*4;W[t]=((bytes[o]<<24)|(bytes[o+1]<<16)|(bytes[o+2]<<8)|bytes[o+3])>>>0;}
     for(let t=16;t<64;t++){const s0=rotr(7,W[t-15])^rotr(18,W[t-15])^(W[t-15]>>>3),s1=rotr(17,W[t-2])^rotr(19,W[t-2])^(W[t-2]>>>10);W[t]=(W[t-16]+s0+W[t-7]+s1)>>>0;}
-    let [a,b,c,d,e,f,g,h]=H;
+    let[a,b,c,d,e,f,g,h]=H;
     for(let t=0;t<64;t++){const S1=rotr(6,e)^rotr(11,e)^rotr(25,e),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[t]+W[t])>>>0,S0=rotr(2,a)^rotr(13,a)^rotr(22,a),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
     H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
   }
@@ -859,7 +916,7 @@ const markAdminActivity=()=>{if(isAdminLoggedIn){lastAdminActivityAt=Date.now();
 function stopAdminIdleMonitor(){if(idleCheckInterval){clearInterval(idleCheckInterval);idleCheckInterval=null;}}
 function startAdminIdleMonitor(){stopAdminIdleMonitor();lastAdminActivityAt=Date.now();idleWarnShown=false;idleCheckInterval=setInterval(()=>{if(!isAdminLoggedIn)return;const idle=Date.now()-lastAdminActivityAt;if(idle>=ADMIN_IDLE_TIMEOUT_MS)logoutAdminToGateway(true);else if(idle>=ADMIN_IDLE_WARN_MS&&!idleWarnShown){idleWarnShown=true;showToast('⚠️ 1 मिनट में निष्क्रियता के कारण एडमिन सत्र स्वतः लॉगआउट होगा।');}},20000);}
 ['mousemove','keydown','click','touchstart'].forEach((ev)=>window.addEventListener(ev,markAdminActivity,{passive:true}));
-// END PART 11
+
 function normalizeAndSecureAdminCreds(raw){
   const def=buildDefaultAdminCreds();if(!raw||typeof raw!=='object')return def;
   if(raw.passwordHash&&raw.passwordSalt)return{adminId:String(raw.adminId||'admin'),passwordSalt:String(raw.passwordSalt),passwordHash:String(raw.passwordHash),secQuestion:String(raw.secQuestion||def.secQuestion),secAnswerSalt:String(raw.secAnswerSalt||def.secAnswerSalt),secAnswerHash:String(raw.secAnswerHash||def.secAnswerHash),isDefaultPassword:Boolean(raw.isDefaultPassword)};
@@ -870,6 +927,7 @@ function persistAdminCredsLocally(){try{const{adminId,passwordSalt,passwordHash,
 function loadLocalFallbackStorage(){
   try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY_SEQ)||'null');if(s&&typeof s==='object')fySequenceMap=s;}catch{}
   try{const l=localStorage.getItem(STORAGE_KEY_CUSTOM_LOGO);if(l)customLogoDataUrl=sanitizeImageDataUrl(l,'');}catch{}
+  try{const mt=JSON.parse(localStorage.getItem(STORAGE_KEY_MASTER_TEMPLATE)||'null');if(mt&&typeof mt==='object')savedMasterTemplate=mt;}catch{}
   try{const c=localStorage.getItem(STORAGE_KEY_ADMIN_CREDS)||localStorage.getItem(STORAGE_KEY_LEGACY_CREDS);if(c){storedAdminCreds=normalizeAndSecureAdminCreds(JSON.parse(c));persistAdminCredsLocally();}}catch{}
   try{if(!isCloudConnected){const a=JSON.parse(localStorage.getItem(STORAGE_KEY_APPS)||'null');if(Array.isArray(a))allApplications=a;}}catch{}
 }
@@ -888,11 +946,14 @@ window.onCloudApplicationsUpdated=function(appsList){if(!isAdminLoggedIn)return;
 window.onCloudSettingsUpdated=function(data){
   if(!data||typeof data!=='object')return;
   if(data.fySequenceMap&&typeof data.fySequenceMap==='object')fySequenceMap=data.fySequenceMap;
-  if(typeof data.customLogoDataUrl==='string'){const s=sanitizeImageDataUrl(data.customLogoDataUrl,'');if(s!==customLogoDataUrl){customLogoDataUrl=s;try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,s);}catch{}renderAllLogos();}}
+  if(data.cardTemplate&&typeof data.cardTemplate==='object'){
+    if(!savedMasterTemplate||data.cardTemplate.updatedAt!==savedMasterTemplate.updatedAt)applyMasterCardTemplate(data.cardTemplate,true);
+  }else if(typeof data.customLogoDataUrl==='string'){const s=sanitizeImageDataUrl(data.customLogoDataUrl,'');if(s!==customLogoDataUrl){customLogoDataUrl=s;try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,s);}catch{}renderAllLogos();}}
   if(data.adminCreds&&typeof data.adminCreds==='object'){storedAdminCreds=normalizeAndSecureAdminCreds(data.adminCreds);persistAdminCredsLocally();updateDefaultPasswordWarningBanner();}
   const fy=getCurrentFinancialYear();if($('inbox-next-id-display'))$('inbox-next-id-display').textContent=getNextIdNumberPreview(fy);
   if(!activeProcessingAppId&&!activeApprovedAppId&&$('inp-id-no'))$('inp-id-no').value=getNextIdNumberPreview(fy);
 };
+
 function openCloudConfigModal(){window.updateCloudStatusUI(isCloudConnected,cloudStatusDetail);openModal('cloud-config-modal');}
 function fallbackCopy(t,m){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast(m);}catch{showToast(t);}document.body.removeChild(ta);}
 function copyTextToClipboard(t,m){if(!t)return;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>showToast(m)).catch(()=>fallbackCopy(t,m));else fallbackCopy(t,m);}
@@ -921,20 +982,172 @@ async function allocateNextIdNumber(fy){
 }
 function toggleCollapsibleBox(bId,btnId,onOpen){
   const b=$(bId),btn=$(btnId);if(!b||!btn)return;const o=b.classList.contains('hidden');b.classList.toggle('hidden',!o);btn.textContent=o?'−':'+';
-  btn.className=o?'w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer shrink-0':'w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold flex items-center justify-center shadow-sm cursor-pointer shrink-0';
+  btn.className=o?'w-7 h-7 rounded-lg bg-rose-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer shrink-0':'w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer shrink-0';
   if(o&&typeof onOpen==='function')onOpen();
+}
+
+// ===== MASTER CARD TEMPLATE ENGINE (1-Time Setup -> Auto Apply to All & Bulk) =====
+function toggleMasterDesignSection(forceOpen){
+  const b=$('master-design-panel-body'),btn=$('btn-toggle-master-design');if(!b||!btn)return;
+  const open=typeof forceOpen==='boolean'?forceOpen:b.classList.contains('hidden');
+  b.classList.toggle('hidden',!open);btn.textContent=open?'−':'+';
+}
+function updateMasterTemplateStatusUI(){
+  const txt=$('master-tpl-status-text'),dash=$('dash-master-tpl-status');
+  if(savedMasterTemplate?.updatedAt){
+    const dt=new Date(savedMasterTemplate.updatedAt).toLocaleString('hi-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    if(txt)txt.textContent=`✅ सेव (${dt}) — सभी कार्ड्स व बल्क PDF पर स्वतः लागू`;
+    if(dash)dash.textContent=`✅ मास्टर डिज़ाइन सेव है (${dt})`;
+  }else{
+    if(txt)txt.textContent='16 थीम, 8 एंटी-कॉपी पैटर्न, लोगो, मुहर, शीर्षक व हस्ताक्षर एक साथ सेव करें';
+    if(dash)dash.textContent='ℹ️ डिफ़ॉल्ट टेम्पलेट सक्रिय';
+  }
+}
+function collectCurrentMasterTemplate(){
+  return{
+    themeIndex:activeThemeIndex,
+    c1:$('inp-custom-header-start')?.value||'#9a2a0a',
+    c2:$('inp-custom-header-mid')?.value||'#9d300f',
+    c3:$('inp-custom-header-end')?.value||'#263987',
+    angle:Number($('inp-custom-header-angle')?.value??90),
+    footBg:$('card-back-footer')?.style.background||'#1e3a8a',
+    secPattern:activeSecurityPattern,
+    secPatOpacity:Number($('inp-sec-pattern-opacity')?.value??12),
+    secPatColor:$('inp-sec-pattern-color')?.value||'#1e3a8a',
+    cardTint:$('inp-custom-tint')?.value||'#ffffff',
+    govtTitle:$('inp-govt-title')?.value||'छत्तीसगढ़ शासन (वित्त विभाग)',
+    govtTitleEn:$('inp-govt-title-en')?.value||'GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)',
+    officeTitle:$('inp-office-title')?.value||'कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)',
+    returnAddress:$('inp-return-address')?.value||'कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)',
+    authority:$('inp-authority')?.value||'COLLECTOR\nDAKSHIN BASTAR DANTEWADA',
+    authSignDataUrl:sanitizeImageDataUrl(customAuthSignDataUrl,''),
+    customLogoDataUrl:sanitizeImageDataUrl(customLogoDataUrl,''),
+    wmSize:Number($('inp-wm-size')?.value||180),
+    wmOpacity:Number($('inp-wm-opacity')?.value??20),
+    logoBgRemove:Boolean(logoBgRemoveEnabled),
+    logoInnerWhite:Boolean(logoInnerWhiteEnabled),
+    logoCleanTol:Number(logoCleanTolerance||45),
+    bgTextEn:$('inp-bg-text-en')?.value??'GOVERNMENT OF CHHATTISGARH FINANCE DEPARTMENT',
+    bgTextHi:$('inp-bg-text-hi')?.value??'छत्तीसगढ़ शासन वित्त विभाग',
+    bgTextSize:Number($('inp-bg-text-size')?.value??10),
+    bgTextGap:Number($('inp-bg-text-gap')?.value??17),
+    bgTextOpacity:Number($('inp-bg-text-opacity')?.value??10),
+    bgTextAngle:Number($('inp-bg-text-angle')?.value??-22),
+    showSeal:$('chk-show-seal')?.checked!==false,
+    sealColor:currentSealColor||'#4338ca',
+    sealUseOriginal:Boolean(sealUseOriginalColor),
+    sealSize:Number(sealSizePx||46),
+    sealClean:Number(sealCleanStrength||68),
+    customSealDataUrl:sanitizeImageDataUrl(customSealDataUrl,''),
+    qrMode:$('inp-qr-mode')?.value||'text',
+    updatedAt:new Date().toISOString()
+  };
+}
+function applyMasterCardTemplate(tpl,persistLocal=false){
+  if(!tpl||typeof tpl!=='object')return;
+  savedMasterTemplate={...tpl};
+  if(persistLocal){try{localStorage.setItem(STORAGE_KEY_MASTER_TEMPLATE,JSON.stringify(savedMasterTemplate));}catch{}}
+  invalidateCardCache();
+  if(typeof tpl.themeIndex==='number'&&tpl.themeIndex>=0&&tpl.themeIndex<HEADER_THEMES.length){applyHeaderTheme(tpl.themeIndex);}
+  else{
+    $('inp-custom-header-start').value=tpl.c1||'#9a2a0a';$('inp-custom-header-mid').value=tpl.c2||'#9d300f';
+    $('inp-custom-header-end').value=tpl.c3||'#263987';$('inp-custom-header-angle').value=String(tpl.angle??90);
+    applyCustomHeaderTheme();if(tpl.footBg)$('card-back-footer').style.background=tpl.footBg;
+  }
+  if(typeof tpl.secPatOpacity==='number')$('inp-sec-pattern-opacity').value=String(tpl.secPatOpacity);
+  if(tpl.secPatColor)$('inp-sec-pattern-color').value=tpl.secPatColor;
+  if(tpl.secPattern)selectSecurityPattern(tpl.secPattern);
+  if(tpl.cardTint)applyCustomCardTint(tpl.cardTint);
+  if(typeof tpl.govtTitle==='string')$('inp-govt-title').value=tpl.govtTitle;
+  if(typeof tpl.govtTitleEn==='string')$('inp-govt-title-en').value=tpl.govtTitleEn;
+  if(typeof tpl.officeTitle==='string')$('inp-office-title').value=tpl.officeTitle;
+  if(typeof tpl.returnAddress==='string')$('inp-return-address').value=tpl.returnAddress;
+  if(typeof tpl.authority==='string')$('inp-authority').value=tpl.authority;
+  customAuthSignDataUrl=sanitizeImageDataUrl(tpl.authSignDataUrl||'','');
+  const asi=$('disp-auth-sign');if(asi){if(customAuthSignDataUrl){asi.src=customAuthSignDataUrl;asi.classList.remove('hidden');}else{asi.src='';asi.classList.add('hidden');}}
+  customLogoDataUrl=sanitizeImageDataUrl(tpl.customLogoDataUrl||'','');
+  logoBgRemoveEnabled=tpl.logoBgRemove!==false;logoInnerWhiteEnabled=Boolean(tpl.logoInnerWhite);logoCleanTolerance=Number(tpl.logoCleanTol||45);
+  $('inp-wm-size').value=String(tpl.wmSize||180);$('inp-wm-opacity').value=String(tpl.wmOpacity??20);
+  $('chk-logo-bg-remove').checked=logoBgRemoveEnabled;$('chk-logo-inner-white').checked=logoInnerWhiteEnabled;
+  $('inp-logo-clean').value=String(logoCleanTolerance);$('lbl-logo-clean').textContent=`${logoCleanTolerance}%`;
+  renderAllLogos();
+  if(typeof tpl.bgTextEn==='string')$('inp-bg-text-en').value=tpl.bgTextEn;
+  if(typeof tpl.bgTextHi==='string')$('inp-bg-text-hi').value=tpl.bgTextHi;
+  $('inp-bg-text-size').value=String(tpl.bgTextSize??10);$('inp-bg-text-gap').value=String(tpl.bgTextGap??17);
+  $('inp-bg-text-opacity').value=String(tpl.bgTextOpacity??10);$('inp-bg-text-angle').value=String(tpl.bgTextAngle??-22);
+  updateBackgroundTextWatermark();
+  $('chk-show-seal').checked=tpl.showSeal!==false;currentSealColor=tpl.sealColor||'#4338ca';sealUseOriginalColor=Boolean(tpl.sealUseOriginal);
+  sealSizePx=Number(tpl.sealSize||46);sealCleanStrength=Number(tpl.sealClean||68);customSealDataUrl=sanitizeImageDataUrl(tpl.customSealDataUrl||'','');
+  $('inp-seal-custom-color').value=currentSealColor;$('inp-seal-size').value=String(sealSizePx);$('lbl-seal-size').textContent=`${sealSizePx}px`;
+  $('inp-seal-clean').value=String(sealCleanStrength);$('lbl-seal-clean').textContent=`${sealCleanStrength}%`;
+  renderOfficeSeal();
+  if(tpl.qrMode)$('inp-qr-mode').value=tpl.qrMode;
+  syncCardFromEditor();updateMasterTemplateStatusUI();
+}
+async function saveMasterCardTemplate(){
+  if(!isAdminAuthenticated())return;
+  const tpl=collectCurrentMasterTemplate();savedMasterTemplate=tpl;
+  try{localStorage.setItem(STORAGE_KEY_MASTER_TEMPLATE,JSON.stringify(tpl));localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,tpl.customLogoDataUrl||'');}catch{}
+  updateMasterTemplateStatusUI();
+  if(window.CloudBridge?.isConnected()){
+    if(JSON.stringify(tpl).length>850000){showToast('⚠️ सेटिंग्स लोकल में सेव हो गईं, पर लोगो/मुहर फ़ाइल थोड़ी बड़ी है (क्लाउड हेतु छोटी छवि चुनें)।');return;}
+    try{await window.CloudBridge.saveSettings({cardTemplate:tpl,customLogoDataUrl:tpl.customLogoDataUrl||''});showToast('✅ मास्टर कार्ड सेटिंग्स क्लाउड पर सेव! सभी कार्ड्स व बल्क PDF पर स्वतः लागू होंगी।');return;}catch{}
+  }
+  showToast('✅ मास्टर कार्ड सेटिंग्स सेव हो गईं! सभी कार्ड्स व बल्क PDF पर स्वतः लागू होंगी।');
+}
+async function resetMasterCardTemplate(){
+  if(!isAdminAuthenticated())return;
+  savedMasterTemplate=null;customAuthSignDataUrl='';customLogoDataUrl='';rawCustomLogoDataUrl='';customSealDataUrl='';rawCustomSealDataUrl='';
+  try{localStorage.removeItem(STORAGE_KEY_MASTER_TEMPLATE);localStorage.removeItem(STORAGE_KEY_CUSTOM_LOGO);}catch{}
+  applyHeaderTheme(0);$('inp-sec-pattern-opacity').value='12';$('inp-sec-pattern-color').value='#1e3a8a';selectSecurityPattern('rainbow_guilloche');applyCustomCardTint('#ffffff');
+  $('inp-govt-title').value='छत्तीसगढ़ शासन (वित्त विभाग)';$('inp-govt-title-en').value='GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)';
+  $('inp-office-title').value='कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
+  $('inp-return-address').value='कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
+  $('inp-authority').value='COLLECTOR\nDAKSHIN BASTAR DANTEWADA';
+  clearAuthSignature();resetCustomLogo();resetBackgroundTextWatermark();resetCustomSeal();$('inp-qr-mode').value='text';
+  syncCardFromEditor();updateMasterTemplateStatusUI();
+  if(window.CloudBridge?.isConnected())window.CloudBridge.saveSettings({cardTemplate:null,customLogoDataUrl:''}).catch(()=>{});
+  showToast('🔄 मास्टर कार्ड डिज़ाइन मूल डिफ़ॉल्ट पर रीसेट हो गया।');
+}
+function openMasterTemplateEditor(){
+  if(!isAdminAuthenticated())return;
+  activeProcessingAppId=null;activeApprovedAppId=null;lastApprovedManualId='';
+  if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);
+  updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');toggleMasterDesignSection(true);
+  showToast('🎨 मास्टर डिज़ाइन मोड — बदलाव कर "सभी कार्ड्स हेतु सेव करें" दबाएँ।');
 }
 
 function getCGEmblemSVG(sizeClass='w-full h-full'){
   const uid='cgEmb_'+Math.random().toString(36).slice(2,7);let forts='';for(let i=0;i<36;i++)forts+=`<rect x="57.6" y="4.2" width="4.8" height="6.8" rx="0.9" fill="#15803d" transform="rotate(${i*10} 60 60)"/>`;
   return`<svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg"><defs><path id="${uid}_t" d="M 22,60 A 38,38 0 1,1 98,60"/></defs><circle cx="60" cy="60" r="58.5" fill="#fff" stroke="#15803d" stroke-width="2"/><circle cx="60" cy="60" r="52.5" fill="none" stroke="#15803d" stroke-width="1.6"/>${forts}<circle cx="60" cy="60" r="46" fill="#fffdf5" stroke="#166534" stroke-width="1.5"/><text fill="#14532d" font-size="8.6" font-weight="800" font-family="Noto Sans Devanagari, sans-serif" letter-spacing="0.4"><textPath href="#${uid}_t" startOffset="50%" text-anchor="middle">छत्तीसगढ़ शासन</textPath></text><g fill="none" stroke="#d97706" stroke-linecap="round"><path d="M35 84 C25 70 25 50 36 35" stroke-width="2.2"/><path d="M85 84 C95 70 95 50 84 35" stroke-width="2.2"/></g><g fill="#eab308" stroke="#b45309" stroke-width="0.6"><ellipse cx="31" cy="42" rx="2.6" ry="4.5" transform="rotate(-25 31 42)"/><ellipse cx="28" cy="51" rx="2.6" ry="4.5" transform="rotate(-12 28 51)"/><ellipse cx="27.5" cy="61" rx="2.6" ry="4.5" transform="rotate(4 27.5 61)"/><ellipse cx="29.5" cy="71" rx="2.6" ry="4.5" transform="rotate(18 29.5 71)"/><ellipse cx="34" cy="79" rx="2.4" ry="4.2" transform="rotate(32 34 79)"/><ellipse cx="89" cy="42" rx="2.6" ry="4.5" transform="rotate(25 89 42)"/><ellipse cx="92" cy="51" rx="2.6" ry="4.5" transform="rotate(12 92 51)"/><ellipse cx="92.5" cy="61" rx="2.6" ry="4.5" transform="rotate(-4 92.5 61)"/><ellipse cx="90.5" cy="71" rx="2.6" ry="4.5" transform="rotate(-18 90.5 71)"/><ellipse cx="86" cy="79" rx="2.4" ry="4.2" transform="rotate(-32 86 79)"/></g><path d="M40 53 L36 60 L40 60 L37 67" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 53 L84 60 L80 60 L83 67" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#b91c1c" stroke="#7f1d1d" stroke-width="0.5"><circle cx="60" cy="36" r="5.2"/><circle cx="53.5" cy="39" r="4.1"/><circle cx="66.5" cy="39" r="4.1"/><path d="M51 43 C51 40 69 40 69 43 L67.5 55 L52.5 55 Z"/><rect x="49" y="55.5" width="22" height="5" rx="1.2"/><rect x="46.5" y="61" width="27" height="3.2" rx="1"/></g><circle cx="60" cy="58" r="2.1" fill="#fff" stroke="#1e3a8a" stroke-width="0.9"/><text x="60" y="72.5" text-anchor="middle" fill="#7f1d1d" font-size="6.4" font-weight="800" font-family="Noto Sans Devanagari, sans-serif">सत्यमेव जयते</text><path d="M39 79 Q49.5 74.5 60 79 T81 79" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/><path d="M41 83.2 Q50.5 79.2 60 83.2 T79 83.2" fill="none" stroke="#cbd5e1" stroke-width="2.1" stroke-linecap="round"/><path d="M43 87.2 Q51.5 83.5 60 87.2 T77 87.2" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 }
-// END PART 12
+
+// ===== 8 HIGH-SECURITY ANTI-COUNTERFEIT PATTERNS + DYNAMIC SHA-256 MICRO-FINGERPRINT =====
+function getCardSecurityFingerprint(){
+  const seed=`${$('inp-id-no')?.value||''}|${$('inp-emp-code')?.value||''}|${$('inp-dob')?.value||''}`;
+  return sha256Hex(seed).slice(0,10).toUpperCase();
+}
 function buildSecurityPatternDataUri(type,color,opacityPct){
   if(type==='none'||opacityPct<=0)return'';
-  const op=(Math.max(0,Math.min(40,opacityPct))/100).toFixed(3);let sh='';
-  if(type==='guilloche'){
-    for(let b=0;b<11;b++){const yB=48+b*24;for(let w=0;w<2;w++){const ph=w*Math.PI+b*.45,amp=9+(b%3)*2.5;let d=`M 0 ${(yB+Math.sin(ph)*amp).toFixed(1)}`;for(let x=10;x<=520;x+=10)d+=` L ${x} ${(yB+Math.sin((x/36)+ph)*amp+Math.cos((x/19)-ph)*2.8).toFixed(1)}`;sh+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w===0?.85:.55}" stroke-opacity="${op}"/>`;}}
+  const op=(Math.max(0,Math.min(40,opacityPct))/100).toFixed(3),op2=(Math.max(0,Math.min(40,opacityPct*1.35))/100).toFixed(3),fp=getCardSecurityFingerprint(),emp=escapeHtml(($('inp-emp-code')?.value||'CG').trim());
+  let sh='',defs='';
+  if(type==='rainbow_guilloche'){
+    defs=`<defs><linearGradient id="rbg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${color}"/><stop offset="35%" stop-color="#0f766e"/><stop offset="70%" stop-color="#b45309"/><stop offset="100%" stop-color="${color}"/></linearGradient></defs>`;
+    for(let b=0;b<12;b++){const yB=44+b*22;for(let w=0;w<2;w++){const ph=w*Math.PI+b*.4,amp=8+(b%3)*2.5;let d=`M 0 ${(yB+Math.sin(ph)*amp).toFixed(1)}`;for(let x=8;x<=520;x+=8)d+=` L ${x} ${(yB+Math.sin(x/31+ph)*amp+Math.cos(x/13-ph)*2.4).toFixed(1)}`;sh+=`<path d="${d}" fill="none" stroke="url(#rbg)" stroke-width="${w===0?.85:.5}" stroke-opacity="${op}"/>`;}}
+    sh+=`<rect x="6" y="48" width="508" height="232" rx="8" fill="none" stroke="url(#rbg)" stroke-width="0.9" stroke-dasharray="3 2" stroke-opacity="${op2}"/>`;
+  }else if(type==='microprint_dna'){
+    for(let b=0;b<8;b++){const yB=60+b*30;let d1=`M 0 ${yB}`,d2=`M 0 ${yB}`;for(let x=8;x<=520;x+=8){const s=Math.sin(x/24+b*.7)*9;d1+=` L ${x} ${(yB+s).toFixed(1)}`;d2+=` L ${x} ${(yB-s).toFixed(1)}`;if(x%24===0)sh+=`<line x1="${x}" y1="${(yB+s).toFixed(1)}" x2="${x}" y2="${(yB-s).toFixed(1)}" stroke="${color}" stroke-width="0.45" stroke-opacity="${op}"/>`;}sh+=`<path d="${d1}" fill="none" stroke="${color}" stroke-width="0.75" stroke-opacity="${op}"/><path d="${d2}" fill="none" stroke="#0f766e" stroke-width="0.65" stroke-opacity="${op}"/>`;}
+    const mLine=`CG-GOVT-AUTHENTIC • SEC#${fp} • EMP:${emp} • DO NOT PHOTOCOPY • `.repeat(4);
+    for(let y=74;y<=268;y+=48)sh+=`<text x="4" y="${y}" fill="${color}" fill-opacity="${op2}" font-family="monospace" font-size="4.4" font-weight="700" letter-spacing="0.4">${mLine}</text>`;
+  }else if(type==='moire_vault'){
+    for(let i=-120;i<=640;i+=7){sh+=`<line x1="${i}" y1="40" x2="${i+95}" y2="290" stroke="${color}" stroke-width="0.42" stroke-opacity="${op}"/>`;sh+=`<line x1="${i+95}" y1="40" x2="${i}" y2="290" stroke="${color}" stroke-width="0.35" stroke-opacity="${(op*.75).toFixed(3)}"/>`;}
+    for(let r=24;r<=160;r+=11)sh+=`<circle cx="260" cy="170" r="${r}" fill="none" stroke="${color}" stroke-width="0.55" stroke-dasharray="${r%22===0?'5 3':'2 2'}" stroke-opacity="${op2}"/>`;
+  }else if(type==='chakra_shield'){
+    for(let i=0;i<36;i++){const a=(i*10)*Math.PI/180;sh+=`<line x1="260" y1="170" x2="${(260+175*Math.cos(a)).toFixed(1)}" y2="${(170+110*Math.sin(a)).toFixed(1)}" stroke="${color}" stroke-width="0.55" stroke-opacity="${op}"/>`;}
+    [34,62,92,124,154].forEach((r)=>sh+=`<ellipse cx="260" cy="170" rx="${r}" ry="${Math.round(r*.64)}" fill="none" stroke="${color}" stroke-width="0.7" stroke-opacity="${op2}"/>`);
+    [[24,64],[496,64],[24,274],[496,274]].forEach(([cx,cy])=>{for(let k=1;k<=4;k++)sh+=`<polygon points="${cx},${cy-k*7} ${cx+k*7},${cy} ${cx},${cy+k*7} ${cx-k*7},${cy}" fill="none" stroke="${color}" stroke-width="0.65" stroke-opacity="${op2}"/>`;});
+  }else if(type==='guilloche'){
+    for(let b=0;b<11;b++){const yB=48+b*24;for(let w=0;w<2;w++){const ph=w*Math.PI+b*.45,amp=9+(b%3)*2.5;let d=`M 0 ${(yB+Math.sin(ph)*amp).toFixed(1)}`;for(let x=10;x<=520;x+=10)d+=` L ${x} ${(yB+Math.sin(x/36+ph)*amp+Math.cos(x/19-ph)*2.8).toFixed(1)}`;sh+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w===0?.85:.55}" stroke-opacity="${op}"/>`;}}
   }else if(type==='lattice'){
     for(let y=0;y<=340;y+=22)for(let x=0;x<=540;x+=22)sh+=`<polygon points="${x},${y-9} ${x+9},${y} ${x},${y+9} ${x-9},${y}" fill="none" stroke="${color}" stroke-width="0.65" stroke-opacity="${op}"/><circle cx="${x}" cy="${y}" r="1.1" fill="${color}" fill-opacity="${op}"/>`;
   }else if(type==='rosette'){
@@ -944,10 +1157,12 @@ function buildSecurityPatternDataUri(type,color,opacityPct){
     const r=13,dx=r*1.5,dy=r*Math.sqrt(3);
     for(let row=0;row<=Math.ceil(340/dy)+1;row++)for(let col=0;col<=Math.ceil(540/dx)+1;col++){const cx=col*dx,cy=row*dy+(col%2?dy/2:0);let pts='';for(let k=0;k<6;k++){const a=(Math.PI/3)*k;pts+=`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)} `;}sh+=`<polygon points="${pts.trim()}" fill="none" stroke="${color}" stroke-width="0.65" stroke-opacity="${op}"/>`;if((row+col)%3===0)sh+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.4" fill="${color}" fill-opacity="${op}"/>`;}
   }
-  return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="328" viewBox="0 0 520 328">${sh}</svg>`);
+  // Dynamic Anti-Copy Micro-Fingerprint Strip embedded in every active pattern
+  sh+=`<text x="260" y="56" text-anchor="middle" fill="${color}" fill-opacity="${op2}" font-family="monospace" font-size="4.3" font-weight="700" letter-spacing="0.8">CG-FIN-SECURE • HASH:${fp} • EMP:${emp} • AUTHENTIC</text>`;
+  return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="328" viewBox="0 0 520 328">${defs}${sh}</svg>`);
 }
 function renderSecurityPattern(){
-  invalidateCardCache();const op=Number($('inp-sec-pattern-opacity')?.value??11),col=$('inp-sec-pattern-color')?.value||'#1e3a8a';
+  invalidateCardCache();const op=Number($('inp-sec-pattern-opacity')?.value??12),col=$('inp-sec-pattern-color')?.value||'#1e3a8a';
   if($('lbl-sec-pattern-opacity'))$('lbl-sec-pattern-opacity').textContent=`${op}%`;
   const uri=buildSecurityPatternDataUri(activeSecurityPattern,col,op),html=uri?`<img src="${uri}" alt="" class="w-full h-full object-cover block" />`:'';
   ['front-sec-pattern-slot','back-sec-pattern-slot'].forEach((id)=>{if($(id))$(id).innerHTML=html;});
@@ -955,7 +1170,7 @@ function renderSecurityPattern(){
 function selectSecurityPattern(patternId){
   activeSecurityPattern=patternId;const m=SECURITY_PATTERNS.find((p)=>p.id===patternId)||SECURITY_PATTERNS[0];
   if($('active-pattern-name'))$('active-pattern-name').textContent=`${m.icon} ${m.name}`;
-  SECURITY_PATTERNS.forEach((p)=>{const b=$(`sec-pat-btn-${p.id}`);if(b)b.className=p.id===patternId?'py-1.5 px-1 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-extrabold shadow-sm transition cursor-pointer flex flex-col items-center gap-0.5 leading-tight':'py-1.5 px-1 rounded-xl border border-slate-300 bg-white hover:bg-indigo-50 text-slate-700 text-[10px] font-bold transition cursor-pointer flex flex-col items-center gap-0.5 leading-tight';});
+  SECURITY_PATTERNS.forEach((p)=>{const b=$(`sec-pat-btn-${p.id}`);if(b)b.className=p.id===patternId?'py-1.5 px-1.5 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-extrabold shadow-sm transition cursor-pointer flex items-center justify-center gap-1 leading-tight':'py-1.5 px-1.5 rounded-xl border border-slate-300 bg-white hover:bg-indigo-50 text-slate-700 text-[10px] font-bold transition cursor-pointer flex items-center justify-center gap-1 leading-tight';});
   renderSecurityPattern();
 }
 function applyHeaderGradientVisual(c1,c2,c3,angle,footColor,labelText){
@@ -977,7 +1192,7 @@ function applyCustomHeaderTheme(){
 function applyCustomCardTint(hex){invalidateCardCache();$('id-card-front').style.backgroundColor=hex;$('id-card-back').style.backgroundColor=hex;$('inp-custom-tint').value=hex;$('custom-tint-hex').textContent=hex;}
 function buildDesignPalettes(){
   $('theme-palette-grid').innerHTML=HEADER_THEMES.map((t,i)=>`<button type="button" onclick="applyHeaderTheme(${i})" title="${escapeHtml(t.name)}" class="theme-swatch-btn w-full aspect-square rounded-lg border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition ${i===0?'theme-swatch-active':''}" style="background:linear-gradient(135deg,${t.c1} 0%,${t.c2} 50%,${t.c3} 100%)"></button>`).join('');
-  $('sec-pattern-grid').innerHTML=SECURITY_PATTERNS.map((p)=>`<button type="button" id="sec-pat-btn-${p.id}" onclick="selectSecurityPattern('${p.id}')" title="${escapeHtml(p.title)}" class="py-1.5 px-1 rounded-xl border border-slate-300 bg-white text-[10px] font-bold cursor-pointer flex flex-col items-center gap-0.5 leading-tight"><span class="text-sm leading-none">${p.icon}</span><span>${p.name}</span></button>`).join('');
+  $('sec-pattern-grid').innerHTML=SECURITY_PATTERNS.map((p)=>`<button type="button" id="sec-pat-btn-${p.id}" onclick="selectSecurityPattern('${p.id}')" title="${escapeHtml(p.title)}" class="py-1.5 px-1.5 rounded-xl border border-slate-300 bg-white text-[10px] font-bold cursor-pointer flex items-center justify-center gap-1 leading-tight"><span>${p.icon}</span><span class="truncate">${p.name}</span></button>`).join('');
   $('tint-palette-grid').innerHTML=CARD_TINTS.map((t)=>`<button type="button" onclick="applyCustomCardTint('${t.color}')" title="${escapeHtml(t.name)}" class="w-7 h-7 rounded-lg border border-slate-300 shadow-sm cursor-pointer hover:scale-110 transition" style="background:${t.color}"></button>`).join('');
   selectSecurityPattern(activeSecurityPattern);
 }
@@ -986,8 +1201,7 @@ const COMMON_HI_DICT={shri:'श्री',smt:'श्रीमती',ku:'कु
 function offlineTransliterateWord(word){
   const lower=word.toLowerCase().replace(/[^a-z.]/g,'');if(!lower)return word;if(COMMON_HI_DICT[lower])return COMMON_HI_DICT[lower];
   const cons={kh:'ख',gh:'घ',chh:'छ',ch:'च',jh:'झ',th:'थ',dh:'ध',ph:'फ',bh:'भ',sh:'श',k:'क',g:'ग',j:'ज',t:'त',d:'द',n:'न',p:'प',f:'फ',b:'ब',m:'म',y:'य',r:'र',l:'ल',v:'व',w:'व',s:'स',h:'ह',c:'क',q:'क',z:'ज'},matra={aa:'ा',ee:'ी',oo:'ू',ai:'ै',au:'ौ',a:'',i:'ि',u:'ु',e:'े',o:'ो'},indep={aa:'आ',ee:'ई',oo:'ऊ',ai:'ऐ',au:'औ',a:'अ',i:'इ',u:'उ',e:'ए',o:'ओ'};
-  let out='',i=0;
-  while(i<lower.length){const c3=lower.slice(i,i+3),c2=lower.slice(i,i+2),c1=lower[i];let mc='';if(cons[c3]){mc=cons[c3];i+=3;}else if(cons[c2]){mc=cons[c2];i+=2;}else if(cons[c1]){mc=cons[c1];i+=1;}if(mc){const v2=lower.slice(i,i+2),v1=lower[i];if(matra[v2]!==undefined){out+=mc+matra[v2];i+=2;}else if(matra[v1]!==undefined){out+=mc+matra[v1];i+=1;}else out+=mc;}else if(indep[c2]){out+=indep[c2];i+=2;}else if(indep[c1]){out+=indep[c1];i+=1;}else{out+=c1;i+=1;}}
+  let out='',i=0;while(i<lower.length){const c3=lower.slice(i,i+3),c2=lower.slice(i,i+2),c1=lower[i];let mc='';if(cons[c3]){mc=cons[c3];i+=3;}else if(cons[c2]){mc=cons[c2];i+=2;}else if(cons[c1]){mc=cons[c1];i+=1;}if(mc){const v2=lower.slice(i,i+2),v1=lower[i];if(matra[v2]!==undefined){out+=mc+matra[v2];i+=2;}else if(matra[v1]!==undefined){out+=mc+matra[v1];i+=1;}else out+=mc;}else if(indep[c2]){out+=indep[c2];i+=2;}else if(indep[c1]){out+=indep[c1];i+=1;}else{out+=c1;i+=1;}}
   return out;
 }
 async function transliterateEnglishToHindi(text){
@@ -1000,8 +1214,7 @@ function bindAutoHindi(enId,hiId,chkId,onAfter){const en=$(enId),hi=$(hiId),chk=
 const readFileAsDataUrl=(f)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=(e)=>res(e.target.result);r.onerror=rej;r.readAsDataURL(f);});
 const loadImageFromUrl=(src)=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=src;});
 async function compressImageFile(file,maxDim=260,quality=.78){
-  const img=await loadImageFromUrl(await readFileAsDataUrl(file));let w=img.width,h=img.height;
-  if(w>maxDim||h>maxDim){if(w>h){h=Math.round(h*maxDim/w);w=maxDim;}else{w=Math.round(w*maxDim/h);h=maxDim;}}
+  const img=await loadImageFromUrl(await readFileAsDataUrl(file));let w=img.width,h=img.height;if(w>maxDim||h>maxDim){if(w>h){h=Math.round(h*maxDim/w);w=maxDim;}else{w=Math.round(w*maxDim/h);h=maxDim;}}
   const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/jpeg',quality);
 }
 function buildLocalBgEstimator(data,w,h,div){
@@ -1013,12 +1226,8 @@ function buildLocalBgEstimator(data,w,h,div){
   const sample=(arr,x,y)=>{const fx=Math.max(0,Math.min(gw-1.001,(x+.5)/cs-.5)),fy=Math.max(0,Math.min(gh-1.001,(y+.5)/cs-.5)),x0=Math.floor(fx),y0=Math.floor(fy),x1=Math.min(gw-1,x0+1),y1=Math.min(gh-1,y0+1),tx=fx-x0,ty=fy-y0;return(arr[y0*gw+x0]*(1-tx)+arr[y0*gw+x1]*tx)*(1-ty)+(arr[y1*gw+x0]*(1-tx)+arr[y1*gw+x1]*tx)*ty;};
   return{sR,sG,sB,sL,sample};
 }
-function cropTransparentCanvas(c,w,h,has,minX,minY,maxX,maxY){
-  if(has&&maxX>minX&&maxY>minY){const cx=Math.max(0,minX-2),cy=Math.max(0,minY-2),cw=Math.min(w-cx,maxX-minX+4),ch=Math.min(h-cy,maxY-minY+4),cc=document.createElement('canvas');cc.width=cw;cc.height=ch;cc.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,cw,ch);return cc.toDataURL('image/png');}
-  return c.toDataURL('image/png');
-}
-// END PART 13
-async function removeSignatureBackground(file,maxDim=600){
+function cropTransparentCanvas(c,w,h,has,minX,minY,maxX,maxY){if(has&&maxX>minX&&maxY>minY){const cx=Math.max(0,minX-2),cy=Math.max(0,minY-2),cw=Math.min(w-cx,maxX-minX+4),ch=Math.min(h-cy,maxY-minY+4),cc=document.createElement('canvas');cc.width=cw;cc.height=ch;cc.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,cw,ch);return cc.toDataURL('image/png');}return c.toDataURL('image/png');}
+async function removeSignatureBackground(file,maxDim=520){
   const src=await readFileAsDataUrl(file);
   try{
     const img=await loadImageFromUrl(src);let w=img.width,h=img.height;if(w>maxDim||h>maxDim){if(w>h){h=Math.round(h*maxDim/w);w=maxDim;}else{w=Math.round(w*maxDim/h);h=maxDim;}}
@@ -1033,7 +1242,7 @@ async function removeSignatureBackground(file,maxDim=600){
 }
 async function removeLogoBackground(src,tol=45,innerWhite=false){
   try{
-    const img=await loadImageFromUrl(src);let w=img.width,h=img.height;if(w>420||h>420){if(w>h){h=Math.round(h*420/w);w=420;}else{w=Math.round(w*420/h);h=420;}}
+    const img=await loadImageFromUrl(src);let w=img.width,h=img.height;if(w>360||h>360){if(w>h){h=Math.round(h*360/w);w=360;}else{w=Math.round(w*360/h);h=360;}}
     const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
     const id=ctx.getImageData(0,0,w,h),d=id.data,bs=[];
     for(let x=0;x<w;x++)[0,h-1].forEach((y)=>{const i=(y*w+x)*4;if(d[i+3]>20)bs.push([d[i],d[i+1],d[i+2]]);});
@@ -1049,7 +1258,7 @@ async function removeLogoBackground(src,tol=45,innerWhite=false){
 }
 async function processUploadedSealImage(src,targetHex,cleanStr=68,keepOrig=false){
   try{
-    const img=await loadImageFromUrl(src);let w=img.width,h=img.height;if(w>420||h>420){if(w>h){h=Math.round(h*420/w);w=420;}else{w=Math.round(w*420/h);h=420;}}
+    const img=await loadImageFromUrl(src);let w=img.width,h=img.height;if(w>320||h>320){if(w>h){h=Math.round(h*320/w);w=320;}else{w=Math.round(w*320/h);h=320;}}
     const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
     const id=ctx.getImageData(0,0,w,h),d=id.data,{sR,sG,sB,sL,sample}=buildLocalBgEstimator(d,w,h,14),rgb=hexToRgb(targetHex),minSc=18+Math.max(.25,Math.min(.95,cleanStr/100))*34,aBuf=new Uint8Array(w*h);
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const pi=y*w+x,i=pi*4,rr=d[i],gg=d[i+1],bb=d[i+2],aa=d[i+3];if(aa<20){d[i+3]=0;continue;}const bR=sample(sR,x,y),bG=sample(sG,x,y),bB=sample(sB,x,y),bL=sample(sL,x,y),ld=Math.max(0,bL-(.299*rr+.587*gg+.114*bb)),es=Math.max(0,(Math.max(rr,gg,bb)-Math.min(rr,gg,bb))-(Math.max(bR,bG,bB)-Math.min(bR,bG,bB))),sc=ld*1.15+es*.85+Math.hypot(rr-bR,gg-bG,bb-bB)*.25;if(sc<minSc||(ld<12&&es<18)){d[i+3]=0;continue;}const oA=Math.round(Math.min(255,aa*Math.pow(Math.max(0,Math.min(1,(sc-minSc)/36)),.7)));if(oA<26){d[i+3]=0;continue;}aBuf[pi]=oA;if(keepOrig){d[i]=Math.round(rr*.88);d[i+1]=Math.round(gg*.88);d[i+2]=Math.round(bb*.88);}else{d[i]=rgb.r;d[i+1]=rgb.g;d[i+2]=rgb.b;}d[i+3]=oA;}
@@ -1073,7 +1282,7 @@ async function handlePublicImageUpload(e,type){
   const f=e.target.files?.[0],err=$('pub-media-error');err?.classList.add('hidden');
   if(!f){if(type==='photo'){pubPhotoDataUrl='';setFlexVisible($('pub-photo-preview-wrap'),false);}else{pubSignDataUrl='';setFlexVisible($('pub-sign-preview-wrap'),false);}return;}
   const chk=validateUploadedImageFile(f,5);if(!chk.ok){if(err){err.textContent=chk.msg;err.classList.remove('hidden');}showToast(chk.msg);e.target.value='';if(type==='photo')pubPhotoDataUrl='';else pubSignDataUrl='';return;}
-  try{if(type==='photo'){pubPhotoDataUrl=sanitizeImageDataUrl(await compressImageFile(f,240,.8),'');$('pub-photo-preview').src=pubPhotoDataUrl;setFlexVisible($('pub-photo-preview-wrap'),true);}else{pubSignDataUrl=sanitizeImageDataUrl(await removeSignatureBackground(f,600),'');$('pub-sign-preview').src=pubSignDataUrl;setFlexVisible($('pub-sign-preview-wrap'),true);showToast('✨ हस्ताक्षर पारदर्शी कर दिया गया।');}}
+  try{if(type==='photo'){pubPhotoDataUrl=sanitizeImageDataUrl(await compressImageFile(f,240,.8),'');$('pub-photo-preview').src=pubPhotoDataUrl;setFlexVisible($('pub-photo-preview-wrap'),true);}else{pubSignDataUrl=sanitizeImageDataUrl(await removeSignatureBackground(f,520),'');$('pub-sign-preview').src=pubSignDataUrl;setFlexVisible($('pub-sign-preview-wrap'),true);showToast('✨ हस्ताक्षर पारदर्शी कर दिया गया।');}}
   catch{if(type==='photo')pubPhotoDataUrl='';else pubSignDataUrl='';showToast('❌ छवि पढ़ने में त्रुटि।');}
 }
 async function handlePublicApplicationSubmit(e){
@@ -1092,7 +1301,7 @@ async function handlePublicApplicationSubmit(e){
   }finally{isSubmittingPublicForm=false;if(btn){btn.disabled=false;btn.textContent='📤 आवेदन सबमिट करें (Submit Application)';}}
 }
 function resetPublicApplyForm(){$('public-staff-apply-form').reset();pubPhotoDataUrl='';pubSignDataUrl='';setFlexVisible($('pub-photo-preview-wrap'),false);setFlexVisible($('pub-sign-preview-wrap'),false);$('pub-media-error')?.classList.add('hidden');$('pub-dor-hint').textContent='सेवानिवृत्ति (DOR): स्वतः गणना';$('public-apply-success-box').classList.add('hidden');$('public-apply-form-wrap').classList.remove('hidden');}
-// END PART 14
+
 async function handlePublicStatusSearch(e){
   e.preventDefault();
   const raw=($('track-query-input')?.value||'').trim(),dob=($('track-dob-input')?.value||'').trim(),box=$('track-result-container'),btn=$('btn-track-search');
@@ -1119,7 +1328,7 @@ async function handlePublicStatusSearch(e){
 async function renderApprovedAppImagesSafely(docId){
   const app=verifiedPublicAppsMap.get(docId)||allApplications.find((a)=>a.id===docId&&a.status==='approved');if(!app||app.status!=='approved')return null;
   const snap=snapshotEditorState();
-  try{loadAppIntoEditor(app);await captureBothCards();return{app,frontUrl:cachedFrontDataUrl,backUrl:cachedBackDataUrl};}
+  try{if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);loadAppIntoEditor(app);await captureBothCards();return{app,frontUrl:cachedFrontDataUrl,backUrl:cachedBackDataUrl};}
   finally{restoreEditorState(snap);}
 }
 async function previewEmployeeApprovedCard(docId){
@@ -1140,7 +1349,7 @@ async function handleAdminLoginSubmit(e){
   if(timingSafeEqual(id,storedAdminCreds.adminId)&&timingSafeEqual(hashSecretWithSalt(pass,storedAdminCreds.passwordSalt),storedAdminCreds.passwordHash)){
     errEl?.classList.add('hidden');resetAuthAttempts();isAdminLoggedIn=true;$('admin-login-pass').value='';
     if(storedAdminCreds.needsCloudHashMigration){delete storedAdminCreds.needsCloudHashMigration;persistAdminCredsLocally();if(window.CloudBridge?.isConnected())window.CloudBridge.saveSettings({adminCreds:{...storedAdminCreds}}).catch(()=>{});}
-    startAdminIdleMonitor();updateDefaultPasswordWarningBanner();window.CloudBridge?.startAdminSync();showMainAppShell('dashboard');showToast('🔐 सुरक्षित एडमिन लॉगिन सफल!');
+    startAdminIdleMonitor();updateDefaultPasswordWarningBanner();updateMasterTemplateStatusUI();window.CloudBridge?.startAdminSync();showMainAppShell('dashboard');showToast('🔐 सुरक्षित एडमिन लॉगिन सफल!');
   }else{
     const f=recordFailedAuthAttempt(),m=f.lockedNow?'🔒 5 बार गलत प्रयास के कारण लॉगिन 5 मिनट के लिए लॉक कर दिया गया!':`❌ गलत Admin ID या पासवर्ड! शेष प्रयास: ${f.remaining}`;
     if(errEl){errEl.textContent=m;errEl.classList.remove('hidden');}showToast(m);
@@ -1201,6 +1410,7 @@ function handleMasterCodeRecovery(e){
   if(!isStrongPassword(np)){const m='❌ नया पासवर्ड 8+ अक्षर (अक्षर + अंक) का होना चाहिए।';if(err){err.textContent=m;err.classList.remove('hidden');}showToast(m);return;}
   applyRecoveredCreds(ni,np,'✅ रिकवरी कोड सत्यापित! नया पासवर्ड सेट हो गया।');
 }
+
 function showGatewayOverlay(tab='apply'){setFlexVisible($('main-app-shell'),false);setFlexVisible($('portal-gateway-overlay'),true);switchGatewayTab(tab);}
 function showMainAppShell(view='dashboard'){if(!isAdminAuthenticated()){showGatewayOverlay('admin');return;}setFlexVisible($('portal-gateway-overlay'),false);setFlexVisible($('main-app-shell'),true);updateDefaultPasswordWarningBanner();updatePendingBadge();switchMainView(view);}
 function switchMainView(view='dashboard'){
@@ -1210,7 +1420,7 @@ function switchMainView(view='dashboard'){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function updatePendingBadge(){const n=allApplications.filter((a)=>a.status==='pending').length,b=$('pending-badge-count');if(b){b.textContent=n;b.classList.toggle('hidden',n===0);}}
-// END PART 15
+
 function setAdminFilter(f){
   activeAdminFilter=f;
   ['all','pending','approved','rejected'].forEach((k)=>{const b=$(`inbox-filter-${k}`);if(b)b.className=k===f?'px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-sm':'px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-white text-slate-700 border border-slate-300';});
@@ -1257,7 +1467,7 @@ function exportApplicationsCSV(){
 }
 function exportPortalDataBackup(){
   if(!isAdminAuthenticated())return;
-  try{const p={version:'2.2-secure',exportedAt:new Date().toISOString(),applications:allApplications,fySequenceMap,customLogoDataUrl:customLogoDataUrl||''},u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`CG_ID_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast('💾 बैकअप (.json) डाउनलोड हो गया!');}catch{showToast('❌ बैकअप त्रुटि।');}
+  try{const p={version:'2.3-master',exportedAt:new Date().toISOString(),applications:allApplications,fySequenceMap,customLogoDataUrl:customLogoDataUrl||'',cardTemplate:savedMasterTemplate||collectCurrentMasterTemplate()},u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`CG_ID_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);showToast('💾 बैकअप (.json) डाउनलोड हो गया!');}catch{showToast('❌ बैकअप त्रुटि।');}
 }
 function sanitizeImportedApplication(raw){
   if(!raw||typeof raw!=='object')return null;const ec=String(raw.empCode||'').trim().slice(0,30);
@@ -1270,7 +1480,8 @@ function importPortalDataBackup(e){
     try{const p=JSON.parse(ev.target.result);
     if(Array.isArray(p.applications)){const cl=p.applications.map(sanitizeImportedApplication).filter(Boolean);if(window.CloudBridge?.isConnected()){for(const it of cl)await window.CloudBridge.addApplication(it);}else allApplications=cl;}
     if(p.fySequenceMap&&typeof p.fySequenceMap==='object'){fySequenceMap=p.fySequenceMap;if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({fySequenceMap});}
-    if(typeof p.customLogoDataUrl==='string'){customLogoDataUrl=sanitizeImageDataUrl(p.customLogoDataUrl,'');rawCustomLogoDataUrl='';try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,customLogoDataUrl);}catch{}if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({customLogoDataUrl});renderAllLogos();}
+    if(p.cardTemplate&&typeof p.cardTemplate==='object'){applyMasterCardTemplate(p.cardTemplate,true);if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({cardTemplate:savedMasterTemplate,customLogoDataUrl:savedMasterTemplate.customLogoDataUrl||''});}
+    else if(typeof p.customLogoDataUrl==='string'){customLogoDataUrl=sanitizeImageDataUrl(p.customLogoDataUrl,'');rawCustomLogoDataUrl='';try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,customLogoDataUrl);}catch{}if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({customLogoDataUrl});renderAllLogos();}
     saveLocalFallbackStorage();renderAdminInbox();$('inp-id-no').value=getNextIdNumberPreview(getCurrentFinancialYear());syncCardFromEditor();showToast('✅ सुरक्षित बैकअप रीस्टोर हो गया!');}
     catch{showToast('❌ अमान्य .json बैकअप फ़ाइल!');}e.target.value='';
   };r.readAsText(f);
@@ -1285,12 +1496,13 @@ async function openBulkPrintModal(){
   if(!isAdminAuthenticated())return;const allAp=allApplications.filter((a)=>a.status==='approved');if(!allAp.length){showToast('⚠️ कोई स्वीकृत कार्ड नहीं है।');return;}
   let target=allAp.filter((a)=>selectedBulkIds.has(a.id));if(!target.length){const va=getFilteredApplications().filter((a)=>a.status==='approved');target=va.length?va:allAp;target.forEach((a)=>selectedBulkIds.add(a.id));renderAdminInbox();}
   cachedBulkPairs=[];const pb=$('bulk-progress-box'),pt=$('bulk-progress-text'),bar=$('bulk-progress-bar'),g=$('bulk-preview-grid'),b1=$('btn-bulk-download-pdf'),b2=$('btn-bulk-print-sheet');
-  $('bulk-modal-subtitle').textContent=`${target.length} स्वीकृत कार्ड चयनित • प्रति A4 पेज 4 कार्ड`;g.innerHTML='';b1.disabled=true;b2.disabled=true;pb.classList.remove('hidden');bar.style.width='5%';openModal('bulk-print-modal');
+  $('bulk-modal-subtitle').textContent=`${target.length} स्वीकृत कार्ड चयनित • प्रति A4 पेज 4 कार्ड (मास्टर डिज़ाइन लागू)`;g.innerHTML='';b1.disabled=true;b2.disabled=true;pb.classList.remove('hidden');bar.style.width='5%';openModal('bulk-print-modal');
   const snap=snapshotEditorState();
+  if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);
   try{
     for(let i=0;i<target.length;i++){const app=target[i];pt.textContent=`⏳ तैयार हो रहा है (${i+1}/${target.length}): ${app.nameEn||app.nameHi}...`;bar.style.width=`${Math.round(((i+.5)/target.length)*100)}%`;loadAppIntoEditor(app);await captureBothCards();cachedBulkPairs.push({app,frontUrl:cachedFrontDataUrl,backUrl:cachedBackDataUrl});bar.style.width=`${Math.round(((i+1)/target.length)*100)}%`;}
     g.innerHTML=cachedBulkPairs.map((p,i)=>`<div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2"><div class="flex justify-between gap-2 border-b pb-1.5"><span class="text-xs font-extrabold">${i+1}. ${escapeHtml(p.app.nameEn)}</span><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-mono font-extrabold">${escapeHtml(p.app.idNo)}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><img src="${p.frontUrl}" class="w-full rounded-xl border bg-white"/><img src="${p.backUrl}" class="w-full rounded-xl border bg-white"/></div></div>`).join('');
-    pb.classList.add('hidden');b1.disabled=false;b2.disabled=false;showToast(`✅ ${cachedBulkPairs.length} कार्ड तैयार हैं!`);
+    pb.classList.add('hidden');b1.disabled=false;b2.disabled=false;showToast(`✅ ${cachedBulkPairs.length} कार्ड मास्टर डिज़ाइन के साथ तैयार हैं!`);
   }catch{pb.classList.add('hidden');showToast('❌ बल्क कार्ड त्रुटि।');}finally{restoreEditorState(snap);}
 }
 async function downloadBulkA4PDF(){
@@ -1305,10 +1517,10 @@ function triggerBulkPrintSheet(){
   const html=`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"/><title>बल्क प्रिंट</title><style>@page{size:A4 portrait;margin:10mm}body{margin:0;font-family:Arial;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tb{display:flex;justify-content:center;gap:10px;padding:10px;background:#0f172a}.tb button{border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}.p{width:190mm;margin:10px auto;display:flex;flex-direction:column;align-items:center;gap:7mm;page-break-after:always}.p:last-child{page-break-after:auto}.t{font-size:8pt;font-weight:700;margin-bottom:1.5mm}.pr{display:flex;gap:8mm}.ci{width:85.6mm;height:54mm;object-fit:contain;border:.25mm dashed #94a3b8;border-radius:2mm}@media print{.tb{display:none!important}.p{margin:0 auto}}</style></head><body><div class="tb"><button style="background:#fbbf24" onclick="window.print()">🖨️ प्रिंट करें</button><button style="background:#334155;color:#fff" onclick="window.close()">✕ बंद करें</button></div>${pages.join('')}<script>window.onload=()=>setTimeout(()=>{window.focus();window.print();},300);<\/script></body></html>`;
   const w=window.open('','_blank','width=920,height=920');if(w?.document){w.document.open();w.document.write(html);w.document.close();w.focus();}else showToast('⚠️ पॉप-अप ब्लॉक है — बल्क PDF डाउनलोड करें।');
 }
-// END PART 16
+
 function renderAdminInbox(){
   if(!isAdminAuthenticated())return;const fy=getCurrentFinancialYear();
-  $('inbox-fy-display').textContent=fy;$('inbox-next-id-display').textContent=getNextIdNumberPreview(fy);updatePendingBadge();
+  $('inbox-fy-display').textContent=fy;$('inbox-next-id-display').textContent=getNextIdNumberPreview(fy);updatePendingBadge();updateMasterTemplateStatusUI();
   $('stat-total-count').textContent=allApplications.length;$('stat-pending-count').textContent=allApplications.filter((a)=>a.status==='pending').length;
   $('stat-approved-count').textContent=allApplications.filter((a)=>a.status==='approved').length;$('stat-rejected-count').textContent=allApplications.filter((a)=>a.status==='rejected').length;
   const listEl=$('admin-inbox-list'),filtered=getFilteredApplications();$('admin-match-count-badge').textContent=`कुल परिणाम: ${filtered.length}`;updateBulkToolbarUI(filtered);
@@ -1350,9 +1562,10 @@ function updateApprovedActionBarUI(){
   if(lastApprovedManualId){$('appr-banner-name').textContent=`${($('inp-name-en')?.value||'').trim().toUpperCase()} (${($('inp-name')?.value||'').trim()})`;$('appr-banner-id').textContent=`ID: ${lastApprovedManualId}`;setFlexVisible(bar,true);return;}
   activeApprovedAppId=null;setFlexVisible(bar,false);
 }
-function openNewCardEditor(){if(!isAdminAuthenticated())return;activeProcessingAppId=null;activeApprovedAppId=null;lastApprovedManualId='';resetEditorForm();switchMainView('editor');}
-function startProcessingApplication(id){if(!isAdminAuthenticated())return;const app=allApplications.find((a)=>a.id===id);if(!app)return;activeProcessingAppId=id;activeApprovedAppId=null;lastApprovedManualId='';loadAppIntoEditor(app);updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');showToast('⚙️ आवेदन प्रोसेसिंग में — जाँच कर कन्फर्म करें।');}
+function openNewCardEditor(){if(!isAdminAuthenticated())return;activeProcessingAppId=null;activeApprovedAppId=null;lastApprovedManualId='';resetEditorForm();switchMainView('editor');toggleMasterDesignSection(false);}
+function startProcessingApplication(id){if(!isAdminAuthenticated())return;const app=allApplications.find((a)=>a.id===id);if(!app)return;activeProcessingAppId=id;activeApprovedAppId=null;lastApprovedManualId='';if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);loadAppIntoEditor(app);updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');toggleMasterDesignSection(false);showToast('⚙️ आवेदन प्रोसेसिंग में — मास्टर डिज़ाइन स्वतः लागू है!');}
 function cancelProcessingApplication(){activeProcessingAppId=null;activeApprovedAppId=null;lastApprovedManualId='';updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('dashboard');showToast('ℹ️ प्रोसेसिंग रद्द।');}
+
 async function openFinalApprovalModal(){
   if(!isAdminAuthenticated())return;try{showToast('🪪 फाइनल कार्ड प्रीव्यू तैयार हो रहा है...');syncCardFromEditor();await captureBothCards();}catch{showToast('❌ प्रीव्यू त्रुटि।');return;}
   $('final-front-img').src=cachedFrontDataUrl;$('final-back-img').src=cachedBackDataUrl;$('direct-print-front-img').src=cachedFrontDataUrl;$('direct-print-back-img').src=cachedBackDataUrl;
@@ -1364,7 +1577,6 @@ async function openFinalApprovalModal(){
   $('final-summary-grid').innerHTML=`<div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">नाम</div><div class="font-extrabold">${escapeHtml($('inp-name-en').value.toUpperCase())}<br/><span class="text-indigo-800">${escapeHtml($('inp-name').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदनाम / Emp</div><div class="font-extrabold text-teal-800">${escapeHtml($('inp-designation').value)}<br/><span class="text-slate-900 font-mono">${escapeHtml($('inp-emp-code').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOB / DOR</div><div class="font-extrabold">${formatDateDDMMYYYY($('inp-dob').value)} • <span class="text-amber-700">${escapeHtml($('inp-dor').value)}</span><br/><span class="text-rose-700">रक्त: ${escapeHtml($('inp-blood').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">मोबाइल / पदस्थापना</div><div class="font-extrabold">+91-${escapeHtml($('inp-mobile').value)}<br/><span class="text-[11px] text-slate-700">${escapeHtml($('inp-posting').value)}</span></div></div>`;
   setFlexVisible($('final-review-actions'),true);setFlexVisible($('final-approved-actions'),false);openModal('final-approval-modal');
 }
-// END PART 17
 async function finalizeApprovalOfActiveApp(){
   if(!isAdminAuthenticated())return;const btn=$('btn-final-approve-submit');if(btn){btn.disabled=true;btn.textContent='⏳ सुरक्षित ID आवंटित हो रहा है...';}
   try{
@@ -1392,7 +1604,7 @@ async function finalizeApprovalOfActiveApp(){
     setFlexVisible($('final-review-actions'),false);setFlexVisible($('final-approved-actions'),true);showToast(`✅ परिचय पत्र स्वीकृत! जारी ID क्र.: ${gid}`);
   }finally{if(btn){btn.disabled=false;btn.textContent='✅ अंतिम स्वीकृत करें (Final Approve)';}}
 }
-function editApprovedCard(id){if(!isAdminAuthenticated())return;activeProcessingAppId=null;activeApprovedAppId=id;lastApprovedManualId='';loadAppIntoEditor(id);updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');}
+function editApprovedCard(id){if(!isAdminAuthenticated())return;activeProcessingAppId=null;activeApprovedAppId=id;lastApprovedManualId='';if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);loadAppIntoEditor(id);updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');toggleMasterDesignSection(false);}
 function sendApprovedOnWhatsApp(id){editApprovedCard(id);openWhatsAppSendModal();}
 function rejectApplicationById(id){if(!isAdminAuthenticated())return;const app=allApplications.find((a)=>a.id===id);if(!app)return;app.status='rejected';saveLocalFallbackStorage();if(window.CloudBridge?.isConnected())window.CloudBridge.updateApplication(id,{status:'rejected'}).catch(()=>{});renderAdminInbox();showToast('❌ आवेदन अस्वीकृत।');}
 function requestDeleteApplication(id){if(!isAdminAuthenticated())return;pendingDeleteAppId=id;openModal('delete-confirm-modal');}
@@ -1449,7 +1661,7 @@ function setSealOriginalColor(){sealUseOriginalColor=true;rawCustomSealDataUrl?r
 function updateSealCleanStrength(v){sealCleanStrength=Number(v)||68;$('lbl-seal-clean').textContent=`${sealCleanStrength}%`;if(rawCustomSealDataUrl)reprocessCustomSeal();}
 function updateSealSize(v){sealSizePx=Number(v)||46;$('lbl-seal-size').textContent=`${sealSizePx}px`;const f=$('front-seal-overlay');if(f){f.style.width=`${sealSizePx}px`;f.style.height=`${sealSizePx}px`;}}
 function resetCustomSeal(){customSealDataUrl='';rawCustomSealDataUrl='';sealUseOriginalColor=false;sealCleanStrength=68;sealSizePx=46;$('inp-seal-upload').value='';$('inp-seal-clean').value='68';$('inp-seal-size').value='46';$('lbl-seal-clean').textContent='68%';updateSealSize(46);renderOfficeSeal();}
-function clearAuthSignature(){invalidateCardCache();const i=$('disp-auth-sign');i.src='';i.classList.add('hidden');$('inp-auth-sign').value='';}
+function clearAuthSignature(){invalidateCardCache();customAuthSignDataUrl='';const i=$('disp-auth-sign');i.src='';i.classList.add('hidden');$('inp-auth-sign').value='';}
 function buildDefaultSealSvgDataUri(color){
   const uid='sl_'+Math.random().toString(36).slice(2,7);
   return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><path id="${uid}T" d="M 18,60 A 42,42 0 1,1 102,60"/><path id="${uid}B" d="M 102,62 A 42,42 0 1,1 18,62"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="${color}" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="${color}" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="60" cy="60" r="30" fill="none" stroke="${color}" stroke-width="1.5"/><text fill="${color}" font-size="9.5" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="1.2"><textPath href="#${uid}T" startOffset="50%" text-anchor="middle">TREASURY OFFICER</textPath></text><text fill="${color}" font-size="9" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="1.2"><textPath href="#${uid}B" startOffset="50%" text-anchor="middle">DANTEWADA (C.G.)</textPath></text><rect x="55" y="42" width="10" height="17" rx="2.5" fill="${color}"/><circle cx="60" cy="40" r="4.5" fill="${color}"/><rect x="51" y="60" width="18" height="3.2" rx="1.5" fill="${color}"/><text x="60" y="72" text-anchor="middle" fill="${color}" font-size="6.8" font-weight="800" font-family="Noto Sans Devanagari, sans-serif">सत्यमेव जयते</text></svg>`);
@@ -1458,27 +1670,25 @@ function renderOfficeSeal(){
   invalidateCardCache();const show=$('chk-show-seal')?.checked!==false,f=$('front-seal-overlay'),inl=$('seal-inline-preview'),src=sanitizeImageDataUrl(customSealDataUrl,'')||buildDefaultSealSvgDataUri(currentSealColor),img=`<img src="${src}" alt="Seal" class="w-full h-full object-contain block"/>`;
   if(f){f.style.width=`${sealSizePx}px`;f.style.height=`${sealSizePx}px`;f.innerHTML=show?img:'';f.style.opacity=show?'0.92':'0';}if(inl)inl.innerHTML=img;
 }
-// END PART 18
+
 async function handleEditorImageUpload(e,type){
   const f=e.target.files?.[0];if(!f)return;
   const chk=validateUploadedImageFile(f,5);if(!chk.ok){showToast(chk.msg);e.target.value='';return;}
   try{
     if(type==='photo'){invalidateCardCache();$('disp-photo').src=sanitizeImageDataUrl(await compressImageFile(f,320,.85),DEFAULT_AVATAR_SVG);}
     else if(type==='sign'||type==='authSign'){
-      const t=sanitizeImageDataUrl(await removeSignatureBackground(f,600),'');invalidateCardCache();
-      if(type==='sign'){const i=$('disp-sign');i.src=t;i.classList.remove('hidden');$('disp-sign-placeholder').classList.add('hidden');}
-      else{const i=$('disp-auth-sign');i.src=t;i.classList.remove('hidden');}
-      showToast('✨ हस्ताक्षर पारदर्शी हो गया।');
+      const t=sanitizeImageDataUrl(await removeSignatureBackground(f,type==='authSign'?420:520),'');invalidateCardCache();
+      if(type==='sign'){const i=$('disp-sign');i.src=t;i.classList.remove('hidden');$('disp-sign-placeholder').classList.add('hidden');showToast('✨ धारक हस्ताक्षर पारदर्शी हो गया।');}
+      else{customAuthSignDataUrl=t;const i=$('disp-auth-sign');i.src=t;i.classList.remove('hidden');showToast('✨ अधिकारी हस्ताक्षर पारदर्शी — अब "मास्टर सेटिंग सेव करें" दबाएँ।');}
     }else if(type==='seal'){
       rawCustomSealDataUrl=await readFileAsDataUrl(f);sealUseOriginalColor=false;
       customSealDataUrl=sanitizeImageDataUrl(await processUploadedSealImage(rawCustomSealDataUrl,currentSealColor,sealCleanStrength,false),'');
-      $('chk-show-seal').checked=true;renderOfficeSeal();showToast('✨ मुहर बैकग्राउंड साफ़ हो गया।');
+      $('chk-show-seal').checked=true;renderOfficeSeal();showToast('✨ मुहर बैकग्राउंड साफ़ — अब "मास्टर सेटिंग सेव करें" दबाएँ।');
     }else if(type==='logo'){
       rawCustomLogoDataUrl=await readFileAsDataUrl(f);
       customLogoDataUrl=sanitizeImageDataUrl(logoBgRemoveEnabled?await removeLogoBackground(rawCustomLogoDataUrl,logoCleanTolerance,logoInnerWhiteEnabled):rawCustomLogoDataUrl,'');
       try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,customLogoDataUrl);}catch{}
-      if(window.CloudBridge?.isConnected())window.CloudBridge.saveSettings({customLogoDataUrl}).catch(()=>{});
-      renderAllLogos();showToast('✅ लोगो अपडेट हो गया।');
+      renderAllLogos();showToast('✅ लोगो अपडेट — अब "मास्टर सेटिंग सेव करें" दबाएँ।');
     }
   }catch{showToast('❌ छवि प्रोसेस करने में त्रुटि।');}
 }
@@ -1501,27 +1711,25 @@ function syncCardFromEditor(){
   $('disp-mobile').textContent=$('inp-mobile').value||'';$('disp-emergency').textContent='+91-'+($('inp-emergency').value||'');
   $('disp-father').textContent=$('inp-father').value||'';$('disp-posting').textContent=$('inp-posting').value||'';
   $('disp-address').textContent=$('inp-address').value||'';$('disp-authority').textContent=$('inp-authority').value||'';
-  renderScannableCode();
+  renderSecurityPattern();renderScannableCode();
 }
 
 function resetEditorForm(){
   activeApprovedAppId=null;lastApprovedManualId='';updateApprovedActionBarUI();const fy=getCurrentFinancialYear();
-  $('inp-govt-title').value='छत्तीसगढ़ शासन (वित्त विभाग)';$('inp-govt-title-en').value='GOVERNMENT OF CHHATTISGARH (FINANCE DEPARTMENT)';
-  $('inp-office-title').value='कार्यालय कलेक्टर (कोषालय शाखा), जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
-  $('inp-return-address').value='कार्यालय कलेक्टर (कोषालय शाखा), कलेक्ट्रेट परिसर, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
   $('inp-name-en').value='SHRI RAJENDRA KUMAR';$('inp-name').value='श्री राजेंद्र कुमार';$('inp-designation').value='सहायक ग्रेड-2';
   $('inp-emp-code').value='11024589';$('inp-id-no').value=getNextIdNumberPreview(fy);$('inp-blood').value='O+';
   $('inp-dob').value='1986-05-15';$('inp-doj').value='2012-07-01';$('inp-dor').value=calculateDORFromDOB('1986-05-15');
   $('inp-mobile').value='9826100001';$('inp-emergency').value='9826100002';$('inp-father').value='श्री रामलाल वर्मा';
   $('inp-posting').value='कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';
   $('inp-address').value='वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449';
-  $('inp-authority').value='COLLECTOR\nDAKSHIN BASTAR DANTEWADA';
   $('disp-photo').src=DEFAULT_AVATAR_SVG;$('disp-sign').classList.add('hidden');$('disp-sign-placeholder').classList.remove('hidden');
-  $('inp-photo').value='';$('inp-sign').value='';clearAuthSignature();applyHeaderTheme(0);selectSecurityPattern('guilloche');applyCustomCardTint('#ffffff');syncCardFromEditor();
+  $('inp-photo').value='';$('inp-sign').value='';
+  if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);else syncCardFromEditor();
 }
 
+// ===== HIGH-DPI SINGLE-LIBRARY CRISP QR (720px+ Integer-Scaled) =====
 function renderQrMatrixToDataUrl(mc,isDark){
-  const qz=3,tot=mc+qz*2,cell=Math.max(6,Math.floor(640/tot)),sz=tot*cell,c=document.createElement('canvas');c.width=sz;c.height=sz;
+  const qz=3,tot=mc+qz*2,cell=Math.max(8,Math.floor(720/tot)),sz=tot*cell,c=document.createElement('canvas');c.width=sz;c.height=sz;
   const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#fff';ctx.fillRect(0,0,sz,sz);ctx.fillStyle='#000';
   for(let r=0;r<mc;r++)for(let col=0;col<mc;col++)if(isDark(r,col))ctx.fillRect((col+qz)*cell,(r+qz)*cell,cell,cell);
   return c.toDataURL('image/png');
@@ -1556,7 +1764,7 @@ function updateResponsiveCardScale(){
     const sc=Math.min(1,aw/524),ox=Math.max(0,(aw-520*sc)/2);inner.style.transform=`translateX(${ox}px) scale(${sc})`;wrap.style.height=`${Math.ceil(334*sc)}px`;
   });
 }
-// END PART 19
+
 async function captureCardClean(el){
   if(!el||typeof html2canvas!=='function')throw new Error('capture');
   if(document.fonts?.ready)await document.fonts.ready;
@@ -1616,6 +1824,7 @@ async function sharePdfNativeMobile(){try{await shareOrSavePdf('');}catch{showTo
 
 function initApp(){
   loadLocalFallbackStorage();buildDesignPalettes();applyHeaderTheme(0);renderAllLogos();updateBackgroundTextWatermark();renderOfficeSeal();
+  if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);else updateMasterTemplateStatusUI();
   const fy=getCurrentFinancialYear();$('pub-fy-label').textContent=fy;$('inp-id-no').value=getNextIdNumberPreview(fy);
   $('pub-dob').addEventListener('change',(e)=>{$('pub-dor-hint').textContent=`सेवानिवृत्ति (DOR): ${calculateDORFromDOB(e.target.value)}`;});
   EDITOR_FIELD_IDS.forEach((id)=>{const el=$(id);if(!el)return;el.addEventListener('input',()=>{if(id==='inp-dob')$('inp-dor').value=calculateDORFromDOB(el.value);syncCardFromEditor();});el.addEventListener('change',syncCardFromEditor);});
