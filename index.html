@@ -65,23 +65,55 @@ body>*:not(#direct-print-sheet){display:none!important}
     <div id="gateway-tab-apply" class="p-4 sm:p-6 space-y-4">
       <div class="text-center border-b border-slate-200 pb-3">
         <h2 class="text-base sm:text-lg font-extrabold">📝 कर्मचारी परिचय पत्र आवेदन फ़ॉर्म</h2>
-        <p class="text-[11px] text-slate-500 mt-0.5">विवरण भरकर सबमिट करें — अनुमोदन पर वित्तीय वर्ष (<strong id="pub-fy-label" class="text-indigo-700">2026-27</strong>) का क्रमिक ID क्र. स्वतः जारी होगा</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">कर्मचारी प्रकार चुनकर विवरण भरें — अनुमोदन पर वित्तीय वर्ष (<strong id="pub-fy-label" class="text-indigo-700">2026-27</strong>) का क्रमिक ID क्र. जारी होगा</p>
+      </div>
+      <div id="public-resubmit-banner" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-950 flex items-center justify-between gap-2">
+        <span>🔄 आप अस्वीकृत आवेदन को सुधार कर पुनः भेज रहे हैं — कृपया त्रुटि सुधारकर सबमिट करें।</span>
+        <button type="button" onclick="resetPublicApplyForm()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-extrabold cursor-pointer shrink-0">✕ रीसेट</button>
       </div>
       <div id="public-apply-form-wrap">
         <form id="public-staff-apply-form" onsubmit="handlePublicApplicationSubmit(event)" class="space-y-3">
+          <div class="bg-indigo-50/70 p-3 rounded-2xl border border-indigo-200 space-y-2">
+            <label class="block text-xs font-extrabold text-indigo-950">👷 कर्मचारी प्रकार चुनें (Employee Type) <span class="text-rose-600">*</span></label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" id="pub-type-btn-regular" onclick="selectPublicEmpType('regular')" class="p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-left shadow-sm cursor-pointer">
+                <div class="text-xs font-extrabold">🏛️ नियमित (Regular)</div>
+                <div class="text-[10px] opacity-90 mt-0.5">Emp. Code अनिवार्य • 62 वर्ष</div>
+              </button>
+              <button type="button" id="pub-type-btn-daily_wages" onclick="selectPublicEmpType('daily_wages')" class="p-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-left shadow-sm cursor-pointer">
+                <div class="text-xs font-extrabold">🛠️ दैनिक वेतनभोगी</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Emp. Code नहीं • 62 वर्ष</div>
+              </button>
+              <button type="button" id="pub-type-btn-contract" onclick="selectPublicEmpType('contract')" class="p-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-left shadow-sm cursor-pointer">
+                <div class="text-xs font-extrabold">📄 संविदा (Contract)</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Emp. Code अनिवार्य • 1 वर्ष</div>
+              </button>
+            </div>
+            <input type="hidden" id="pub-emp-type" value="regular" />
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="fpl">कर्मचारी का नाम (English) <span class="text-rose-600">*</span></label><input id="pub-name-en" type="text" required maxlength="80" placeholder="e.g. SHRI RAJENDRA KUMAR" class="fp uppercase" /></div>
             <div><div class="flex items-center justify-between mb-1"><label class="text-xs font-bold text-slate-700">कर्मचारी का नाम (हिंदी) <span class="text-rose-600">*</span></label><label class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-indigo-700 cursor-pointer"><input id="pub-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="pub-name-hi" type="text" required maxlength="80" placeholder="श्री राजेंद्र कुमार" class="fp" /></div>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="fpl">पदनाम (Designation) <span class="text-rose-600">*</span></label><input id="pub-designation" type="text" required maxlength="80" placeholder="सहायक ग्रेड-2 / लेखापाल" class="fp" /></div>
-            <div><label class="fpl">कर्मचारी कोड (Emp. Code) <span class="text-rose-600">*</span></label><input id="pub-emp-code" type="text" required maxlength="30" placeholder="e.g. 11024589" class="fp" /></div>
+            <div><label class="fpl">पदनाम (Designation) <span class="text-rose-600">*</span></label><input id="pub-designation" type="text" required maxlength="80" placeholder="सहायक ग्रेड-2 / लेखापाल / भृत्य" class="fp" /></div>
+            <div id="pub-emp-code-wrap"><label class="fpl">कर्मचारी कोड (Emp. Code) <span class="text-rose-600">*</span></label><input id="pub-emp-code" type="text" required maxlength="30" placeholder="e.g. 11024589" class="fp" /></div>
+            <div id="pub-daily-wages-note" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900 flex items-center">ℹ️ दैनिक वेतनभोगी कर्मचारी के कार्ड पर Emp. Code प्रिंट नहीं होगा (मोबाइल व APP क्र. से स्टेटस देखें)।</div>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div><label class="fpl">जन्म तिथि (DOB) <span class="text-rose-600">*</span></label><input id="pub-dob" type="date" required class="fp" /><div id="pub-dor-hint" class="text-[10px] font-bold text-amber-700 mt-0.5">सेवानिवृत्ति (DOR): स्वतः गणना</div></div>
+            <div><label class="fpl">जन्म तिथि (DOB) <span class="text-rose-600">*</span></label><input id="pub-dob" type="date" required class="fp" /><div id="pub-dor-hint" class="text-[10px] font-bold text-amber-700 mt-0.5">सेवानिवृत्ति (DOR): 62 वर्ष पर स्वतः गणना</div></div>
             <div><label class="fpl">नियुक्ति तिथि (DOJ) <span class="text-rose-600">*</span></label><input id="pub-doj" type="date" required class="fp" /></div>
             <div><label class="fpl">रक्त समूह (Blood Group)</label><select id="pub-blood" class="fp"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
           </div>
+
+          <div id="pub-contract-expiry-wrap" class="hidden bg-amber-50/90 p-3 rounded-2xl border border-amber-300 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div><label for="pub-contract-expiry" class="fpl text-amber-950">📅 संविदा समाप्ति तिथि (1 Year Expiry) <span class="text-rose-600">*</span></label><input id="pub-contract-expiry" type="date" class="fp border-amber-300" /></div>
+            <div class="text-[11px] font-bold text-amber-900">⏳ संविदा कर्मचारी की वैधता 1 वर्ष (स्वतः निर्धारित — आवश्यकतानुसार बदल सकते हैं)।</div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="fpl">मोबाइल नंबर (WhatsApp हेतु) <span class="text-rose-600">*</span></label><input id="pub-mobile" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" class="fp" /></div>
             <div><label class="fpl">आपातकालीन मोबाइल नंबर <span class="text-rose-600">*</span></label><input id="pub-emergency" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="आपातकालीन संपर्क नंबर" class="fp" /></div>
@@ -94,13 +126,13 @@ body>*:not(#direct-print-sheet){display:none!important}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sbox rounded-2xl">
             <div>
               <label for="pub-photo" class="fpl">📷 पासपोर्ट फ़ोटो अपलोड करें <span class="text-rose-600">*</span></label>
-              <input id="pub-photo" type="file" accept="image/jpeg,image/png,image/webp" required onchange="handlePublicImageUpload(event,'photo')" class="fup" />
+              <input id="pub-photo" type="file" accept="image/jpeg,image/png,image/webp" onchange="handlePublicImageUpload(event,'photo')" class="fup" />
               <div class="text-[9.5px] text-slate-500 font-semibold mt-0.5">केवल JPG/PNG/WEBP • अधिकतम 5MB</div>
               <div id="pub-photo-preview-wrap" class="mt-2 hidden items-center gap-2"><img id="pub-photo-preview" src="" alt="Preview" class="w-12 h-14 rounded-lg object-cover border border-slate-300" /><span class="text-[10.5px] font-bold text-emerald-700">✅ फ़ोटो चयनित</span></div>
             </div>
             <div>
               <label for="pub-sign" class="fpl">✍️ धारक के हस्ताक्षर <span class="text-rose-600">*</span> <span class="text-[10px] font-extrabold text-emerald-700">(✨ ऑटो रिमूव)</span></label>
-              <input id="pub-sign" type="file" accept="image/jpeg,image/png,image/webp" required onchange="handlePublicImageUpload(event,'sign')" class="fup" />
+              <input id="pub-sign" type="file" accept="image/jpeg,image/png,image/webp" onchange="handlePublicImageUpload(event,'sign')" class="fup" />
               <div class="text-[9.5px] text-slate-500 font-semibold mt-0.5">केवल JPG/PNG/WEBP • अधिकतम 5MB</div>
               <div id="pub-sign-preview-wrap" class="mt-2 hidden items-center gap-2"><img id="pub-sign-preview" src="" alt="Sign" class="h-10 max-w-[110px] rounded border border-slate-300 bg-white p-0.5 object-contain" /><span class="text-[10.5px] font-bold text-emerald-700">✅ हस्ताक्षर चयनित</span></div>
             </div>
@@ -126,21 +158,21 @@ body>*:not(#direct-print-sheet){display:none!important}
       <div class="text-center border-b border-slate-200 pb-3">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 text-xl mb-2">🛡️</div>
         <h2 class="text-base sm:text-lg font-extrabold">आवेदन स्थिति एवं डिजिटल परिचय पत्र जाँचें</h2>
-        <p class="text-[11px] text-slate-500 mt-0.5">गोपनीयता सुरक्षा हेतु <strong>Emp. Code / मोबाइल / संदर्भ क्र.</strong> के साथ <strong>जन्म तिथि (DOB)</strong> से सत्यापन करें</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">गोपनीयता सुरक्षा हेतु <strong>Emp. Code / मोबाइल / APP-क्र.</strong> के साथ अपनी <strong>जन्म तिथि (DOB)</strong> से सत्यापन करें</p>
       </div>
       <form onsubmit="handlePublicStatusSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
         <div class="sm:col-span-5"><label for="track-query-input" class="fl">Emp. Code / मोबाइल / APP-क्र. <span class="text-rose-600">*</span></label><input id="track-query-input" type="text" required maxlength="40" placeholder="Emp. Code / मोबाइल / APP-xxxxxx" class="fp" /></div>
         <div class="sm:col-span-4"><label for="track-dob-input" class="fl">जन्म तिथि सत्यापन (DOB) <span class="text-rose-600">*</span></label><input id="track-dob-input" type="date" required class="fp" /></div>
         <div class="sm:col-span-3"><button type="submit" id="btn-track-search" class="w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 text-white text-xs font-extrabold shadow-md cursor-pointer">🔍 सत्यापित करें</button></div>
       </form>
-      <div id="track-result-container" class="space-y-3"><div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">🔒 निजता सुरक्षा: केवल सही <strong>जन्म तिथि (DOB)</strong> का मिलान होने पर ही आपका स्टेटस व <strong>CR80 मानक PDF</strong> दिखाई देगा।</div></div>
+      <div id="track-result-container" class="space-y-3"><div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">🔒 निजता सुरक्षा: केवल सही <strong>पहचान + जन्म तिथि (DOB)</strong> का मिलान होने पर ही आपका स्टेटस व <strong>A4 / PVC PDF</strong> दिखाई देगा।</div></div>
     </div>
 
     <div id="gateway-tab-admin" class="hidden p-5 sm:p-7 space-y-4">
       <div class="text-center border-b border-slate-200 pb-3">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 text-xl mb-2">🔐</div>
         <h2 class="text-base sm:text-lg font-extrabold">कार्यालयीन एडमिन लॉगिन (Firebase Admin Auth)</h2>
-        <p class="text-[11px] text-slate-500 mt-0.5">केवल अधिकृत कार्यालय एडमिन हेतु • Firebase Email/Password सर्वर-साइड प्रमाणीकरण एवं ब्रूट-फोर्स सुरक्षा सक्रिय</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">केवल अधिकृत कार्यालय एडमिन हेतु • Firebase सर्वर-साइड प्रमाणीकरण एवं ब्रूट-फोर्स सुरक्षा सक्रिय</p>
       </div>
       <form onsubmit="handleAdminLoginSubmit(event)" class="max-w-md mx-auto space-y-3.5">
         <div id="admin-login-error" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 text-center"></div>
@@ -151,10 +183,6 @@ body>*:not(#direct-print-sheet){display:none!important}
         </div>
         <button type="submit" id="btn-admin-login-submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">🔓 Firebase से सुरक्षित लॉगिन करें</button>
         <button type="button" onclick="switchGatewayTab('apply')" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">⬅️ वापस कर्मचारी आवेदन फ़ॉर्म पर जाएँ</button>
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[10.5px] text-slate-600 font-semibold text-center space-y-1">
-          <div>🛡️ प्रमाणीकरण पूरी तरह Firebase सर्वर एवं Firestore Rules द्वारा सुरक्षित है।</div>
-          <div><button type="button" onclick="openForgotAdminModal()" class="text-indigo-700 font-extrabold underline cursor-pointer">📧 पासवर्ड रीसेट लिंक ईमेल पर मँगवाने हेतु यहाँ क्लिक करें</button></div>
-        </div>
       </form>
     </div>
   </div>
@@ -186,7 +214,7 @@ body>*:not(#direct-print-sheet){display:none!important}
         <button type="button" onclick="closeDashboardMenu();copyPublicApplyLink();" class="mi"><span>🔗</span><span>आवेदन लिंक कॉपी करें</span></button>
         <div class="my-1 border-t border-slate-100"></div>
         <button type="button" onclick="closeDashboardMenu();exportApplicationsCSV();" class="mi text-emerald-800"><span>📊</span><span>Excel (CSV) रिपोर्ट डाउनलोड</span></button>
-        <button type="button" onclick="closeDashboardMenu();openBulkPrintModal();" class="mi text-violet-800"><span>🖨️</span><span>बल्क A4 प्रिंट / PDF</span></button>
+        <button type="button" onclick="closeDashboardMenu();openBulkPrintModal();" class="mi text-violet-800"><span>🖨️</span><span>बल्क A4 / PVC प्रिंट व PDF</span></button>
         <div class="my-1 border-t border-slate-100"></div>
         <button type="button" onclick="closeDashboardMenu();exportPortalDataBackup();" class="mi"><span>💾</span><span>डेटा बैकअप (.json)</span></button>
         <label class="mi"><span>📂</span><span>रीस्टोर (.json)</span><input type="file" accept=".json,application/json" onchange="importPortalDataBackup(event);closeDashboardMenu();" class="hidden" /></label>
@@ -229,19 +257,20 @@ body>*:not(#direct-print-sheet){display:none!important}
           <span id="admin-match-count-badge" class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-900 text-[11px] font-extrabold">कुल परिणाम: 0</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <div class="sm:col-span-6 relative">
+          <div class="sm:col-span-5 relative">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
             <input id="admin-search-input" type="text" oninput="onAdminSearchChange()" placeholder="नाम, Emp. Code, मोबाइल, पदनाम या ID क्र. खोजें..." class="fi pl-8 pr-8 py-2" />
             <button type="button" id="btn-clear-admin-search" onclick="clearAdminSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-600 text-xs font-extrabold cursor-pointer">✕</button>
           </div>
-          <div class="sm:col-span-3"><select id="admin-blood-filter" onchange="onAdminSearchChange()" class="fi py-2"><option value="all">🩸 सभी रक्त समूह</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
-          <div class="sm:col-span-3"><select id="admin-sort-select" onchange="onAdminSearchChange()" class="fi py-2"><option value="newest">🕒 नवीनतम पहले</option><option value="oldest">🕒 पुराना पहले</option><option value="name">🔤 नाम (A → Z)</option><option value="idno">🪪 ID क्रमांक अनुसार</option></select></div>
+          <div class="sm:col-span-3"><select id="admin-type-filter" onchange="onAdminSearchChange()" class="fi py-2"><option value="all">👷 सभी कर्मचारी प्रकार</option><option value="regular">🏛️ नियमित (Regular)</option><option value="daily_wages">🛠️ दैनिक वेतनभोगी</option><option value="contract">📄 संविदा (Contract)</option></select></div>
+          <div class="sm:col-span-2"><select id="admin-blood-filter" onchange="onAdminSearchChange()" class="fi py-2"><option value="all">🩸 सभी रक्त</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="sm:col-span-2"><select id="admin-sort-select" onchange="onAdminSearchChange()" class="fi py-2"><option value="newest">🕒 नवीनतम</option><option value="oldest">🕒 पुराना</option><option value="name">🔤 नाम (A-Z)</option><option value="idno">🪪 ID क्र.</option></select></div>
         </div>
         <div id="admin-bulk-toolbar" class="hidden flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-200 bg-violet-50/80 -mx-4 sm:-mx-5 px-4 sm:px-5 pb-2.5 -mb-3.5">
           <label class="inline-flex items-center gap-2 text-xs font-extrabold text-violet-950 cursor-pointer"><input id="chk-select-all-approved" type="checkbox" onchange="toggleSelectAllApproved(this.checked)" class="w-4 h-4 accent-violet-600 cursor-pointer" /><span>सभी स्वीकृत कार्ड चुनें</span><span id="bulk-selected-count" class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10.5px] font-extrabold">0 चयनित</span></label>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openMasterTemplateEditor()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold cursor-pointer">🎨 सभी कार्ड का डिज़ाइन बदलें</button>
-            <button type="button" onclick="openBulkPrintModal()" class="px-3 py-1.5 rounded-xl bg-violet-700 text-white text-[11px] font-extrabold cursor-pointer">🖨️ बल्क A4 प्रिंट / PDF</button>
+            <button type="button" onclick="openBulkPrintModal()" class="px-3 py-1.5 rounded-xl bg-violet-700 text-white text-[11px] font-extrabold cursor-pointer">🖨️ बल्क A4 / PVC प्रिंट</button>
           </div>
         </div>
       </div>
@@ -264,13 +293,14 @@ body>*:not(#direct-print-sheet){display:none!important}
     <div id="approved-card-action-bar" class="hidden lg:col-span-12 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-2xl p-3.5 sm:p-4 shadow-lg border border-emerald-400/40 flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="space-y-0.5 min-w-0">
         <div class="flex flex-wrap items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-white text-emerald-800 text-[10.5px] font-extrabold">✅ स्वीकृत (APPROVED)</span><span id="appr-banner-name" class="text-sm font-extrabold truncate">--</span><span id="appr-banner-id" class="text-[11px] font-extrabold text-amber-300 font-mono">--</span></div>
-        <p class="text-[11px] text-emerald-100">प्रिंट प्रीव्यू, प्रिंट, PDF (A4) या WhatsApp PDF विकल्प उपयोग करें।</p>
+        <p class="text-[11px] text-emerald-100">प्रिंट प्रीव्यू, A4 प्रिंट, PVC कार्ड PDF (85.6×54mm) या WhatsApp विकल्प उपयोग करें।</p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button type="button" onclick="openPrintPreview()" class="px-3 py-2 rounded-xl bg-violet-600 text-white text-xs font-extrabold cursor-pointer">👁️ प्रिंट प्रीव्यू</button>
         <button type="button" onclick="triggerPrintCards()" class="px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ प्रिंट</button>
-        <button type="button" onclick="downloadBothPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 PDF (A4)</button>
-        <button type="button" onclick="openWhatsAppSendModal()" class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp PDF</button>
+        <button type="button" onclick="downloadBothPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 A4 PDF</button>
+        <button type="button" onclick="downloadPvcCardPDF()" class="px-3 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold cursor-pointer">🪪 PVC PDF</button>
+        <button type="button" onclick="openWhatsAppSendModal()" class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp</button>
         <button type="button" onclick="downloadCardPNG('front')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Front PNG</button>
         <button type="button" onclick="downloadCardPNG('back')" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Back PNG</button>
       </div>
@@ -313,7 +343,7 @@ body>*:not(#direct-print-sheet){display:none!important}
               <div class="col-span-8"><div class="flex justify-between text-[10.5px] font-bold text-slate-600 mb-0.5"><span>पैटर्न पारदर्शिता</span><span id="lbl-sec-pattern-opacity" class="text-indigo-700">12%</span></div><input id="inp-sec-pattern-opacity" type="range" min="3" max="30" step="1" value="12" oninput="renderSecurityPattern()" class="w-full accent-indigo-600 cursor-pointer" /></div>
               <div class="col-span-4 flex items-center justify-end gap-1.5"><label for="inp-sec-pattern-color" class="text-[10px] font-bold text-slate-600">रंग:</label><input id="inp-sec-pattern-color" type="color" value="#1e3a8a" oninput="renderSecurityPattern()" class="w-8 h-7 rounded cursor-pointer border bg-white" /></div>
             </div>
-            <div class="text-[10px] font-bold text-indigo-800 bg-indigo-50 px-2 py-1 rounded-lg border border-indigo-200">🔐 हर कार्ड पर यूनिक SHA-256 माइक्रो-फिंगरप्रिंट (SEC#) स्वतः जुड़ता है।</div>
+            <div class="text-[10px] font-bold text-indigo-800 bg-indigo-50 px-2 py-1 rounded-lg border border-indigo-200">🔐 हर कार्ड व QR कोड में यूनिक SHA-256 माइक्रो-फिंगरप्रिंट (SEC#) स्वतः जुड़ता है।</div>
           </div>
 
           <div class="sbox space-y-2">
@@ -401,7 +431,7 @@ DAKSHIN BASTAR DANTEWADA</textarea></div>
 
           <div class="bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200 flex items-center justify-between gap-2">
             <label for="inp-qr-mode" class="text-[11px] font-extrabold text-indigo-900">9️⃣ 📊 पिछले भाग का कोड प्रकार</label>
-            <select id="inp-qr-mode" onchange="renderScannableCode()" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-[11px] font-bold"><option value="text" selected>📝 QR कोड (सीधा टेक्स्ट)</option><option value="compact">⚡ QR कोड (संक्षिप्त English)</option><option value="barcode">📊 बारकोड (Emp. Code)</option></select>
+            <select id="inp-qr-mode" onchange="renderScannableCode()" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-[11px] font-bold"><option value="text" selected>📝 QR कोड (सीधा टेक्स्ट)</option><option value="compact">⚡ QR कोड (संक्षिप्त English)</option><option value="barcode">📊 बारकोड</option></select>
           </div>
 
           <div class="pt-2 border-t border-indigo-200 flex flex-col sm:flex-row gap-2">
@@ -415,23 +445,30 @@ DAKSHIN BASTAR DANTEWADA</textarea></div>
 
       <div class="sbox space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <div><span class="block text-xs font-extrabold text-slate-800">👤 कर्मचारी विवरण (Individual Employee)</span><span class="text-[10px] font-semibold text-slate-500">नाम, पदनाम, Emp. Code, DOB/DOJ/DOR, मोबाइल, फ़ोटो व हस्ताक्षर</span></div>
+          <div><span class="block text-xs font-extrabold text-slate-800">👤 कर्मचारी विवरण (Individual Employee)</span><span class="text-[10px] font-semibold text-slate-500">कर्मचारी प्रकार, नाम, पदनाम, Emp. Code, वैधता व फ़ोटो</span></div>
           <button type="button" id="btn-toggle-emp-details" onclick="toggleCollapsibleBox('emp-details-adjuster-body','btn-toggle-emp-details')" class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-sm font-extrabold flex items-center justify-center cursor-pointer shrink-0">+</button>
         </div>
         <div id="emp-details-adjuster-body" class="hidden space-y-2.5 pt-2.5 border-t border-slate-200">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">कर्मचारी प्रकार (Emp. Type)</label><select id="inp-emp-type" onchange="onEditorEmpTypeChange()" class="fi"><option value="regular">🏛️ नियमित (Regular)</option><option value="daily_wages">🛠️ दैनिक वेतनभोगी (Daily Wages)</option><option value="contract">📄 संविदा (Contract - 1 Yr)</option></select></div>
+            <div id="ed-contract-expiry-wrap" class="hidden"><label class="fl">संविदा वैधता समाप्ति (1 Year Expiry)</label><input id="inp-contract-expiry" type="date" onchange="onEditorContractExpiryChange()" class="fi border-amber-300 bg-amber-50" /></div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label class="fl">कर्मचारी का नाम (English)</label><input id="inp-name-en" type="text" value="SHRI RAJENDRA KUMAR" class="fi uppercase" /></div>
             <div><div class="flex items-center justify-between mb-0.5"><label class="text-[11px] font-bold text-slate-600">कर्मचारी का नाम (हिंदी)</label><label class="inline-flex items-center gap-1 text-[10px] font-extrabold text-indigo-700 cursor-pointer"><input id="inp-auto-hindi-chk" type="checkbox" checked class="accent-indigo-600" /><span>✨ ऑटो हिंदी</span></label></div><input id="inp-name" type="text" value="श्री राजेंद्र कुमार" class="fi" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label class="fl">पदनाम</label><input id="inp-designation" type="text" value="सहायक ग्रेड-2" class="fi" /></div>
-            <div><label class="fl">कर्मचारी कोड</label><input id="inp-emp-code" type="text" value="11024589" class="fi" /></div>
+            <div id="ed-emp-code-wrap"><label class="fl">कर्मचारी कोड</label><input id="inp-emp-code" type="text" value="11024589" class="fi" /></div>
           </div>
-          <div><label class="fl">रक्त समूह</label><select id="inp-blood" class="fi"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="fl">रक्त समूह</label><select id="inp-blood" class="fi"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+            <div><label class="fl">कार्ड वैधता (Front Valid Upto)</label><input id="inp-valid-upto" type="text" value="सेवानिवृत्ति तक" class="fi border-amber-300 bg-amber-50 text-amber-900" /></div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div><label class="fl">जन्म तिथि (DOB)</label><input id="inp-dob" type="date" value="1986-05-15" class="fi px-2.5" /></div>
             <div><label class="fl">नियुक्ति तिथि (DOJ)</label><input id="inp-doj" type="date" value="2012-07-01" class="fi px-2.5" /></div>
-            <div><label class="fl">सेवानिवृत्ति (DOR)</label><input id="inp-dor" type="text" value="31/05/2048" class="fi px-2.5 border-amber-300 bg-amber-50 text-amber-900" /></div>
+            <div><label id="ed-dor-label" class="fl">सेवानिवृत्ति (DOR)</label><input id="inp-dor" type="text" value="31/05/2048" class="fi px-2.5 border-amber-300 bg-amber-50 text-amber-900" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><label class="fl">मोबाइल नंबर</label><input id="inp-mobile" type="tel" maxlength="10" value="9826100001" class="fi" /></div>
@@ -488,11 +525,11 @@ DAKSHIN BASTAR DANTEWADA</textarea></div>
                   <div id="disp-designation" class="card-text-safe text-[9.6px] font-extrabold text-teal-800 leading-[1.45] pt-[1px] pb-[2px] break-words overflow-visible">सहायक ग्रेड-2</div>
                 </div>
                 <div class="relative z-0 bg-white/90 rounded-xl border border-slate-200/90 px-2.5 py-1.5 shadow-sm space-y-1">
-                  <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9px] leading-[1.28]">
-                    <div><div class="text-[7.5px] font-semibold text-slate-500">कर्मचारी कोड (Emp. Code)</div><div id="disp-emp-code" class="font-extrabold text-slate-900">11024589</div></div>
+                  <div id="front-details-grid" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9px] leading-[1.28]">
+                    <div id="front-emp-code-cell"><div class="text-[7.5px] font-semibold text-slate-500">कर्मचारी कोड (Emp. Code)</div><div id="disp-emp-code" class="font-extrabold text-slate-900">11024589</div></div>
                     <div><div class="text-[7.5px] font-semibold text-slate-500">जन्म तिथि (DOB)</div><div id="disp-dob" class="font-extrabold text-slate-900">15/05/1986</div></div>
                     <div><div class="text-[7.5px] font-semibold text-slate-500">मोबाइल नंबर (Mobile)</div><div class="font-extrabold text-slate-900">+91-<span id="disp-mobile">9826100001</span></div></div>
-                    <div><div class="text-[7.5px] font-semibold text-slate-500">वैधता (Valid Upto)</div><div class="font-extrabold text-amber-700">सेवानिवृत्ति तक</div></div>
+                    <div><div class="text-[7.5px] font-semibold text-slate-500">वैधता (Valid Upto)</div><div id="disp-valid-upto" class="font-extrabold text-amber-700">सेवानिवृत्ति तक</div></div>
                   </div>
                   <div class="pt-0.5 border-t border-slate-100 text-[8.2px] leading-[1.32]"><span class="font-semibold text-slate-500">पदस्थापना:</span><strong id="disp-posting" class="text-slate-900 ml-0.5">कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)</strong></div>
                 </div>
@@ -524,7 +561,7 @@ DAKSHIN BASTAR DANTEWADA</div>
             <div class="relative z-10 flex-1 min-h-0 px-4 py-1.5 flex flex-col justify-between gap-1.5">
               <div class="bg-white/90 rounded-xl border border-slate-200/90 px-3 py-1.5 shadow-sm space-y-0.5 text-[9.2px] leading-[1.35]">
                 <div><span class="font-semibold text-slate-600">पिता / पति का नाम:</span><strong id="disp-father" class="text-slate-950 ml-1">श्री रामलाल वर्मा</strong></div>
-                <div class="grid grid-cols-2 gap-2"><div><span class="font-semibold text-slate-600">नियुक्ति तिथि (DOJ):</span><strong id="disp-doj" class="text-slate-950 ml-1">01/07/2012</strong></div><div><span class="font-semibold text-slate-600">सेवानिवृत्ति (DOR):</span><strong id="disp-dor" class="text-slate-950 ml-1">31/05/2048</strong></div></div>
+                <div class="grid grid-cols-2 gap-2"><div><span class="font-semibold text-slate-600">नियुक्ति तिथि (DOJ):</span><strong id="disp-doj" class="text-slate-950 ml-1">01/07/2012</strong></div><div><span id="disp-dor-label" class="font-semibold text-slate-600">सेवानिवृत्ति (DOR):</span><strong id="disp-dor" class="text-slate-950 ml-1">31/05/2048</strong></div></div>
                 <div><span class="font-semibold text-slate-600">आपातकालीन संपर्क (Emergency):</span><strong id="disp-emergency" class="text-rose-600 font-extrabold ml-1">+91-9826100002</strong></div>
                 <div><div class="font-semibold text-slate-600">स्थायी निवास पता (Permanent Address):</div><div id="disp-address" class="font-extrabold text-slate-950 mt-0.5 text-[9px] leading-[1.32]">वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449</div></div>
               </div>
@@ -572,12 +609,13 @@ DAKSHIN BASTAR DANTEWADA</div>
   <div id="final-review-actions" class="px-5 py-3.5 bg-white border-t flex flex-wrap items-center justify-between gap-2 shrink-0"><button type="button" onclick="closeModal('final-approval-modal')" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-900 text-xs font-extrabold cursor-pointer">⬅️ वापस एडिट करें</button><button type="button" id="btn-final-approve-submit" onclick="finalizeApprovalOfActiveApp()" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">✅ अंतिम स्वीकृत करें (Final Approve)</button></div>
   <div id="final-approved-actions" class="hidden px-5 py-3.5 bg-emerald-50 border-t border-emerald-200 flex-wrap items-center justify-between gap-2 shrink-0">
     <div class="flex flex-wrap items-center gap-2">
-      <button type="button" onclick="closeModal('final-approval-modal');openPrintPreview();" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-extrabold cursor-pointer">👁️ प्रिंट प्रीव्यू</button>
-      <button type="button" onclick="triggerPrintCards()" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ प्रिंट करें</button>
-      <button type="button" onclick="downloadBothPDF()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 PDF (A4)</button>
-      <button type="button" onclick="closeModal('final-approval-modal');openWhatsAppSendModal();" class="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp PDF</button>
-      <button type="button" onclick="downloadCardPNG('front')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Front PNG</button>
-      <button type="button" onclick="downloadCardPNG('back')" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Back PNG</button>
+      <button type="button" onclick="closeModal('final-approval-modal');openPrintPreview();" class="px-3.5 py-2 rounded-xl bg-violet-600 text-white text-xs font-extrabold cursor-pointer">👁️ प्रिंट प्रीव्यू</button>
+      <button type="button" onclick="triggerPrintCards()" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ प्रिंट करें</button>
+      <button type="button" onclick="downloadBothPDF()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 A4 PDF</button>
+      <button type="button" onclick="downloadPvcCardPDF()" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold cursor-pointer">🪪 PVC PDF (85.6×54)</button>
+      <button type="button" onclick="closeModal('final-approval-modal');openWhatsAppSendModal();" class="px-3.5 py-2 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp</button>
+      <button type="button" onclick="downloadCardPNG('front')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Front PNG</button>
+      <button type="button" onclick="downloadCardPNG('back')" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">⬇️ Back PNG</button>
     </div>
     <button type="button" onclick="closeModal('final-approval-modal');switchMainView('dashboard');" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">📋 डैशबोर्ड पर लौटें</button>
   </div>
@@ -595,7 +633,10 @@ DAKSHIN BASTAR DANTEWADA</div>
     <div class="text-center"><div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">FRONT SIDE</div><img id="print-front-img" src="" alt="Front" class="w-full max-w-[380px] rounded-xl shadow-md border bg-white" /></div>
     <div class="text-center"><div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">BACK SIDE</div><img id="print-back-img" src="" alt="Back" class="w-full max-w-[380px] rounded-xl shadow-md border bg-white" /></div>
   </div>
-  <div class="px-5 py-3.5 bg-white border-t flex flex-wrap justify-between items-center gap-2"><button type="button" onclick="downloadBothPDF()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 PDF (A4) डाउनलोड</button><div class="flex gap-2"><button type="button" onclick="closeModal('print-preview-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold cursor-pointer">बंद करें</button><button type="button" onclick="triggerPrintCards()" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ अभी प्रिंट करें</button></div></div>
+  <div class="px-5 py-3.5 bg-white border-t flex flex-wrap justify-between items-center gap-2">
+    <div class="flex gap-2"><button type="button" onclick="downloadBothPDF()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 A4 PDF</button><button type="button" onclick="downloadPvcCardPDF()" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold cursor-pointer">🪪 PVC PDF</button></div>
+    <div class="flex gap-2"><button type="button" onclick="closeModal('print-preview-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold cursor-pointer">बंद करें</button><button type="button" onclick="triggerPrintCards()" class="px-5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ अभी प्रिंट करें</button></div>
+  </div>
 </div></div>
 
 <div id="whatsapp-send-modal" class="mbg"><div class="mcard max-w-md border-emerald-200">
@@ -609,6 +650,21 @@ DAKSHIN BASTAR DANTEWADA</div>
       <a id="wa-direct-chat-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-slate-100 text-slate-800 font-bold">💬 केवल WhatsApp संदेश खोलें</a>
     </div>
   </div>
+</div></div>
+
+<div id="reject-reason-modal" class="mbg z-[60]"><div class="mcard max-w-md border-rose-200">
+  <div class="bg-rose-700 text-white px-5 py-3.5 flex items-center justify-between"><h3 class="text-sm font-extrabold">❌ आवेदन अस्वीकृत करने का कारण</h3><button type="button" onclick="closeModal('reject-reason-modal')" class="text-rose-100 text-lg font-bold cursor-pointer">✕</button></div>
+  <form onsubmit="confirmRejectWithReason(event)" class="p-5 space-y-3 text-xs">
+    <div class="text-[11px] font-bold text-slate-600">कर्मचारी को स्टेटस में यह कारण दिखेगा ताकि वे सुधार कर पुनः आवेदन कर सकें:</div>
+    <div class="flex flex-wrap gap-1.5">
+      <button type="button" onclick="setQuickRejectReason('पासपोर्ट फ़ोटो स्पष्ट नहीं है — साफ़ फ़ोटो अपलोड करें।')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[10.5px] font-bold cursor-pointer">📷 फ़ोटो धुंधला</button>
+      <button type="button" onclick="setQuickRejectReason('हस्ताक्षर स्पष्ट नहीं हैं — साफ़ हस्ताक्षर अपलोड करें।')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[10.5px] font-bold cursor-pointer">✍️ हस्ताक्षर अस्पष्ट</button>
+      <button type="button" onclick="setQuickRejectReason('कर्मचारी कोड (Emp. Code) या पदनाम त्रुटिपूर्ण है।')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[10.5px] font-bold cursor-pointer">🔢 Emp. Code त्रुटि</button>
+      <button type="button" onclick="setQuickRejectReason('जन्म तिथि / नियुक्ति तिथि रिकॉर्ड से मेल नहीं खाती।')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[10.5px] font-bold cursor-pointer">📅 तिथि त्रुटि</button>
+    </div>
+    <div><label for="inp-reject-reason" class="fpl">अस्वीकृति का कारण <span class="text-rose-600">*</span></label><textarea id="inp-reject-reason" rows="2" required maxlength="180" placeholder="यहाँ अस्वीकृति का स्पष्ट कारण लिखें..." class="fi"></textarea></div>
+    <div class="flex justify-end gap-2 pt-1"><button type="button" onclick="closeModal('reject-reason-modal')" class="px-4 py-2 rounded-xl bg-slate-200 font-bold cursor-pointer">रद्द करें</button><button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold cursor-pointer">❌ अस्वीकृत करें</button></div>
+  </form>
 </div></div>
 
 <div id="delete-confirm-modal" class="mbg z-[60]"><div class="mcard max-w-sm border-rose-200">
@@ -632,21 +688,18 @@ DAKSHIN BASTAR DANTEWADA</div>
   <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">🔑 Firebase Admin पासवर्ड रीसेट</h3><p class="text-[10.5px] text-amber-300">ईमेल लिंक के माध्यम से सुरक्षित रीसेट</p></div><button type="button" onclick="closeModal('forgot-admin-modal')" class="text-indigo-200 text-lg font-bold cursor-pointer">✕</button></div>
   <form onsubmit="handleFirebasePasswordReset(event)" class="p-5 space-y-3 text-xs">
     <div id="rec-reset-status" class="hidden p-2.5 rounded-xl font-bold text-center"></div>
-    <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-semibold">📧 आपका अधिकृत Firebase Admin Email दर्ज करें। Firebase द्वारा पासवर्ड रीसेट लिंक सीधे उस ईमेल पर भेजा जाएगा (कोई लोकल बैकडोर पासवर्ड नहीं है)।</div>
+    <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-semibold">📧 आपका अधिकृत Firebase Admin Email दर्ज करें। Firebase द्वारा पासवर्ड रीसेट लिंक सीधे उस ईमेल पर भेजा जाएगा।</div>
     <div><label for="rec-reset-email" class="fpl">Admin Email <span class="text-rose-600">*</span></label><input id="rec-reset-email" type="email" required maxlength="100" placeholder="rk5370450@gmail.com" class="fi py-2 font-extrabold" /></div>
-    <div class="flex justify-end gap-2 pt-1">
-      <button type="button" onclick="closeModal('forgot-admin-modal')" class="px-4 py-2 rounded-xl bg-slate-200 font-bold cursor-pointer">बंद करें</button>
-      <button type="submit" id="btn-send-reset-email" class="px-4 py-2 rounded-xl bg-indigo-600 disabled:opacity-60 text-white font-extrabold cursor-pointer">📧 रीसेट ईमेल भेजें</button>
-    </div>
+    <div class="flex justify-end gap-2 pt-1"><button type="button" onclick="closeModal('forgot-admin-modal')" class="px-4 py-2 rounded-xl bg-slate-200 font-bold cursor-pointer">बंद करें</button><button type="submit" id="btn-send-reset-email" class="px-4 py-2 rounded-xl bg-indigo-600 disabled:opacity-60 text-white font-extrabold cursor-pointer">📧 रीसेट ईमेल भेजें</button></div>
   </form>
 </div></div>
 
 <div id="cloud-config-modal" class="mbg z-[65]"><div class="mcard max-w-xl border-emerald-200">
-  <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">☁️ क्लाउड डेटाबेस एवं Firestore सुरक्षा नियम</h3><p class="text-[10.5px] text-emerald-200">सिंक व सर्वर-साइड सुरक्षा नियम कॉन्फ़िगर करें</p></div><button type="button" onclick="closeModal('cloud-config-modal')" class="text-emerald-200 text-lg font-bold cursor-pointer">✕</button></div>
+  <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between"><div><h3 class="text-sm font-extrabold">☁️ क्लाउड डेटाबेस एवं Firestore सुरक्षा नियम</h3><p class="text-[10.5px] text-emerald-200">ज़्यादा सख्त निजता (Privacy-Locked) Security Rules</p></div><button type="button" onclick="closeModal('cloud-config-modal')" class="text-emerald-200 text-lg font-bold cursor-pointer">✕</button></div>
   <div class="p-5 space-y-3.5 text-xs max-h-[82vh] overflow-y-auto">
     <div id="cloud-modal-status-box" class="p-3 rounded-xl bg-slate-100 border font-bold text-slate-800">स्थिति जाँची जा रही है...</div>
     <div class="p-3 rounded-xl bg-slate-900 text-slate-100 space-y-2 border border-slate-700">
-      <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-amber-300 text-[11px]">🛡️ सक्रिय Firestore Security Rules (Admin Email Verified):</span><button type="button" onclick="copyRecommendedFirestoreRules()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10.5px] font-extrabold cursor-pointer">📋 Rules कॉपी करें</button></div>
+      <div class="flex items-center justify-between gap-2"><span class="font-extrabold text-amber-300 text-[11px]">🛡️ नए सख्त Privacy-Locked Firestore Rules:</span><button type="button" onclick="copyRecommendedFirestoreRules()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10.5px] font-extrabold cursor-pointer">📋 Rules कॉपी करें</button></div>
       <pre id="recommended-firestore-rules" class="text-[10px] font-mono bg-slate-950 p-2.5 rounded-lg overflow-x-auto text-emerald-200">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -660,10 +713,23 @@ service cloud.firestore {
         &amp;&amp; request.resource.data.status == 'pending'
         &amp;&amp; request.resource.data.idNo == ''
         &amp;&amp; request.resource.data.nameEn is string
-        &amp;&amp; request.resource.data.empCode is string
         &amp;&amp; request.resource.data.dob is string;
-      allow read: if request.auth != null;
+      allow read, update, delete: if isAdmin();
+    }
+    match /artifacts/{appId}/public/data/public_status_index/{lookupId} {
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.status == 'pending'
+        &amp;&amp; request.resource.data.idNo == '';
       allow update, delete: if isAdmin();
+    }
+    match /artifacts/{appId}/public/data/dup_check/{keyHash} {
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow create: if request.auth != null &amp;&amp; request.resource.data.status == 'pending';
+      allow update: if isAdmin() || (request.auth != null &amp;&amp; resource.data.status == 'rejected' &amp;&amp; request.resource.data.status == 'pending');
+      allow delete: if isAdmin();
     }
     match /artifacts/{appId}/public/data/portal_settings/{docId} {
       allow read: if request.auth != null;
@@ -681,16 +747,17 @@ service cloud.firestore {
 </div></div>
 
 <div id="bulk-print-modal" class="mbg z-[65]"><div class="mcard max-w-5xl max-h-[92vh] flex flex-col border-violet-200">
-  <div class="bg-gradient-to-r from-violet-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0"><div><h3 class="text-sm sm:text-base font-extrabold">🖨️ बल्क A4 शीट प्रिंट एवं PDF जनरेटर</h3><p id="bulk-modal-subtitle" class="text-[11px] text-violet-200 mt-0.5">प्रति A4 पेज 4 कर्मचारी कार्ड (85.6 × 54 mm)</p></div><button type="button" onclick="closeModal('bulk-print-modal')" class="text-violet-200 text-lg font-bold px-2 cursor-pointer">✕</button></div>
+  <div class="bg-gradient-to-r from-violet-950 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0"><div><h3 class="text-sm sm:text-base font-extrabold">🖨️ बल्क A4 शीट व PVC कार्ड PDF जनरेटर</h3><p id="bulk-modal-subtitle" class="text-[11px] text-violet-200 mt-0.5">प्रति A4 पेज 4 कर्मचारी कार्ड (85.6 × 54 mm)</p></div><button type="button" onclick="closeModal('bulk-print-modal')" class="text-violet-200 text-lg font-bold px-2 cursor-pointer">✕</button></div>
   <div class="p-4 sm:p-5 overflow-y-auto bg-slate-50 flex-1 space-y-4">
     <div id="bulk-progress-box" class="hidden p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center space-y-2"><div class="text-sm font-extrabold text-indigo-900" id="bulk-progress-text">⏳ कार्ड्स तैयार हो रहे हैं...</div><div class="w-full max-w-md mx-auto h-2.5 bg-indigo-200 rounded-full overflow-hidden"><div id="bulk-progress-bar" class="h-full bg-indigo-600 transition-all" style="width:10%"></div></div></div>
     <div id="bulk-preview-grid" class="space-y-3"></div>
   </div>
   <div class="px-5 py-3.5 bg-white border-t flex flex-wrap items-center justify-between gap-2 shrink-0">
     <button type="button" onclick="closeModal('bulk-print-modal')" class="px-4 py-2 rounded-xl bg-slate-200 text-xs font-bold cursor-pointer">बंद करें</button>
-    <div class="flex gap-2">
-      <button type="button" id="btn-bulk-download-pdf" onclick="downloadBulkA4PDF()" disabled class="px-4 py-2.5 rounded-xl bg-rose-600 disabled:opacity-50 text-white text-xs font-extrabold cursor-pointer">📄 बल्क A4 PDF डाउनलोड</button>
-      <button type="button" id="btn-bulk-print-sheet" onclick="triggerBulkPrintSheet()" disabled class="px-5 py-2.5 rounded-xl bg-amber-400 disabled:opacity-50 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ बल्क A4 प्रिंट करें</button>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" id="btn-bulk-download-pdf" onclick="downloadBulkA4PDF()" disabled class="px-4 py-2.5 rounded-xl bg-rose-600 disabled:opacity-50 text-white text-xs font-extrabold cursor-pointer">📄 बल्क A4 PDF</button>
+      <button type="button" id="btn-bulk-download-pvc" onclick="downloadBulkPvcPDF()" disabled class="px-4 py-2.5 rounded-xl bg-sky-600 disabled:opacity-50 text-white text-xs font-extrabold cursor-pointer">🪪 बल्क PVC PDF (85.6×54mm)</button>
+      <button type="button" id="btn-bulk-print-sheet" onclick="triggerBulkPrintSheet()" disabled class="px-5 py-2.5 rounded-xl bg-amber-400 disabled:opacity-50 text-slate-950 text-xs font-extrabold cursor-pointer">🖨️ बल्क A4 प्रिंट</button>
     </div>
   </div>
 </div></div>
@@ -704,23 +771,11 @@ service cloud.firestore {
 
 <script type="module">
 import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import {
-  getAuth,
-  signInAnonymously,
-  signInWithCustomToken,
-  signInWithEmailAndPassword,
-  signOut,
-  sendPasswordResetEmail,
-  updatePassword,
-  EmailAuthProvider,
-  reauthenticateWithCredential,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs, query, where, limit, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, EmailAuthProvider, reauthenticateWithCredential, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const CUSTOM_FIREBASE_CONFIG={apiKey:"AIzaSyDnpkiyqCPaeymZcRpm1IoJDLSP2-JKzqU",authDomain:"cg-govt-id.firebaseapp.com",projectId:"cg-govt-id",storageBucket:"cg-govt-id.firebasestorage.app",messagingSenderId:"389721484293",appId:"1:389721484293:web:6abbb8683f2152f416806c",measurementId:"G-5FTGBCEFWW"};
-const STORAGE_KEY_SAVED_FB_CONFIG='cg_id_portal_firebase_config_v1';
-const ADMIN_ALLOWED_EMAIL='rk5370450@gmail.com';
+const STORAGE_KEY_SAVED_FB_CONFIG='cg_id_portal_firebase_config_v1',ADMIN_ALLOWED_EMAIL='rk5370450@gmail.com';
 let fbApp=null,fbAuth=null,fbDb=null,fbUser=null,firestoreConnected=false,unsubApps=null,unsubSettings=null,activeAppId='cg-emp-id-portal',lastCloudState={initialized:false,connected:false,detail:'क्लाउड कनेक्ट हो रहा है...'};
 const reportCloudStatus=(c,d='')=>{lastCloudState={initialized:true,connected:Boolean(c),detail:d};window.updateCloudStatusUI?.(lastCloudState.connected,lastCloudState.detail);};
 const isPasswordAdminUser=(u)=>Boolean(u&&!u.isAnonymous&&String(u.email||'').toLowerCase()===ADMIN_ALLOWED_EMAIL);
@@ -734,17 +789,15 @@ function resolveFirebaseConfig(ov){
 }
 const appsCol=()=>collection(fbDb,'artifacts',activeAppId,'public','data','id_applications');
 const settingsDoc=()=>doc(fbDb,'artifacts',activeAppId,'public','data','portal_settings','main_config');
+const statusDoc=(k)=>doc(fbDb,'artifacts',activeAppId,'public','data','public_status_index',k);
+const dupDoc=(k)=>doc(fbDb,'artifacts',activeAppId,'public','data','dup_check',k);
+
 function startAdminAppsSync(){
   if(!fbDb||unsubApps)return;
   unsubApps=onSnapshot(appsCol(),(snap)=>{firestoreConnected=true;window.onCloudApplicationsUpdated?.(snap.docs.map((d)=>({...d.data(),id:d.id})).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))));},(err)=>reportCloudStatus(false,`Firestore अनुमति त्रुटि (${err.code||'permission-denied'})`));
 }
 function stopAdminAppsSync(){if(unsubApps){unsubApps();unsubApps=null;}}
-async function ensureAnonymousPublicAuth(){
-  if(!fbAuth)return null;
-  if(!fbAuth.currentUser){await signInAnonymously(fbAuth);}
-  fbUser=fbAuth.currentUser;
-  return fbUser;
-}
+async function ensureAnonymousPublicAuth(){if(!fbAuth)return null;if(!fbAuth.currentUser)await signInAnonymously(fbAuth);fbUser=fbAuth.currentUser;return fbUser;}
 async function connectCloudDatabase(ov=null){
   const{config,source}=resolveFirebaseConfig(ov);
   if(!config){reportCloudStatus(false,'क्लाउड कॉन्फ़िगरेशन उपलब्ध नहीं (लोकल मोड)');return false;}
@@ -754,19 +807,9 @@ async function connectCloudDatabase(ov=null){
     for(const ex of getApps())await deleteApp(ex);
     fbApp=initializeApp(config);fbAuth=getAuth(fbApp);fbDb=getFirestore(fbApp);let aw='';
     await new Promise((resolve)=>{const u=onAuthStateChanged(fbAuth,()=>{u();resolve();});});
-    try{
-      if(!fbAuth.currentUser){
-        if(source==='sandbox'&&typeof __initial_auth_token!=='undefined'&&__initial_auth_token)await signInWithCustomToken(fbAuth,__initial_auth_token);
-        else await signInAnonymously(fbAuth);
-      }
-      fbUser=fbAuth.currentUser;
-    }catch(e){aw=e?.code||e?.message||'auth-error';}
-    unsubSettings=onSnapshot(settingsDoc(),(ds)=>{firestoreConnected=true;reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (सुरक्षित सिंक सक्रिय)`);window.onCloudSettingsUpdated?.(ds.exists()?ds.data():{});},(err)=>{firestoreConnected=false;reportCloudStatus(false,aw?`Auth त्रुटि (${aw})`:`Firestore नियम त्रुटि (${err.code||'permission-denied'})`);});
-    if(fbUser){
-      firestoreConnected=true;
-      reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (सुरक्षित सिंक सक्रिय)`);
-      if(isPasswordAdminUser(fbUser))window.onCloudAdminAuthState?.(true,fbUser.email||'');
-    }
+    try{if(!fbAuth.currentUser){if(source==='sandbox'&&typeof __initial_auth_token!=='undefined'&&__initial_auth_token)await signInWithCustomToken(fbAuth,__initial_auth_token);else await signInAnonymously(fbAuth);}fbUser=fbAuth.currentUser;}catch(e){aw=e?.code||e?.message||'auth-error';}
+    unsubSettings=onSnapshot(settingsDoc(),(ds)=>{firestoreConnected=true;reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (प्राइवेसी-लॉक्ड सिंक सक्रिय)`);window.onCloudSettingsUpdated?.(ds.exists()?ds.data():{});},(err)=>{firestoreConnected=false;reportCloudStatus(false,aw?`Auth त्रुटि (${aw})`:`Firestore नियम त्रुटि (${err.code||'permission-denied'})`);});
+    if(fbUser){firestoreConnected=true;reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (प्राइवेसी-लॉक्ड सिंक सक्रिय)`);if(isPasswordAdminUser(fbUser))window.onCloudAdminAuthState?.(true,fbUser.email||'');}
     if(ov?.apiKey&&ov?.projectId){try{localStorage.setItem(STORAGE_KEY_SAVED_FB_CONFIG,JSON.stringify(ov));}catch{}}
     return true;
   }catch(err){fbDb=null;fbUser=null;firestoreConnected=false;reportCloudStatus(false,'कनेक्शन विफल: '+(err.message||'Error'));return false;}
@@ -776,42 +819,51 @@ window.CloudBridge={
   isAdminSignedIn:()=>isPasswordAdminUser(fbAuth?.currentUser||fbUser),
   getAdminEmail:()=>(fbAuth?.currentUser&&!fbAuth.currentUser.isAnonymous)?(fbAuth.currentUser.email||''):'',
   getStatus:()=>({...lastCloudState}),
-  connect:connectCloudDatabase,
-  startAdminSync:startAdminAppsSync,
-  stopAdminSync:stopAdminAppsSync,
+  connect:connectCloudDatabase,startAdminSync:startAdminAppsSync,stopAdminSync:stopAdminAppsSync,
   async adminLogin(email,password){
     if(!fbAuth)throw Object.assign(new Error('क्लाउड Auth उपलब्ध नहीं है।'),{code:'cloud-not-ready'});
-    const clEmail=String(email||'').trim().toLowerCase();
-    if(clEmail!==ADMIN_ALLOWED_EMAIL)throw Object.assign(new Error('केवल अधिकृत एडमिन ईमेल से ही लॉगिन मान्य है।'),{code:'auth/unauthorized-email'});
-    const cred=await signInWithEmailAndPassword(fbAuth,clEmail,password);
-    fbUser=cred.user;
+    const cl=String(email||'').trim().toLowerCase();
+    if(cl!==ADMIN_ALLOWED_EMAIL)throw Object.assign(new Error('अधिकृत एडमिन ईमेल नहीं है।'),{code:'auth/unauthorized-email'});
+    const cred=await signInWithEmailAndPassword(fbAuth,cl,password);fbUser=cred.user;
     if(!isPasswordAdminUser(fbUser)){await signOut(fbAuth);await ensureAnonymousPublicAuth();throw Object.assign(new Error('अधिकृत एडमिन ईमेल मेल नहीं खाया।'),{code:'auth/unauthorized-email'});}
-    return fbUser.email||clEmail;
+    return fbUser.email||cl;
   },
-  async adminLogout(){
-    stopAdminAppsSync();
-    if(!fbAuth)return;
-    try{await signOut(fbAuth);}catch{}
-    try{await ensureAnonymousPublicAuth();}catch{}
-  },
+  async adminLogout(){stopAdminAppsSync();if(!fbAuth)return;try{await signOut(fbAuth);}catch{}try{await ensureAnonymousPublicAuth();}catch{}},
   async sendAdminPasswordReset(email){
     if(!fbAuth)throw Object.assign(new Error('क्लाउड Auth उपलब्ध नहीं है।'),{code:'cloud-not-ready'});
-    const clEmail=String(email||'').trim().toLowerCase();
-    if(clEmail!==ADMIN_ALLOWED_EMAIL)throw Object.assign(new Error('केवल अधिकृत एडमिन ईमेल ही दर्ज करें।'),{code:'auth/unauthorized-email'});
-    await sendPasswordResetEmail(fbAuth,clEmail);
+    const cl=String(email||'').trim().toLowerCase();if(cl!==ADMIN_ALLOWED_EMAIL)throw Object.assign(new Error('केवल अधिकृत एडमिन ईमेल ही दर्ज करें।'),{code:'auth/unauthorized-email'});
+    await sendPasswordResetEmail(fbAuth,cl);
   },
-  async changeAdminPassword(currentPassword,newPassword){
-    if(!fbAuth?.currentUser||fbAuth.currentUser.isAnonymous||!fbAuth.currentUser.email)throw Object.assign(new Error('कृपया पहले Firebase Admin से लॉगिन करें।'),{code:'auth/requires-recent-login'});
-    const cred=EmailAuthProvider.credential(fbAuth.currentUser.email,currentPassword);
-    await reauthenticateWithCredential(fbAuth.currentUser,cred);
-    await updatePassword(fbAuth.currentUser,newPassword);
+  async changeAdminPassword(curr,nw){
+    if(!fbAuth?.currentUser||fbAuth.currentUser.isAnonymous||!fbAuth.currentUser.email)throw Object.assign(new Error('कृपया पहले लॉगिन करें।'),{code:'auth/requires-recent-login'});
+    await reauthenticateWithCredential(fbAuth.currentUser,EmailAuthProvider.credential(fbAuth.currentUser.email,curr));
+    await updatePassword(fbAuth.currentUser,nw);
   },
-  async searchPublicApplications(raw){
-    if(!fbDb||(!firestoreConnected&&!fbUser))return null;const cl=String(raw||'').trim();if(!cl)return[];
-    const col=appsCol(),qd=cl.replace(/\D/g,'').slice(-10),vs=Array.from(new Set([cl,cl.toUpperCase(),cl.toLowerCase()]));
-    const qs=[...vs.map((v)=>query(col,where('empCode','==',v),limit(5))),query(col,where('empCodeUpper','==',cl.toUpperCase()),limit(5)),query(col,where('refId','==',cl.toUpperCase()),limit(5)),query(col,where('idNo','==',cl.toUpperCase()),limit(5))];
-    if(qd.length===10)qs.push(query(col,where('mobile','==',qd),limit(5)));
-    const m=new Map();(await Promise.all(qs.map((q)=>getDocs(q).catch(()=>null)))).forEach((s)=>s?.forEach((d)=>{if(!m.has(d.id))m.set(d.id,{...d.data(),id:d.id});}));return Array.from(m.values());
+  async checkDuplicateKey(keyHash){
+    if(!fbDb||(!firestoreConnected&&!fbUser)||!keyHash)return null;
+    try{const sn=await getDoc(dupDoc(keyHash));return sn.exists()?sn.data():null;}catch{return null;}
+  },
+  async setDuplicateKey(keyHash,payload){
+    if(!fbDb||(!firestoreConnected&&!fbUser)||!keyHash)return false;
+    await setDoc(dupDoc(keyHash),payload,{merge:true});return true;
+  },
+  async deleteDuplicateKey(keyHash){
+    if(!fbDb||!isPasswordAdminUser(fbAuth?.currentUser||fbUser)||!keyHash)return false;
+    await deleteDoc(dupDoc(keyHash)).catch(()=>{});return true;
+  },
+  async getPublicStatusByHash(lookupHash){
+    if(!fbDb||(!firestoreConnected&&!fbUser)||!lookupHash)return null;
+    try{const sn=await getDoc(statusDoc(lookupHash));return sn.exists()?sn.data():null;}catch{return null;}
+  },
+  async upsertPublicStatusHashes(hashes,payload){
+    if(!fbDb||(!firestoreConnected&&!fbUser)||!Array.isArray(hashes))return false;
+    await Promise.all(hashes.filter(Boolean).map((h)=>setDoc(statusDoc(h),payload,{merge:true}).catch(()=>null)));
+    return true;
+  },
+  async deletePublicStatusHashes(hashes){
+    if(!fbDb||!isPasswordAdminUser(fbAuth?.currentUser||fbUser)||!Array.isArray(hashes))return false;
+    await Promise.all(hashes.filter(Boolean).map((h)=>deleteDoc(statusDoc(h)).catch(()=>null)));
+    return true;
   },
   async allocateNextIdAtomic(fy){
     if(!fbDb||!isPasswordAdminUser(fbAuth?.currentUser||fbUser))return null;
@@ -850,21 +902,22 @@ const HEADER_THEMES=[
   {name:'रॉयल बर्गेन्डी-स्लेट',c1:'#500724',c2:'#831843',c3:'#1e293b',angle:95,foot:'#500724'}
 ];
 const SECURITY_PATTERNS=[
-  {id:'rainbow_guilloche',icon:'🌈',name:'रेनबो बैंकनोट',title:'ड्यूल-टोन बैंकनोट रेनबो गिलोशे + एंटी-कॉपी फ्रेम'},
-  {id:'microprint_dna',icon:'🧬',name:'माइक्रो-DNA',title:'डबल-हेलिक्स तरंग + डायनामिक ID हैश माइक्रोप्रिंट'},
-  {id:'moire_vault',icon:'🔐',name:'मोइरे वॉल्ट',title:'ऑप्टिकल मोइरे एंटी-फोटोकॉपी इंटरफ़ेरेंस पैटर्न'},
-  {id:'chakra_shield',icon:'🛡️',name:'चक्र शील्ड',title:'रेडियल सुरक्षा चक्र + चारों कोनों पर एंटी-स्कैन शील्ड'},
-  {id:'guilloche',icon:'🌊',name:'गिलोशे वेव',title:'पासपोर्ट शैली मल्टी-हार्मोनिक गिलोशे तरंग'},
-  {id:'lattice',icon:'🔷',name:'माइक्रो जाली',title:'सूक्ष्म जियोमेट्रिक डायमंड सुरक्षा जाली'},
-  {id:'rosette',icon:'☸️',name:'चक्र रोसेट',title:'केंद्रीय एवं कोणीय स्पाइरोग्राफ सुरक्षा चक्र'},
-  {id:'hexmesh',icon:'⬡',name:'हेक्स मेश',title:'क्रिप्टोग्राफिक हेक्सागोनल सुरक्षा ग्रिड'},
-  {id:'none',icon:'⊘',name:'बंद',title:'सुरक्षा पैटर्न बंद करें'}
+  {id:'rainbow_guilloche',icon:'🌈',name:'रेनबो बैंकनोट',title:'ड्यूल-टोन बैंकनोट रेनबो गिलोशे'},
+  {id:'microprint_dna',icon:'🧬',name:'माइक्रो-DNA',title:'डबल-हेलिक्स + ID हैश माइक्रोप्रिंट'},
+  {id:'moire_vault',icon:'🔐',name:'मोइरे वॉल्ट',title:'ऑप्टिकल मोइरे एंटी-फोटोकॉपी'},
+  {id:'chakra_shield',icon:'🛡️',name:'चक्र शील्ड',title:'रेडियल सुरक्षा चक्र + शील्ड'},
+  {id:'guilloche',icon:'🌊',name:'गिलोशे वेव',title:'पासपोर्ट शैली गिलोशे तरंग'},
+  {id:'lattice',icon:'🔷',name:'माइक्रो जाली',title:'डायमंड सुरक्षा जाली'},
+  {id:'rosette',icon:'☸️',name:'चक्र रोसेट',title:'स्पाइरोग्राफ सुरक्षा चक्र'},
+  {id:'hexmesh',icon:'⬡',name:'हेक्स मेश',title:'हेक्सागोनल सुरक्षा ग्रिड'},
+  {id:'none',icon:'⊘',name:'बंद',title:'पैटर्न बंद'}
 ];
 const CARD_TINTS=[{name:'सफ़ेद',color:'#ffffff'},{name:'आसमानी',color:'#f0f9ff'},{name:'क्रीम',color:'#fffbeb'},{name:'पुदीना',color:'#f0fdf4'},{name:'गुलाबी',color:'#fff1f2'},{name:'स्लेट',color:'#f8fafc'},{name:'लैवेंडर',color:'#f5f3ff'},{name:'पीच',color:'#fff7ed'},{name:'पीला',color:'#fefce8'},{name:'एक्वा',color:'#ecfeff'},{name:'पिस्ता',color:'#f7fee7'},{name:'सैंड',color:'#fafaf9'}];
 const DEFAULT_AVATAR_SVG='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144"><rect width="120" height="144" fill="#e2e8f0"/><circle cx="60" cy="48" r="24" fill="#94a3b8"/><path d="M20 132c4-28 20-42 40-42s36 14 40 42z" fill="#64748b"/></svg>`);
+const EMP_TYPE_LABELS={regular:'🏛️ नियमित (Regular)',daily_wages:'🛠️ दैनिक वेतनभोगी',contract:'📄 संविदा (Contract)'};
 
 let allApplications=[],verifiedPublicAppsMap=new Map(),fySequenceMap={},isAdminLoggedIn=false,adminLoggedInEmail='',lastAdminActivityAt=Date.now(),idleWarnShown=false,idleCheckInterval=null,isCloudConnected=false,cloudStatusDetail='क्लाउड कनेक्ट हो रहा है...',isSubmittingPublicForm=false;
-let activeAdminFilter='all',adminSearchQuery='',adminBloodFilter='all',adminSortOrder='newest',selectedBulkIds=new Set(),cachedBulkPairs=[],activeProcessingAppId=null,activeApprovedAppId=null,lastApprovedManualId='',pendingDeleteAppId=null;
+let activeAdminFilter='all',adminSearchQuery='',adminTypeFilter='all',adminBloodFilter='all',adminSortOrder='newest',selectedBulkIds=new Set(),cachedBulkPairs=[],activeProcessingAppId=null,activeApprovedAppId=null,lastApprovedManualId='',pendingDeleteAppId=null,pendingRejectAppId=null;
 let pubPhotoDataUrl='',pubSignDataUrl='',customLogoDataUrl='',rawCustomLogoDataUrl='',logoBgRemoveEnabled=true,logoInnerWhiteEnabled=false,logoCleanTolerance=45;
 let customSealDataUrl='',rawCustomSealDataUrl='',currentSealColor='#4338ca',sealUseOriginalColor=false,sealCleanStrength=68,sealSizePx=46,customAuthSignDataUrl='',authSignSizePx=28,authSignOffsetY=2,savedMasterTemplate=null;
 let activeThemeIndex=0,activeSecurityPattern='rainbow_guilloche',cachedFrontDataUrl='',cachedBackDataUrl='',toastTimer=null;
@@ -892,25 +945,11 @@ const escapeHtml=(s)=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 const hexToRgb=(hex)=>{const c=String(hex||'#1d4ed8').replace('#',''),f=c.length===3?c.split('').map((x)=>x+x).join(''):c,n=parseInt(f,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};};
 function validateUploadedImageFile(f,maxMB=5){if(!f)return{ok:false,msg:'कोई फ़ाइल चयनित नहीं है।'};if(!['image/jpeg','image/png','image/webp'].includes(f.type))return{ok:false,msg:'⚠️ केवल JPG, PNG या WEBP छवि फ़ाइल ही स्वीकार्य है।'};if(f.size>maxMB*1048576)return{ok:false,msg:`⚠️ फ़ाइल ${maxMB} MB से बड़ी है।`};return{ok:true};}
 function setFlexVisible(el,show){if(!el)return;el.classList.toggle('hidden',!show);el.classList.toggle('flex',show);}
+function getOneYearExpiryISO(baseIso=''){const d=baseIso?new Date(baseIso):new Date();if(isNaN(d.getTime()))return new Date(Date.now()+365*864e5).toISOString().slice(0,10);d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);}
 
-/* --- Reliable Cross-Browser / Mobile / Safari Download Helpers --- */
-function triggerAnchorDownload(href,filename,isObjectUrl=false){
-  const a=document.createElement('a');
-  a.href=href;a.download=filename;a.rel='noopener';a.style.display='none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(()=>{a.remove();if(isObjectUrl){try{URL.revokeObjectURL(href);}catch{}}},4000);
-}
-function dataUrlToBlob(dataUrl){
-  const parts=String(dataUrl||'').split(','),mimeMatch=parts[0].match(/:(.*?);/),mime=mimeMatch?mimeMatch[1]:'image/png';
-  const bin=atob(parts[1]||''),u8=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-  return new Blob([u8],{type:mime});
-}
-function savePdfReliable(pdf,filename){
-  try{const blob=pdf.output('blob'),url=URL.createObjectURL(blob);triggerAnchorDownload(url,filename,true);}
-  catch{pdf.save(filename);}
-}
+function triggerAnchorDownload(href,filename,isObj=false){const a=document.createElement('a');a.href=href;a.download=filename;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();if(isObj){try{URL.revokeObjectURL(href);}catch{}}},4000);}
+function dataUrlToBlob(du){const p=String(du||'').split(','),m=p[0].match(/:(.*?);/),b=atob(p[1]||''),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:m?m[1]:'image/png'});}
+function savePdfReliable(pdf,fn){try{triggerAnchorDownload(URL.createObjectURL(pdf.output('blob')),fn,true);}catch{pdf.save(fn);}}
 
 function getLoginGuardState(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY_LOGIN_GUARD)||'null');if(r)return{attempts:Number(r.attempts||0),lockedUntil:Number(r.lockedUntil||0)};}catch{}return{attempts:0,lockedUntil:0};}
 const saveLoginGuardState=(s)=>{try{localStorage.setItem(STORAGE_KEY_LOGIN_GUARD,JSON.stringify(s));}catch{}};
@@ -939,8 +978,7 @@ window.updateCloudStatusUI=function(c,d=''){
   if(c&&!isAdminLoggedIn){allApplications=[];try{localStorage.removeItem(STORAGE_KEY_APPS);}catch{}}
 };
 window.onCloudAdminAuthState=function(signedIn,email=''){
-  if(!signedIn)return;
-  const params=new URLSearchParams(window.location.search);
+  if(!signedIn)return;const params=new URLSearchParams(window.location.search);
   isAdminLoggedIn=true;adminLoggedInEmail=email||window.CloudBridge?.getAdminEmail?.()||'';
   if($('topbar-admin-email-pill'))$('topbar-admin-email-pill').textContent=`👤 ${adminLoggedInEmail||'Admin'}`;
   startAdminIdleMonitor();updateMasterTemplateStatusUI();window.CloudBridge?.startAdminSync();
@@ -996,6 +1034,30 @@ function toggleCollapsibleBox(bId,btnId,onOpen){
   if(o&&typeof onOpen==='function')onOpen();
 }
 
+/* --- Public & Admin Privacy Hashing Helpers --- */
+const makeStatusLookupHash=(ident,dob)=>sha256Hex(`PUB_STATUS:${String(ident||'').trim().toUpperCase()}:${String(dob||'').trim()}`);
+const makeDupKeyHash=(app)=>{
+  const t=app.empType||'regular';
+  if(t==='daily_wages')return sha256Hex(`DUP_DW:${String(app.mobile||'').replace(/\D/g,'').slice(-10)}`);
+  return sha256Hex(`DUP_EC:${String(app.empCode||'').trim().toUpperCase()}`);
+};
+function collectAppStatusHashes(app){
+  const dob=String(app.dob||'').trim();if(!dob)return[];
+  const ids=[app.refId,app.mobile,app.idNo];
+  if((app.empType||'regular')!=='daily_wages'&&app.empCode)ids.push(app.empCode);
+  return Array.from(new Set(ids.map((x)=>String(x||'').trim().toUpperCase()).filter(Boolean))).map((id)=>makeStatusLookupHash(id,dob));
+}
+async function syncAppPublicIndex(app){
+  if(!window.CloudBridge?.isConnected())return;
+  const hashes=collectAppStatusHashes(app);if(!hashes.length)return;
+  const safeStatus={refId:app.refId||'',status:app.status||'pending',idNo:app.idNo||'',empType:app.empType||'regular',empCode:app.empType==='daily_wages'?'':(app.empCode||''),nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',dob:app.dob||'',doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobileMasked:maskMobileNumber(app.mobile),rejectionReason:app.rejectionReason||'',updatedAt:new Date().toISOString()};
+  if(app.status==='approved'){safeStatus.appData={...app};}
+  else if(app.status==='rejected'){safeStatus.resubmitData={empType:app.empType||'regular',nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',empCode:app.empCode||'',dob:app.dob||'',doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobile:app.mobile||'',emergency:app.emergency||'',father:app.father||'',posting:app.posting||'',address:app.address||'',photoDataUrl:app.photoDataUrl||'',signDataUrl:app.signDataUrl||''};}
+  await window.CloudBridge.upsertPublicStatusHashes(hashes,safeStatus);
+  await window.CloudBridge.setDuplicateKey(makeDupKeyHash(app),{status:app.status||'pending',refId:app.refId||'',updatedAt:new Date().toISOString()}).catch(()=>{});
+}
+
+/* --- Master Card Template Engine --- */
 function toggleMasterDesignSection(fo){const b=$('master-design-panel-body'),btn=$('btn-toggle-master-design');if(!b||!btn)return;const o=typeof fo==='boolean'?fo:b.classList.contains('hidden');b.classList.toggle('hidden',!o);btn.textContent=o?'−':'+';}
 function updateMasterTemplateStatusUI(){
   const t=$('master-tpl-status-text'),d=$('dash-master-tpl-status');
@@ -1055,10 +1117,13 @@ function getCGEmblemSVG(sz='w-full h-full'){
   return`<svg viewBox="0 0 120 120" class="${sz}" xmlns="http://www.w3.org/2000/svg"><defs><path id="${u}" d="M22,60A38,38 0 1,1 98,60"/></defs><circle cx="60" cy="60" r="58.5" fill="#fff" stroke="#15803d" stroke-width="2"/><circle cx="60" cy="60" r="52.5" fill="none" stroke="#15803d" stroke-width="1.6"/>${f}<circle cx="60" cy="60" r="46" fill="#fffdf5" stroke="#166534" stroke-width="1.5"/><text fill="#14532d" font-size="8.6" font-weight="800" font-family="Noto Sans Devanagari,sans-serif"><textPath href="#${u}" startOffset="50%" text-anchor="middle">छत्तीसगढ़ शासन</textPath></text><g fill="none" stroke="#d97706" stroke-linecap="round" stroke-width="2.2"><path d="M35 84C25 70 25 50 36 35"/><path d="M85 84C95 70 95 50 84 35"/></g><g fill="#eab308" stroke="#b45309" stroke-width=".6"><ellipse cx="31" cy="42" rx="2.6" ry="4.5" transform="rotate(-25 31 42)"/><ellipse cx="28" cy="51" rx="2.6" ry="4.5" transform="rotate(-12 28 51)"/><ellipse cx="27.5" cy="61" rx="2.6" ry="4.5" transform="rotate(4 27.5 61)"/><ellipse cx="29.5" cy="71" rx="2.6" ry="4.5" transform="rotate(18 29.5 71)"/><ellipse cx="34" cy="79" rx="2.4" ry="4.2" transform="rotate(32 34 79)"/><ellipse cx="89" cy="42" rx="2.6" ry="4.5" transform="rotate(25 89 42)"/><ellipse cx="92" cy="51" rx="2.6" ry="4.5" transform="rotate(12 92 51)"/><ellipse cx="92.5" cy="61" rx="2.6" ry="4.5" transform="rotate(-4 92.5 61)"/><ellipse cx="90.5" cy="71" rx="2.6" ry="4.5" transform="rotate(-18 90.5 71)"/><ellipse cx="86" cy="79" rx="2.4" ry="4.2" transform="rotate(-32 86 79)"/></g><path d="M40 53L36 60h4l-3 7M80 53l4 7h-4l3 7" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#b91c1c" stroke="#7f1d1d" stroke-width=".5"><circle cx="60" cy="36" r="5.2"/><circle cx="53.5" cy="39" r="4.1"/><circle cx="66.5" cy="39" r="4.1"/><path d="M51 43c0-3 18-3 18 0l-1.5 12h-15z"/><rect x="49" y="55.5" width="22" height="5" rx="1.2"/><rect x="46.5" y="61" width="27" height="3.2" rx="1"/></g><circle cx="60" cy="58" r="2.1" fill="#fff" stroke="#1e3a8a" stroke-width=".9"/><text x="60" y="72.5" text-anchor="middle" fill="#7f1d1d" font-size="6.4" font-weight="800" font-family="Noto Sans Devanagari,sans-serif">सत्यमेव जयते</text><path d="M39 79Q49.5 74.5 60 79T81 79" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/><path d="M41 83.2Q50.5 79.2 60 83.2T79 83.2" fill="none" stroke="#cbd5e1" stroke-width="2.1" stroke-linecap="round"/><path d="M43 87.2Q51.5 83.5 60 87.2T77 87.2" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 }
 
-function getCardSecurityFingerprint(){return sha256Hex(`${$('inp-id-no')?.value||''}|${$('inp-emp-code')?.value||''}|${$('inp-dob')?.value||''}`).slice(0,10).toUpperCase();}
+function getCardSecurityFingerprint(){
+  const et=$('inp-emp-type')?.value||'regular',ident=et==='daily_wages'?($('inp-mobile')?.value||'DW'):($('inp-emp-code')?.value||'');
+  return sha256Hex(`${$('inp-id-no')?.value||''}|${et}|${ident}|${$('inp-dob')?.value||''}`).slice(0,10).toUpperCase();
+}
 function buildSecurityPatternDataUri(type,color,opPct){
   if(type==='none'||opPct<=0)return'';
-  const op=(Math.max(0,Math.min(40,opPct))/100).toFixed(3),op2=(Math.max(0,Math.min(40,opPct*1.35))/100).toFixed(3),fp=getCardSecurityFingerprint(),emp=escapeHtml(($('inp-emp-code')?.value||'CG').trim());
+  const op=(Math.max(0,Math.min(40,opPct))/100).toFixed(3),op2=(Math.max(0,Math.min(40,opPct*1.35))/100).toFixed(3),fp=getCardSecurityFingerprint(),et=$('inp-emp-type')?.value||'regular',tag=et==='daily_wages'?'DW':escapeHtml(($('inp-emp-code')?.value||'CG').trim());
   let sh='',defs='';
   if(type==='rainbow_guilloche'){
     defs=`<defs><linearGradient id="rbg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${color}"/><stop offset="35%" stop-color="#0f766e"/><stop offset="70%" stop-color="#b45309"/><stop offset="100%" stop-color="${color}"/></linearGradient></defs>`;
@@ -1066,7 +1131,7 @@ function buildSecurityPatternDataUri(type,color,opPct){
     sh+=`<rect x="6" y="48" width="508" height="232" rx="8" fill="none" stroke="url(#rbg)" stroke-width=".9" stroke-dasharray="3 2" stroke-opacity="${op2}"/>`;
   }else if(type==='microprint_dna'){
     for(let b=0;b<8;b++){const yB=60+b*30;let d1=`M0 ${yB}`,d2=`M0 ${yB}`;for(let x=8;x<=520;x+=8){const s=Math.sin(x/24+b*.7)*9;d1+=`L${x} ${(yB+s).toFixed(1)}`;d2+=`L${x} ${(yB-s).toFixed(1)}`;if(x%24===0)sh+=`<line x1="${x}" y1="${(yB+s).toFixed(1)}" x2="${x}" y2="${(yB-s).toFixed(1)}" stroke="${color}" stroke-width=".45" stroke-opacity="${op}"/>`;}sh+=`<path d="${d1}" fill="none" stroke="${color}" stroke-width=".75" stroke-opacity="${op}"/><path d="${d2}" fill="none" stroke="#0f766e" stroke-width=".65" stroke-opacity="${op}"/>`;}
-    const ml=`CG-GOVT-AUTHENTIC • SEC#${fp} • EMP:${emp} • DO NOT PHOTOCOPY • `.repeat(4);
+    const ml=`CG-GOVT-AUTHENTIC • SEC#${fp} • REF:${tag} • DO NOT PHOTOCOPY • `.repeat(4);
     for(let y=74;y<=268;y+=48)sh+=`<text x="4" y="${y}" fill="${color}" fill-opacity="${op2}" font-family="monospace" font-size="4.4" font-weight="700">${ml}</text>`;
   }else if(type==='moire_vault'){
     for(let i=-120;i<=640;i+=7)sh+=`<line x1="${i}" y1="40" x2="${i+95}" y2="290" stroke="${color}" stroke-width=".42" stroke-opacity="${op}"/><line x1="${i+95}" y1="40" x2="${i}" y2="290" stroke="${color}" stroke-width=".35" stroke-opacity="${(op*.75).toFixed(3)}"/>`;
@@ -1086,7 +1151,7 @@ function buildSecurityPatternDataUri(type,color,opPct){
     const r=13,dx=r*1.5,dy=r*Math.sqrt(3);
     for(let row=0;row<=Math.ceil(340/dy)+1;row++)for(let col=0;col<=Math.ceil(540/dx)+1;col++){const cx=col*dx,cy=row*dy+(col%2?dy/2:0);let pts='';for(let k=0;k<6;k++){const a=(Math.PI/3)*k;pts+=`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)} `;}sh+=`<polygon points="${pts.trim()}" fill="none" stroke="${color}" stroke-width=".65" stroke-opacity="${op}"/>`;if((row+col)%3===0)sh+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.4" fill="${color}" fill-opacity="${op}"/>`;}
   }
-  sh+=`<text x="260" y="56" text-anchor="middle" fill="${color}" fill-opacity="${op2}" font-family="monospace" font-size="4.3" font-weight="700" letter-spacing=".8">CG-FIN-SECURE • HASH:${fp} • EMP:${emp} • AUTHENTIC</text>`;
+  sh+=`<text x="260" y="56" text-anchor="middle" fill="${color}" fill-opacity="${op2}" font-family="monospace" font-size="4.3" font-weight="700" letter-spacing=".8">CG-FIN-SECURE • HASH:${fp} • REF:${tag} • AUTHENTIC</text>`;
   return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="328" viewBox="0 0 520 328">${defs}${sh}</svg>`);
 }
 function renderSecurityPattern(){
@@ -1189,6 +1254,35 @@ async function processUploadedSealImage(src,hex,cs=68,ko=false){
   }catch{return src;}
 }
 
+/* --- Public Employee Type Logic --- */
+function selectPublicEmpType(t){
+  const type=['regular','daily_wages','contract'].includes(t)?t:'regular';
+  $('pub-emp-type').value=type;
+  ['regular','daily_wages','contract'].forEach((k)=>{
+    const b=$(`pub-type-btn-${k}`),on=k===type;
+    if(b)b.className=on?'p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white text-left shadow-sm cursor-pointer':'p-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-left shadow-sm cursor-pointer';
+    const sub=b?.querySelector('div:last-child');if(sub)sub.className=on?'text-[10px] opacity-90 mt-0.5':'text-[10px] text-slate-500 mt-0.5';
+  });
+  const isDW=type==='daily_wages',isCt=type==='contract';
+  $('pub-emp-code-wrap').classList.toggle('hidden',isDW);
+  $('pub-emp-code').required=!isDW;
+  if(isDW)$('pub-emp-code').value='';
+  $('pub-daily-wages-note').classList.toggle('hidden',!isDW);
+  $('pub-contract-expiry-wrap').classList.toggle('hidden',!isCt);
+  $('pub-contract-expiry').required=isCt;
+  if(isCt&&!$('pub-contract-expiry').value)$('pub-contract-expiry').value=getOneYearExpiryISO($('pub-doj').value||'');
+  updatePublicDorHint();
+}
+function updatePublicDorHint(){
+  const t=$('pub-emp-type')?.value||'regular',dob=$('pub-dob')?.value||'';
+  if(t==='contract'){
+    const ex=$('pub-contract-expiry')?.value||getOneYearExpiryISO($('pub-doj')?.value||'');
+    $('pub-dor-hint').textContent=`संविदा वैधता (1 वर्ष): ${formatDateDDMMYYYY(ex)}`;
+  }else{
+    $('pub-dor-hint').textContent=`सेवानिवृत्ति (DOR - 62 वर्ष): ${calculateDORFromDOB(dob)}`;
+  }
+}
+
 const isAdminAuthenticated=()=>isAdminLoggedIn===true;
 function switchGatewayTab(tab){
   if(tab==='admin'&&isAdminAuthenticated()){showMainAppShell('dashboard');return;}
@@ -1210,36 +1304,85 @@ async function handlePublicImageUpload(e,type){
 async function handlePublicApplicationSubmit(e){
   e.preventDefault();if(isSubmittingPublicForm)return;const err=$('pub-media-error'),btn=$('btn-public-submit');
   if(!pubPhotoDataUrl||!pubSignDataUrl){const m='⚠️ पासपोर्ट फ़ोटो और हस्ताक्षर दोनों अपलोड करें।';if(err){err.textContent=m;err.classList.remove('hidden');}showToast(m);return;}
-  const mob=($('pub-mobile').value||'').replace(/\D/g,''),emg=($('pub-emergency').value||'').replace(/\D/g,'');
+  const empType=$('pub-emp-type').value||'regular',mob=($('pub-mobile').value||'').replace(/\D/g,''),emg=($('pub-emergency').value||'').replace(/\D/g,'');
   if(mob.length!==10||emg.length!==10){showToast('⚠️ 10 अंकों का मान्य मोबाइल व आपातकालीन नंबर दर्ज करें।');return;}
-  err?.classList.add('hidden');isSubmittingPublicForm=true;if(btn){btn.disabled=true;btn.textContent='⏳ सबमिट हो रहा है...';}
+  const ec=empType==='daily_wages'?'':($('pub-emp-code').value||'').trim().slice(0,30);
+  if(empType!=='daily_wages'&&!ec){showToast('⚠️ कृपया अपना कर्मचारी कोड (Emp. Code) दर्ज करें।');return;}
+  const cExp=empType==='contract'?($('pub-contract-expiry').value||getOneYearExpiryISO($('pub-doj').value||'')):'';
+  err?.classList.add('hidden');isSubmittingPublicForm=true;if(btn){btn.disabled=true;btn.textContent='⏳ जांच व सबमिट हो रहा है...';}
   try{
-    const refId='APP-'+Date.now().toString().slice(-6),ec=($('pub-emp-code').value||'').trim().slice(0,30);
-    const app={id:'app_'+Date.now()+'_'+Math.floor(Math.random()*1000),refId,status:'pending',idNo:'',createdAt:new Date().toISOString(),nameEn:($('pub-name-en').value||'').trim().toUpperCase().slice(0,80),nameHi:($('pub-name-hi').value||'').trim().slice(0,80),designation:($('pub-designation').value||'').trim().slice(0,80),empCode:ec,empCodeUpper:ec.toUpperCase(),dob:$('pub-dob').value||'',doj:$('pub-doj').value||'',blood:$('pub-blood').value||'O+',mobile:mob,emergency:emg,father:($('pub-father').value||'').trim().slice(0,80),posting:($('pub-posting').value||'').trim().slice(0,150),address:($('pub-address').value||'').trim().slice(0,240),photoDataUrl:sanitizeImageDataUrl(pubPhotoDataUrl,''),signDataUrl:sanitizeImageDataUrl(pubSignDataUrl,'')};
-    if(window.CloudBridge?.isConnected()){try{await window.CloudBridge.addApplication(app);}catch{allApplications.unshift(app);saveLocalFallbackStorage();}}else{allApplications.unshift(app);saveLocalFallbackStorage();}
+    const refId='APP-'+Date.now().toString().slice(-6);
+    const app={id:'app_'+Date.now()+'_'+Math.floor(Math.random()*1000),refId,status:'pending',idNo:'',rejectionReason:'',createdAt:new Date().toISOString(),empType,contractExpiry:cExp,validUptoText:empType==='contract'?formatDateDDMMYYYY(cExp):'सेवानिवृत्ति तक',nameEn:($('pub-name-en').value||'').trim().toUpperCase().slice(0,80),nameHi:($('pub-name-hi').value||'').trim().slice(0,80),designation:($('pub-designation').value||'').trim().slice(0,80),empCode:ec,empCodeUpper:ec.toUpperCase(),dob:$('pub-dob').value||'',doj:$('pub-doj').value||'',blood:$('pub-blood').value||'O+',mobile:mob,emergency:emg,father:($('pub-father').value||'').trim().slice(0,80),posting:($('pub-posting').value||'').trim().slice(0,150),address:($('pub-address').value||'').trim().slice(0,240),photoDataUrl:sanitizeImageDataUrl(pubPhotoDataUrl,''),signDataUrl:sanitizeImageDataUrl(pubSignDataUrl,'')};
+    const dHash=makeDupKeyHash(app);
+    if(window.CloudBridge?.isConnected()){
+      const dup=await window.CloudBridge.checkDuplicateKey(dHash);
+      if(dup&&(dup.status==='pending'||dup.status==='approved')){
+        const msg=`⚠️ इस ${empType==='daily_wages'?'मोबाइल नंबर':'Emp. Code'} से पहले से एक ${dup.status==='approved'?'स्वीकृत':'लंबित'} आवेदन (${dup.refId||''}) मौजूद है!`;
+        if(err){err.textContent=msg;err.classList.remove('hidden');}showToast(msg);return;
+      }
+      try{
+        await window.CloudBridge.addApplication(app);
+        await syncAppPublicIndex(app);
+      }catch{allApplications.unshift(app);saveLocalFallbackStorage();}
+    }else{
+      const localDup=allApplications.find((a)=>(a.status==='pending'||a.status==='approved')&&makeDupKeyHash(a)===dHash);
+      if(localDup){const msg='⚠️ इस विवरण से पहले से आवेदन मौजूद है!';if(err){err.textContent=msg;err.classList.remove('hidden');}showToast(msg);return;}
+      allApplications.unshift(app);saveLocalFallbackStorage();
+    }
+    $('public-resubmit-banner')?.classList.add('hidden');
     $('pub-success-ref-id').textContent=refId;$('public-apply-form-wrap').classList.add('hidden');$('public-apply-success-box').classList.remove('hidden');showToast('✅ आवेदन सफलतापूर्वक दर्ज हो गया!');
   }finally{isSubmittingPublicForm=false;if(btn){btn.disabled=false;btn.textContent='📤 आवेदन सबमिट करें (Submit Application)';}}
 }
-function resetPublicApplyForm(){$('public-staff-apply-form').reset();pubPhotoDataUrl='';pubSignDataUrl='';setFlexVisible($('pub-photo-preview-wrap'),false);setFlexVisible($('pub-sign-preview-wrap'),false);$('pub-media-error')?.classList.add('hidden');$('pub-dor-hint').textContent='सेवानिवृत्ति (DOR): स्वतः गणना';$('public-apply-success-box').classList.add('hidden');$('public-apply-form-wrap').classList.remove('hidden');}
+function resetPublicApplyForm(){
+  $('public-staff-apply-form').reset();pubPhotoDataUrl='';pubSignDataUrl='';
+  setFlexVisible($('pub-photo-preview-wrap'),false);setFlexVisible($('pub-sign-preview-wrap'),false);
+  $('pub-media-error')?.classList.add('hidden');$('public-resubmit-banner')?.classList.add('hidden');
+  selectPublicEmpType('regular');$('public-apply-success-box').classList.add('hidden');$('public-apply-form-wrap').classList.remove('hidden');
+}
 
 async function handlePublicStatusSearch(e){
   e.preventDefault();const raw=($('track-query-input')?.value||'').trim(),dob=($('track-dob-input')?.value||'').trim(),box=$('track-result-container'),btn=$('btn-track-search');
   if(!raw||!dob||!box)return;verifiedPublicAppsMap.clear();if(btn){btn.disabled=true;btn.textContent='⏳ सत्यापन...';}
-  box.innerHTML=`<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center text-xs font-bold text-sky-800">🔍 डेटाबेस में सत्यापित हो रहा है...</div>`;
+  box.innerHTML=`<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center text-xs font-bold text-sky-800">🔍 एन्क्रिप्टेड इंडेक्स में सत्यापित हो रहा है...</div>`;
   try{
-    let list=[];if(window.CloudBridge?.isConnected()){const r=await window.CloudBridge.searchPublicApplications(raw);list=Array.isArray(r)?r:[];}else list=allApplications;
-    const ql=raw.toLowerCase(),qd=raw.replace(/\D/g,'').slice(-10);
-    const ms=list.filter((a)=>{const em=String(a.empCode||'').trim().toLowerCase(),mb=String(a.mobile||'').replace(/\D/g,'').slice(-10),rf=String(a.refId||'').trim().toLowerCase(),idn=String(a.idNo||'').trim().toLowerCase();return((em&&em===ql)||(qd.length===10&&mb&&mb===qd)||(rf&&rf===ql)||(idn&&idn===ql))&&String(a.dob||'').trim()===dob;});
-    if(!ms.length){box.innerHTML=`<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-1"><div class="text-xl">🔒</div><div class="text-xs font-extrabold text-rose-800">सत्यापन असफल: विवरण एवं जन्म तिथि मेल नहीं खाया।</div></div>`;return;}
-    ms.forEach((a)=>verifiedPublicAppsMap.set(a.id,a));
-    box.innerHTML=ms.map((a)=>{
-      const sid=escapeHtml(a.id),img=sanitizeImageDataUrl(a.photoDataUrl,DEFAULT_AVATAR_SVG),ok=a.status==='approved',rej=a.status==='rejected';
-      const bd=ok?'<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-extrabold">✅ स्वीकृत</span>':rej?'<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10.5px] font-extrabold">❌ अस्वीकृत</span>':'<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-extrabold">⏳ लंबित</span>';
-      return`<div class="bg-white rounded-2xl border ${ok?'border-emerald-300':'border-slate-200'} p-4 shadow-sm space-y-3"><div class="flex items-start gap-3"><img src="${img}" class="w-14 h-16 rounded-xl object-cover border shrink-0 bg-slate-100" /><div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs sm:text-sm font-extrabold">${escapeHtml(a.nameEn)}</span>${bd}</div><div class="text-xs font-bold text-slate-700">${escapeHtml(a.nameHi)} • <span class="text-teal-700">${escapeHtml(a.designation)}</span></div><div class="text-[11px] text-slate-600 font-semibold">आवेदन: <strong class="font-mono">${escapeHtml(a.refId||'--')}</strong> • Emp: <strong class="font-mono">${escapeHtml(a.empCode)}</strong> • +91-${escapeHtml(maskMobileNumber(a.mobile))}</div>${ok?`<div class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-900 font-mono">🪪 जारी ID क्र.: ${escapeHtml(a.idNo)}</div>`:rej?'<div class="text-[11px] font-bold text-rose-700">कृपया कार्यालय से संपर्क करें या नया आवेदन करें।</div>':'<div class="text-[11px] font-bold text-amber-800">आपका आवेदन सत्यापन हेतु लंबित है।</div>'}</div></div>${ok?`<div class="flex flex-wrap gap-2 pt-2 border-t"><button type="button" onclick="previewEmployeeApprovedCard('${sid}')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">🪪 डिजिटल कार्ड देखें</button><button type="button" onclick="downloadEmployeeApprovedPdf('${sid}')" class="flex-1 py-2 px-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 आधिकारिक PDF डाउनलोड</button></div><div id="track-card-preview-${sid}" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t"></div>`:''}</div>`;
-    }).join('');
+    let rec=null;
+    if(window.CloudBridge?.isConnected()){
+      const lHash=makeStatusLookupHash(raw,dob);
+      rec=await window.CloudBridge.getPublicStatusByHash(lHash);
+      if(!rec){const qd=raw.replace(/\D/g,'').slice(-10);if(qd.length===10&&qd!==raw)rec=await window.CloudBridge.getPublicStatusByHash(makeStatusLookupHash(qd,dob));}
+    }else{
+      const ql=raw.toLowerCase(),qd=raw.replace(/\D/g,'').slice(-10);
+      const found=allApplications.find((a)=>((a.empCode&&a.empCode.toLowerCase()===ql)||(qd.length===10&&a.mobile===qd)||(a.refId&&a.refId.toLowerCase()===ql)||(a.idNo&&a.idNo.toLowerCase()===ql))&&a.dob===dob);
+      if(found)rec={...found,appData:found.status==='approved'?found:null,resubmitData:found.status==='rejected'?found:null,mobileMasked:maskMobileNumber(found.mobile)};
+    }
+    if(!rec){box.innerHTML=`<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-1"><div class="text-xl">🔒</div><div class="text-xs font-extrabold text-rose-800">सत्यापन असफल: विवरण एवं जन्म तिथि मेल नहीं खाया।</div></div>`;return;}
+    const keyId=rec.appData?.id||rec.refId||'track_rec';
+    if(rec.status==='approved'&&rec.appData)verifiedPublicAppsMap.set(keyId,rec.appData);
+    if(rec.status==='rejected'&&rec.resubmitData)verifiedPublicAppsMap.set('REJ_'+keyId,rec.resubmitData);
+    const sid=escapeHtml(keyId),ok=rec.status==='approved',rej=rec.status==='rejected',img=sanitizeImageDataUrl(rec.appData?.photoDataUrl||rec.resubmitData?.photoDataUrl||'',DEFAULT_AVATAR_SVG);
+    const bd=ok?'<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-extrabold">✅ स्वीकृत</span>':rej?'<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10.5px] font-extrabold">❌ अस्वीकृत</span>':'<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10.5px] font-extrabold">⏳ लंबित</span>';
+    const typeLbl=EMP_TYPE_LABELS[rec.empType||'regular']||'नियमित';
+    box.innerHTML=`<div class="bg-white rounded-2xl border ${ok?'border-emerald-300':'border-slate-200'} p-4 shadow-sm space-y-3"><div class="flex items-start gap-3"><img src="${img}" class="w-14 h-16 rounded-xl object-cover border shrink-0 bg-slate-100" /><div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs sm:text-sm font-extrabold">${escapeHtml(rec.nameEn)}</span>${bd}<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[10px] font-bold">${typeLbl}</span></div><div class="text-xs font-bold text-slate-700">${escapeHtml(rec.nameHi)} • <span class="text-teal-700">${escapeHtml(rec.designation)}</span></div><div class="text-[11px] text-slate-600 font-semibold">आवेदन: <strong class="font-mono">${escapeHtml(rec.refId||'--')}</strong>${rec.empCode?` • Emp: <strong class="font-mono">${escapeHtml(rec.empCode)}</strong>`:''} • +91-${escapeHtml(rec.mobileMasked||maskMobileNumber(rec.mobile))}</div>${ok?`<div class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-900 font-mono">🪪 जारी ID क्र.: ${escapeHtml(rec.idNo)}</div>`:rej?`<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-800 space-y-1"><div>❌ अस्वीकृति कारण: ${escapeHtml(rec.rejectionReason||'कार्यालयीन जांच में त्रुटि पाई गई।')}</div></div>`:'<div class="text-[11px] font-bold text-amber-800">आपका आवेदन सत्यापन हेतु लंबित है।</div>'}</div></div>${ok?`<div class="flex flex-wrap gap-2 pt-2 border-t"><button type="button" onclick="previewEmployeeApprovedCard('${sid}')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">🪪 डिजिटल कार्ड देखें</button><button type="button" onclick="downloadEmployeeApprovedPdf('${sid}','a4')" class="flex-1 py-2 px-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">📄 A4 PDF</button><button type="button" onclick="downloadEmployeeApprovedPdf('${sid}','pvc')" class="flex-1 py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold cursor-pointer">🪪 PVC PDF</button></div><div id="track-card-preview-${sid}" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t"></div>`:rej&&rec.resubmitData?`<div class="pt-2 border-t"><button type="button" onclick="resubmitRejectedApplication('REJ_${sid}')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow cursor-pointer">🔄 सुधार कर पुनः आवेदन करें (Resubmit)</button></div>`:''}</div>`;
   }catch{box.innerHTML=`<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center text-xs font-bold text-rose-700">❌ स्टेटस जाँचने में त्रुटि आई।</div>`;}
   finally{if(btn){btn.disabled=false;btn.textContent='🔍 सत्यापित करें';}}
 }
+function resubmitRejectedApplication(rKey){
+  const d=verifiedPublicAppsMap.get(rKey);if(!d)return;
+  switchGatewayTab('apply');$('public-apply-success-box').classList.add('hidden');$('public-apply-form-wrap').classList.remove('hidden');
+  $('public-resubmit-banner')?.classList.remove('hidden');
+  selectPublicEmpType(d.empType||'regular');
+  $('pub-name-en').value=d.nameEn||'';$('pub-name-hi').value=d.nameHi||'';$('pub-designation').value=d.designation||'';
+  if((d.empType||'regular')!=='daily_wages')$('pub-emp-code').value=d.empCode||'';
+  $('pub-dob').value=d.dob||'';$('pub-doj').value=d.doj||'';if(d.contractExpiry)$('pub-contract-expiry').value=d.contractExpiry;
+  $('pub-blood').value=d.blood||'O+';$('pub-mobile').value=d.mobile||'';$('pub-emergency').value=d.emergency||'';
+  $('pub-father').value=d.father||'';$('pub-posting').value=d.posting||'';$('pub-address').value=d.address||'';
+  pubPhotoDataUrl=sanitizeImageDataUrl(d.photoDataUrl,'');pubSignDataUrl=sanitizeImageDataUrl(d.signDataUrl,'');
+  if(pubPhotoDataUrl){$('pub-photo-preview').src=pubPhotoDataUrl;setFlexVisible($('pub-photo-preview-wrap'),true);}
+  if(pubSignDataUrl){$('pub-sign-preview').src=pubSignDataUrl;setFlexVisible($('pub-sign-preview-wrap'),true);}
+  updatePublicDorHint();
+  showToast('🔄 पुराना विवरण लोड हो गया — कृपया गलती सुधार कर सबमिट करें।');
+}
+
 async function renderApprovedAppImagesSafely(docId){
   const app=verifiedPublicAppsMap.get(docId)||allApplications.find((a)=>a.id===docId&&a.status==='approved');if(!app||app.status!=='approved')return null;
   const snap=snapshotEditorState();try{if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);loadAppIntoEditor(app);await captureBothCards();return{app,frontUrl:cachedFrontDataUrl,backUrl:cachedBackDataUrl};}finally{restoreEditorState(snap);}
@@ -1250,10 +1393,11 @@ async function previewEmployeeApprovedCard(docId){
   slot.innerHTML=`<div class="text-center space-y-1"><div class="text-[10px] font-extrabold text-emerald-700">FRONT SIDE</div><img src="${r.frontUrl}" class="w-full rounded-xl shadow border bg-white"/></div><div class="text-center space-y-1"><div class="text-[10px] font-extrabold text-indigo-700">BACK SIDE</div><img src="${r.backUrl}" class="w-full rounded-xl shadow border bg-white"/></div>`;
   slot.classList.remove('hidden');slot.classList.add('grid');showToast('✅ डिजिटल कार्ड तैयार है!');}catch{showToast('❌ कार्ड लोड त्रुटि।');}
 }
-async function downloadEmployeeApprovedPdf(docId){
-  try{showToast('📄 CR80 PDF तैयार हो रहा है...');const r=await renderApprovedAppImagesSafely(docId);if(!r)return;
-  savePdfReliable(createCR80PdfFromUrls(r.frontUrl,r.backUrl),`CG_ID_Card_${(r.app.empCode||'ID').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`);
-  showToast('✅ PDF डाउनलोड हो गया!');}catch{showToast('❌ PDF त्रुटि।');}
+async function downloadEmployeeApprovedPdf(docId,fmt='a4'){
+  try{showToast('📄 PDF तैयार हो रहा है...');const r=await renderApprovedAppImagesSafely(docId);if(!r)return;
+  const tag=(r.app.empCode||r.app.refId||'ID').replace(/[^a-zA-Z0-9_-]/g,'_');
+  const pdf=fmt==='pvc'?createPvcCardPdfFromUrls(r.frontUrl,r.backUrl):createCR80PdfFromUrls(r.frontUrl,r.backUrl);
+  savePdfReliable(pdf,`CG_ID_${fmt.toUpperCase()}_${tag}.pdf`);showToast('✅ PDF डाउनलोड हो गया!');}catch{showToast('❌ PDF त्रुटि।');}
 }
 
 function getFirebaseAuthErrorMessage(err){
@@ -1261,7 +1405,7 @@ function getFirebaseAuthErrorMessage(err){
   if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')return'❌ गलत Admin Email या पासवर्ड!';
   if(c==='auth/too-many-requests')return'🔒 बहुत अधिक असफल प्रयास! कृपया कुछ देर बाद पुनः प्रयास करें।';
   if(c==='auth/unauthorized-email')return'⛔ यह ईमेल एडमिन लॉगिन के लिए अधिकृत नहीं है।';
-  if(c==='auth/network-request-failed')return'🌐 इंटरनेट / Firebase नेटवर्क त्रुटि। कृपया कनेक्शन जाँचें।';
+  if(c==='auth/network-request-failed')return'🌐 इंटरनेट / Firebase नेटवर्क त्रुटि।';
   if(c==='cloud-not-ready')return'☁️ Firebase क्लाउड अभी कनेक्ट नहीं है।';
   return'❌ लॉगिन त्रुटि: '+(err?.message||'असफल');
 }
@@ -1269,63 +1413,41 @@ async function handleAdminLoginSubmit(e){
   e.preventDefault();const errEl=$('admin-login-error'),btn=$('btn-admin-login-submit'),lk=checkLockoutStatus();
   if(lk.locked){if(errEl){errEl.textContent=lk.msg;errEl.classList.remove('hidden');}showToast(lk.msg);return;}
   const email=($('admin-login-email')?.value||'').trim().toLowerCase(),pass=($('admin-login-pass')?.value||'');
-  if(!email||!pass)return;
-  if(btn){btn.disabled=true;btn.textContent='⏳ Firebase सत्यापन हो रहा है...';}
+  if(!email||!pass)return;if(btn){btn.disabled=true;btn.textContent='⏳ Firebase सत्यापन हो रहा है...';}
   try{
     const signedEmail=await window.CloudBridge.adminLogin(email,pass);
     errEl?.classList.add('hidden');resetAuthAttempts();isAdminLoggedIn=true;adminLoggedInEmail=signedEmail;
     $('admin-login-pass').value='';if($('topbar-admin-email-pill'))$('topbar-admin-email-pill').textContent=`👤 ${signedEmail}`;
     startAdminIdleMonitor();updateMasterTemplateStatusUI();window.CloudBridge?.startAdminSync();showMainAppShell('dashboard');showToast('🔐 सुरक्षित Firebase एडमिन लॉगिन सफल!');
   }catch(err){
-    const f=recordFailedAuthAttempt(),base=getFirebaseAuthErrorMessage(err);
-    const m=f.lockedNow?'🔒 5 गलत प्रयासों के कारण 5 मिनट के लिए लॉक!':`${base} (शेष प्रयास: ${f.remaining})`;
+    const f=recordFailedAuthAttempt(),base=getFirebaseAuthErrorMessage(err),m=f.lockedNow?'🔒 5 गलत प्रयासों के कारण 5 मिनट के लिए लॉक!':`${base} (शेष प्रयास: ${f.remaining})`;
     if(errEl){errEl.textContent=m;errEl.classList.remove('hidden');}showToast(m);
   }finally{if(btn){btn.disabled=false;btn.textContent='🔓 Firebase से सुरक्षित लॉगिन करें';}}
 }
 async function logoutAdminToGateway(idle=false){
-  isAdminLoggedIn=false;adminLoggedInEmail='';stopAdminIdleMonitor();
-  await window.CloudBridge?.adminLogout();
+  isAdminLoggedIn=false;adminLoggedInEmail='';stopAdminIdleMonitor();await window.CloudBridge?.adminLogout();
   if(isCloudConnected){allApplications=[];try{localStorage.removeItem(STORAGE_KEY_APPS);}catch{}}
   verifiedPublicAppsMap.clear();selectedBulkIds.clear();activeProcessingAppId=null;activeApprovedAppId=null;lastApprovedManualId='';
   if($('topbar-admin-email-pill'))$('topbar-admin-email-pill').textContent='👤 --';
   showGatewayOverlay('apply');showToast(idle?'🔒 निष्क्रियता के कारण स्वतः लॉगआउट।':'🚪 आप सुरक्षित लॉगआउट हो गए हैं।');
 }
-function openAdminCredsModal(){
-  if(!isAdminAuthenticated())return;
-  $('creds-admin-email-display').textContent=adminLoggedInEmail||window.CloudBridge?.getAdminEmail?.()||'rk5370450@gmail.com';
-  $('curr-admin-pass-input').value='';$('new-admin-pass-input').value='';$('confirm-admin-pass-input').value='';
-  $('creds-form-error')?.classList.add('hidden');openModal('admin-creds-modal');
-}
+function openAdminCredsModal(){if(!isAdminAuthenticated())return;$('creds-admin-email-display').textContent=adminLoggedInEmail||window.CloudBridge?.getAdminEmail?.()||'rk5370450@gmail.com';$('curr-admin-pass-input').value='';$('new-admin-pass-input').value='';$('confirm-admin-pass-input').value='';$('creds-form-error')?.classList.add('hidden');openModal('admin-creds-modal');}
 async function saveAdminCredentialsForm(e){
-  e.preventDefault();if(!isAdminAuthenticated())return;
-  const errEl=$('creds-form-error'),btn=$('btn-save-admin-pass'),fail=(m)=>{if(errEl){errEl.textContent=m;errEl.classList.remove('hidden');}showToast(m);};
+  e.preventDefault();if(!isAdminAuthenticated())return;const errEl=$('creds-form-error'),btn=$('btn-save-admin-pass'),fail=(m)=>{if(errEl){errEl.textContent=m;errEl.classList.remove('hidden');}showToast(m);};
   const cp=($('curr-admin-pass-input')?.value||''),np=($('new-admin-pass-input')?.value||''),cf=($('confirm-admin-pass-input')?.value||'');
   if(!isStrongPassword(np))return fail('❌ नया पासवर्ड कम से कम 8 अक्षरों का हो (अक्षर + अंक सहित)।');
   if(np!==cf)return fail('❌ नया पासवर्ड और कन्फर्म पासवर्ड मेल नहीं खाते।');
   errEl?.classList.add('hidden');if(btn){btn.disabled=true;btn.textContent='⏳ अपडेट हो रहा है...';}
-  try{
-    await window.CloudBridge.changeAdminPassword(cp,np);
-    closeModal('admin-creds-modal');showToast('🔐 Firebase Admin पासवर्ड सफलतापूर्वक अपडेट हो गया!');
-  }catch(err){fail(getFirebaseAuthErrorMessage(err));}
-  finally{if(btn){btn.disabled=false;btn.textContent='🔐 Firebase पासवर्ड अपडेट करें';}}
+  try{await window.CloudBridge.changeAdminPassword(cp,np);closeModal('admin-creds-modal');showToast('🔐 Firebase Admin पासवर्ड अपडेट हो गया!');}
+  catch(err){fail(getFirebaseAuthErrorMessage(err));}finally{if(btn){btn.disabled=false;btn.textContent='🔐 Firebase पासवर्ड अपडेट करें';}}
 }
-function openForgotAdminModal(){
-  const st=$('rec-reset-status');if(st){st.classList.add('hidden');st.textContent='';}
-  $('rec-reset-email').value=($('admin-login-email')?.value||'').trim()||'rk5370450@gmail.com';
-  openModal('forgot-admin-modal');
-}
+function openForgotAdminModal(){const st=$('rec-reset-status');if(st){st.classList.add('hidden');st.textContent='';}$('rec-reset-email').value=($('admin-login-email')?.value||'').trim()||'rk5370450@gmail.com';openModal('forgot-admin-modal');}
 async function handleFirebasePasswordReset(e){
-  e.preventDefault();const st=$('rec-reset-status'),btn=$('btn-send-reset-email'),em=($('rec-reset-email')?.value||'').trim().toLowerCase();
-  if(!em)return;if(btn){btn.disabled=true;btn.textContent='⏳ भेजा जा रहा है...';}
-  try{
-    await window.CloudBridge.sendAdminPasswordReset(em);
-    if(st){st.className='p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-center';st.textContent=`✅ पासवर्ड रीसेट लिंक ${em} पर भेज दिया गया है! अपना इनबॉक्स/स्पैम जाँचें।`;st.classList.remove('hidden');}
-    showToast('📧 पासवर्ड रीसेट ईमेल भेजा गया!');
-  }catch(err){
-    const m=getFirebaseAuthErrorMessage(err);
-    if(st){st.className='p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-center';st.textContent=m;st.classList.remove('hidden');}
-    showToast(m);
-  }finally{if(btn){btn.disabled=false;btn.textContent='📧 रीसेट ईमेल भेजें';}}
+  e.preventDefault();const st=$('rec-reset-status'),btn=$('btn-send-reset-email'),em=($('rec-reset-email')?.value||'').trim().toLowerCase();if(!em)return;
+  if(btn){btn.disabled=true;btn.textContent='⏳ भेजा जा रहा है...';}
+  try{await window.CloudBridge.sendAdminPasswordReset(em);if(st){st.className='p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-center';st.textContent=`✅ पासवर्ड रीसेट लिंक ${em} पर भेज दिया गया है!`;st.classList.remove('hidden');}showToast('📧 रीसेट ईमेल भेजा गया!');}
+  catch(err){const m=getFirebaseAuthErrorMessage(err);if(st){st.className='p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-center';st.textContent=m;st.classList.remove('hidden');}showToast(m);}
+  finally{if(btn){btn.disabled=false;btn.textContent='📧 रीसेट ईमेल भेजें';}}
 }
 
 function showGatewayOverlay(tab='apply'){setFlexVisible($('main-app-shell'),false);setFlexVisible($('portal-gateway-overlay'),true);switchGatewayTab(tab);}
@@ -1334,10 +1456,10 @@ function switchMainView(v='dashboard'){if(!isAdminAuthenticated()){showGatewayOv
 function updatePendingBadge(){const n=allApplications.filter((a)=>a.status==='pending').length,b=$('pending-badge-count');if(b){b.textContent=n;b.classList.toggle('hidden',n===0);}}
 
 function setAdminFilter(f){activeAdminFilter=f;['all','pending','approved','rejected'].forEach((k)=>{const b=$(`inbox-filter-${k}`);if(b)b.className=k===f?'px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-sm':'px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-white text-slate-700 border border-slate-300';});renderAdminInbox();}
-function onAdminSearchChange(){adminSearchQuery=($('admin-search-input')?.value||'').trim().toLowerCase();adminBloodFilter=$('admin-blood-filter')?.value||'all';adminSortOrder=$('admin-sort-select')?.value||'newest';$('btn-clear-admin-search')?.classList.toggle('hidden',!adminSearchQuery);renderAdminInbox();}
+function onAdminSearchChange(){adminSearchQuery=($('admin-search-input')?.value||'').trim().toLowerCase();adminTypeFilter=$('admin-type-filter')?.value||'all';adminBloodFilter=$('admin-blood-filter')?.value||'all';adminSortOrder=$('admin-sort-select')?.value||'newest';$('btn-clear-admin-search')?.classList.toggle('hidden',!adminSearchQuery);renderAdminInbox();}
 function clearAdminSearch(){if($('admin-search-input'))$('admin-search-input').value='';onAdminSearchChange();}
 function getFilteredApplications(){
-  const f=allApplications.filter((a)=>(activeAdminFilter==='all'||a.status===activeAdminFilter)&&(adminBloodFilter==='all'||String(a.blood||'')===adminBloodFilter)&&(!adminSearchQuery||[a.nameEn,a.nameHi,a.empCode,a.mobile,a.emergency,a.designation,a.idNo,a.refId,a.posting,a.father].join(' ').toLowerCase().includes(adminSearchQuery)));
+  const f=allApplications.filter((a)=>(activeAdminFilter==='all'||a.status===activeAdminFilter)&&(adminTypeFilter==='all'||(a.empType||'regular')===adminTypeFilter)&&(adminBloodFilter==='all'||String(a.blood||'')===adminBloodFilter)&&(!adminSearchQuery||[a.nameEn,a.nameHi,a.empCode,a.mobile,a.emergency,a.designation,a.idNo,a.refId,a.posting,a.father].join(' ').toLowerCase().includes(adminSearchQuery)));
   const s=[...f];if(adminSortOrder==='oldest')s.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));else if(adminSortOrder==='name')s.sort((a,b)=>String(a.nameEn||'').localeCompare(String(b.nameEn||'')));else if(adminSortOrder==='idno')s.sort((a,b)=>String(a.idNo||'ZZZ').localeCompare(String(b.idNo||'ZZZ')));else s.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));return s;
 }
 function updateBulkToolbarUI(vis){const l=Array.isArray(vis)?vis:getFilteredApplications(),va=l.filter((a)=>a.status==='approved'),valid=new Set(allApplications.filter((a)=>a.status==='approved').map((a)=>a.id));for(const id of Array.from(selectedBulkIds))if(!valid.has(id))selectedBulkIds.delete(id);setFlexVisible($('admin-bulk-toolbar'),va.length>0);if($('bulk-selected-count'))$('bulk-selected-count').textContent=`${selectedBulkIds.size} चयनित`;if($('chk-select-all-approved'))$('chk-select-all-approved').checked=va.length>0&&va.every((a)=>selectedBulkIds.has(a.id));}
@@ -1347,72 +1469,59 @@ function toggleSelectAllApproved(chk){getFilteredApplications().filter((a)=>a.st
 function exportApplicationsCSV(){
   if(!isAdminAuthenticated())return;const rows=getFilteredApplications();if(!rows.length){showToast('⚠️ कोई आवेदन नहीं।');return;}
   const cell=(v)=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return`"${s.replace(/"/g,'""')}"`;};
-  const ls=[['क्र.','संदर्भ क्र.','स्थिति','ID क्र.','नाम (EN)','नाम (HI)','पदनाम','Emp Code','DOB','DOJ','DOR','रक्त समूह','मोबाइल','आपातकालीन','पिता/पति','पदस्थापना','पता','दिनांक'].map(cell).join(',')];
-  rows.forEach((a,i)=>ls.push([i+1,a.refId||'',a.status,a.idNo||'',a.nameEn||'',a.nameHi||'',a.designation||'',a.empCode||'',formatDateDDMMYYYY(a.dob),formatDateDDMMYYYY(a.doj),calculateDORFromDOB(a.dob),a.blood||'',a.mobile||'',a.emergency||'',a.father||'',a.posting||'',a.address||'',a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):''].map(cell).join(',')));
-  const u=URL.createObjectURL(new Blob(['\uFEFF'+ls.join('\r\n')],{type:'text/csv;charset=utf-8;'}));
-  triggerAnchorDownload(u,`CG_ID_Report_${new Date().toISOString().slice(0,10)}.csv`,true);
-  showToast(`📊 ${rows.length} आवेदनों की CSV डाउनलोड हो गई!`);
+  const ls=[['क्र.','संदर्भ क्र.','कर्मचारी प्रकार','स्थिति','ID क्र.','नाम (EN)','नाम (HI)','पदनाम','Emp Code','DOB','DOJ','DOR/समाप्ति','वैधता','रक्त समूह','मोबाइल','आपातकालीन','पिता/पति','पदस्थापना','पता','अस्वीकृति कारण'].map(cell).join(',')];
+  rows.forEach((a,i)=>{const et=a.empType||'regular',dor=et==='contract'?formatDateDDMMYYYY(a.contractExpiry):calculateDORFromDOB(a.dob);ls.push([i+1,a.refId||'',EMP_TYPE_LABELS[et]||et,a.status,a.idNo||'',a.nameEn||'',a.nameHi||'',a.designation||'',et==='daily_wages'?'N/A':(a.empCode||''),formatDateDDMMYYYY(a.dob),formatDateDDMMYYYY(a.doj),dor,a.validUptoText||(et==='contract'?dor:'सेवानिवृत्ति तक'),a.blood||'',a.mobile||'',a.emergency||'',a.father||'',a.posting||'',a.address||'',a.rejectionReason||''].map(cell).join(','));});
+  triggerAnchorDownload(URL.createObjectURL(new Blob(['\uFEFF'+ls.join('\r\n')],{type:'text/csv;charset=utf-8;'})),`CG_ID_Report_${new Date().toISOString().slice(0,10)}.csv`,true);showToast(`📊 ${rows.length} आवेदनों की CSV डाउनलोड हो गई!`);
 }
 function exportPortalDataBackup(){
   if(!isAdminAuthenticated())return;
-  try{
-    const p={version:'2.5-firebase-auth',exportedAt:new Date().toISOString(),applications:allApplications,fySequenceMap,customLogoDataUrl:customLogoDataUrl||'',cardTemplate:savedMasterTemplate||collectCurrentMasterTemplate()};
-    const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
-    triggerAnchorDownload(u,`CG_ID_Backup_${new Date().toISOString().slice(0,10)}.json`,true);
-    showToast('💾 बैकअप डाउनलोड हो गया!');
-  }catch{showToast('❌ बैकअप त्रुटि।');}
+  try{const p={version:'3.0-privacy-emp-types',exportedAt:new Date().toISOString(),applications:allApplications,fySequenceMap,customLogoDataUrl:customLogoDataUrl||'',cardTemplate:savedMasterTemplate||collectCurrentMasterTemplate()};triggerAnchorDownload(URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),`CG_ID_Backup_${new Date().toISOString().slice(0,10)}.json`,true);showToast('💾 बैकअप डाउनलोड हो गया!');}catch{showToast('❌ बैकअप त्रुटि।');}
 }
 function sanitizeImportedApplication(raw){
-  if(!raw||typeof raw!=='object')return null;const ec=String(raw.empCode||'').trim().slice(0,30);
-  return{id:String(raw.id||('app_'+Date.now()+'_'+Math.floor(Math.random()*1000))).slice(0,60),refId:String(raw.refId||'').slice(0,30),status:['pending','approved','rejected'].includes(raw.status)?raw.status:'pending',idNo:String(raw.idNo||'').slice(0,50),createdAt:String(raw.createdAt||new Date().toISOString()).slice(0,40),approvedAt:raw.approvedAt?String(raw.approvedAt).slice(0,40):'',nameEn:String(raw.nameEn||'').trim().toUpperCase().slice(0,80),nameHi:String(raw.nameHi||'').trim().slice(0,80),designation:String(raw.designation||'').trim().slice(0,80),empCode:ec,empCodeUpper:ec.toUpperCase(),dob:String(raw.dob||'').slice(0,15),doj:String(raw.doj||'').slice(0,15),blood:String(raw.blood||'O+').slice(0,5),mobile:String(raw.mobile||'').replace(/\D/g,'').slice(-10),emergency:String(raw.emergency||'').replace(/\D/g,'').slice(-10),father:String(raw.father||'').trim().slice(0,80),posting:String(raw.posting||'').trim().slice(0,150),address:String(raw.address||'').trim().slice(0,240),photoDataUrl:sanitizeImageDataUrl(raw.photoDataUrl,''),signDataUrl:sanitizeImageDataUrl(raw.signDataUrl,'')};
+  if(!raw||typeof raw!=='object')return null;const et=['regular','daily_wages','contract'].includes(raw.empType)?raw.empType:'regular',ec=et==='daily_wages'?'':String(raw.empCode||'').trim().slice(0,30);
+  return{id:String(raw.id||('app_'+Date.now()+'_'+Math.floor(Math.random()*1000))).slice(0,60),refId:String(raw.refId||'').slice(0,30),status:['pending','approved','rejected'].includes(raw.status)?raw.status:'pending',idNo:String(raw.idNo||'').slice(0,50),rejectionReason:String(raw.rejectionReason||'').slice(0,180),empType:et,contractExpiry:String(raw.contractExpiry||'').slice(0,15),validUptoText:String(raw.validUptoText||'').slice(0,40),createdAt:String(raw.createdAt||new Date().toISOString()).slice(0,40),approvedAt:raw.approvedAt?String(raw.approvedAt).slice(0,40):'',nameEn:String(raw.nameEn||'').trim().toUpperCase().slice(0,80),nameHi:String(raw.nameHi||'').trim().slice(0,80),designation:String(raw.designation||'').trim().slice(0,80),empCode:ec,empCodeUpper:ec.toUpperCase(),dob:String(raw.dob||'').slice(0,15),doj:String(raw.doj||'').slice(0,15),blood:String(raw.blood||'O+').slice(0,5),mobile:String(raw.mobile||'').replace(/\D/g,'').slice(-10),emergency:String(raw.emergency||'').replace(/\D/g,'').slice(-10),father:String(raw.father||'').trim().slice(0,80),posting:String(raw.posting||'').trim().slice(0,150),address:String(raw.address||'').trim().slice(0,240),photoDataUrl:sanitizeImageDataUrl(raw.photoDataUrl,''),signDataUrl:sanitizeImageDataUrl(raw.signDataUrl,'')};
 }
 function importPortalDataBackup(e){
-  if(!isAdminAuthenticated())return;const f=e.target.files?.[0];if(!f)return;
-  if(f.size>20971520){showToast('❌ फ़ाइल 20MB से बड़ी है।');e.target.value='';return;}
+  if(!isAdminAuthenticated())return;const f=e.target.files?.[0];if(!f)return;if(f.size>20971520){showToast('❌ फ़ाइल 20MB से बड़ी है।');e.target.value='';return;}
   const r=new FileReader();r.onload=async(ev)=>{
     try{const p=JSON.parse(ev.target.result);
-    if(Array.isArray(p.applications)){
-      const cl=p.applications.map(sanitizeImportedApplication).filter(Boolean);
-      if(window.CloudBridge?.isConnected()){
-        for(const it of cl){
-          const base={...it,status:'pending',idNo:''};
-          const newId=await window.CloudBridge.addApplication(base);
-          if(newId&&(it.status!=='pending'||it.idNo)){
-            await window.CloudBridge.updateApplication(newId,{status:it.status,idNo:it.idNo||'',approvedAt:it.approvedAt||''});
-          }
-        }
-      }else allApplications=cl;
-    }
+    if(Array.isArray(p.applications)){const cl=p.applications.map(sanitizeImportedApplication).filter(Boolean);if(window.CloudBridge?.isConnected()){for(const it of cl){const nid=await window.CloudBridge.addApplication({...it,status:'pending',idNo:''});if(nid&&(it.status!=='pending'||it.idNo))await window.CloudBridge.updateApplication(nid,{status:it.status,idNo:it.idNo||'',approvedAt:it.approvedAt||'',rejectionReason:it.rejectionReason||''});await syncAppPublicIndex(it);}}else allApplications=cl;}
     if(p.fySequenceMap&&typeof p.fySequenceMap==='object'){fySequenceMap=p.fySequenceMap;if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({fySequenceMap});}
     if(p.cardTemplate&&typeof p.cardTemplate==='object'){applyMasterCardTemplate(p.cardTemplate,true);if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({cardTemplate:savedMasterTemplate,customLogoDataUrl:savedMasterTemplate.customLogoDataUrl||''});}
     else if(typeof p.customLogoDataUrl==='string'){customLogoDataUrl=sanitizeImageDataUrl(p.customLogoDataUrl,'');rawCustomLogoDataUrl='';try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,customLogoDataUrl);}catch{}if(window.CloudBridge?.isConnected())await window.CloudBridge.saveSettings({customLogoDataUrl});renderAllLogos();}
     saveLocalFallbackStorage();renderAdminInbox();$('inp-id-no').value=getNextIdNumberPreview(getCurrentFinancialYear());syncCardFromEditor();showToast('✅ सुरक्षित बैकअप रीस्टोर हो गया!');}
-    catch{showToast('❌ अमान्य .json बैकअप फ़ाइल या Firestore अनुमति त्रुटि!');}e.target.value='';
+    catch{showToast('❌ अमान्य .json फ़ाइल!');}e.target.value='';
   };r.readAsText(f);
 }
 
-const EDITOR_FIELD_IDS=['inp-govt-title','inp-govt-title-en','inp-office-title','inp-return-address','inp-name-en','inp-name','inp-designation','inp-emp-code','inp-id-no','inp-blood','inp-dob','inp-doj','inp-dor','inp-mobile','inp-emergency','inp-father','inp-posting','inp-address','inp-authority'];
+const EDITOR_FIELD_IDS=['inp-govt-title','inp-govt-title-en','inp-office-title','inp-return-address','inp-emp-type','inp-contract-expiry','inp-valid-upto','inp-name-en','inp-name','inp-designation','inp-emp-code','inp-id-no','inp-blood','inp-dob','inp-doj','inp-dor','inp-mobile','inp-emergency','inp-father','inp-posting','inp-address','inp-authority'];
 function snapshotEditorState(){const v={};EDITOR_FIELD_IDS.forEach((id)=>{if($(id))v[id]=$(id).value;});const s=$('disp-sign');return{values:v,photoSrc:$('disp-photo')?.src||DEFAULT_AVATAR_SVG,signSrc:s?.src||'',signHidden:s?s.classList.contains('hidden'):true};}
-function restoreEditorState(snap){if(!snap)return;Object.entries(snap.values||{}).forEach(([id,val])=>{if($(id))$(id).value=val;});$('disp-photo').src=snap.photoSrc||DEFAULT_AVATAR_SVG;const s=$('disp-sign'),sp=$('disp-sign-placeholder');if(!snap.signHidden&&snap.signSrc){s.src=snap.signSrc;s.classList.remove('hidden');sp.classList.add('hidden');}else{s.src='';s.classList.add('hidden');sp.classList.remove('hidden');}syncCardFromEditor();}
+function restoreEditorState(snap){if(!snap)return;Object.entries(snap.values||{}).forEach(([id,val])=>{if($(id))$(id).value=val;});applyEditorEmpTypeUI();$('disp-photo').src=snap.photoSrc||DEFAULT_AVATAR_SVG;const s=$('disp-sign'),sp=$('disp-sign-placeholder');if(!snap.signHidden&&snap.signSrc){s.src=snap.signSrc;s.classList.remove('hidden');sp.classList.add('hidden');}else{s.src='';s.classList.add('hidden');sp.classList.remove('hidden');}syncCardFromEditor();}
 function setPdfDashedLine(pdf){pdf.setDrawColor(148,163,184);if(typeof pdf.setLineDashPattern==='function')pdf.setLineDashPattern([2,2],0);else if(typeof pdf.setLineDash==='function')pdf.setLineDash([2,2],0);}
 
 async function openBulkPrintModal(){
   if(!isAdminAuthenticated())return;const allAp=allApplications.filter((a)=>a.status==='approved');if(!allAp.length){showToast('⚠️ कोई स्वीकृत कार्ड नहीं है।');return;}
   let target=allAp.filter((a)=>selectedBulkIds.has(a.id));if(!target.length){const va=getFilteredApplications().filter((a)=>a.status==='approved');target=va.length?va:allAp;target.forEach((a)=>selectedBulkIds.add(a.id));renderAdminInbox();}
-  cachedBulkPairs=[];const pb=$('bulk-progress-box'),pt=$('bulk-progress-text'),bar=$('bulk-progress-bar'),g=$('bulk-preview-grid'),b1=$('btn-bulk-download-pdf'),b2=$('btn-bulk-print-sheet');
-  $('bulk-modal-subtitle').textContent=`${target.length} स्वीकृत कार्ड चयनित • प्रति A4 पेज 4 कार्ड (मास्टर डिज़ाइन लागू)`;g.innerHTML='';b1.disabled=true;b2.disabled=true;pb.classList.remove('hidden');bar.style.width='5%';openModal('bulk-print-modal');
+  cachedBulkPairs=[];const pb=$('bulk-progress-box'),pt=$('bulk-progress-text'),bar=$('bulk-progress-bar'),g=$('bulk-preview-grid'),b1=$('btn-bulk-download-pdf'),b2=$('btn-bulk-download-pvc'),b3=$('btn-bulk-print-sheet');
+  $('bulk-modal-subtitle').textContent=`${target.length} स्वीकृत कार्ड चयनित • प्रति A4 पेज 4 कार्ड या सीधा PVC (85.6×54mm)`;g.innerHTML='';b1.disabled=true;b2.disabled=true;b3.disabled=true;pb.classList.remove('hidden');bar.style.width='5%';openModal('bulk-print-modal');
   const snap=snapshotEditorState();if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);
   try{
     for(let i=0;i<target.length;i++){const app=target[i];pt.textContent=`⏳ तैयार हो रहा है (${i+1}/${target.length}): ${app.nameEn||app.nameHi}...`;bar.style.width=`${Math.round(((i+.5)/target.length)*100)}%`;loadAppIntoEditor(app);await captureBothCards();cachedBulkPairs.push({app,frontUrl:cachedFrontDataUrl,backUrl:cachedBackDataUrl});bar.style.width=`${Math.round(((i+1)/target.length)*100)}%`;}
     g.innerHTML=cachedBulkPairs.map((p,i)=>`<div class="bg-white rounded-2xl border p-3 shadow-sm space-y-2"><div class="flex justify-between gap-2 border-b pb-1.5"><span class="text-xs font-extrabold">${i+1}. ${escapeHtml(p.app.nameEn)}</span><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-mono font-extrabold">${escapeHtml(p.app.idNo)}</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><img src="${p.frontUrl}" class="w-full rounded-xl border bg-white"/><img src="${p.backUrl}" class="w-full rounded-xl border bg-white"/></div></div>`).join('');
-    pb.classList.add('hidden');b1.disabled=false;b2.disabled=false;showToast(`✅ ${cachedBulkPairs.length} कार्ड मास्टर डिज़ाइन के साथ तैयार हैं!`);
+    pb.classList.add('hidden');b1.disabled=false;b2.disabled=false;b3.disabled=false;showToast(`✅ ${cachedBulkPairs.length} कार्ड तैयार हैं!`);
   }catch{pb.classList.add('hidden');showToast('❌ बल्क कार्ड त्रुटि।');}finally{restoreEditorState(snap);}
 }
 async function downloadBulkA4PDF(){
   if(!cachedBulkPairs.length)return;
   try{const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('jsPDF');const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'}),w=85.6,h=54,lx=14.4,rx=110,ys=[20,84,148,212];
   cachedBulkPairs.forEach((p,i)=>{const s=i%4;if(i>0&&s===0)pdf.addPage();if(s===0){pdf.setFontSize(9.5);pdf.text(`CHHATTISGARH GOVERNMENT - BULK CR80 ID CARDS (Page ${Math.floor(i/4)+1})`,105,11,{align:'center'});}const y=ys[s];pdf.setFontSize(7.5);pdf.text(`${i+1}. ${p.app.nameEn||''} | ${p.app.idNo||''}`,lx,y-1.5);pdf.addImage(p.frontUrl,'PNG',lx,y,w,h,undefined,'NONE');pdf.addImage(p.backUrl,'PNG',rx,y,w,h,undefined,'NONE');setPdfDashedLine(pdf);pdf.rect(lx,y,w,h);pdf.rect(rx,y,w,h);});
-  savePdfReliable(pdf,`CG_Bulk_Cards_${cachedBulkPairs.length}.pdf`);showToast('✅ बल्क A4 PDF डाउनलोड हो गया!');}catch{showToast('❌ PDF त्रुटि।');}
+  savePdfReliable(pdf,`CG_Bulk_A4_${cachedBulkPairs.length}.pdf`);showToast('✅ बल्क A4 PDF डाउनलोड हो गया!');}catch{showToast('❌ PDF त्रुटि।');}
+}
+async function downloadBulkPvcPDF(){
+  if(!cachedBulkPairs.length)return;
+  try{const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('jsPDF');const pdf=new JsPDF({orientation:'landscape',unit:'mm',format:[85.6,54]});
+  cachedBulkPairs.forEach((p,i)=>{if(i>0)pdf.addPage([85.6,54],'landscape');pdf.addImage(p.frontUrl,'PNG',0,0,85.6,54,undefined,'NONE');pdf.addPage([85.6,54],'landscape');pdf.addImage(p.backUrl,'PNG',0,0,85.6,54,undefined,'NONE');});
+  savePdfReliable(pdf,`CG_Bulk_PVC_85.6x54_${cachedBulkPairs.length}.pdf`);showToast('✅ सीधा PVC प्रिंटर PDF डाउनलोड हो गया!');}catch{showToast('❌ PVC PDF त्रुटि।');}
 }
 function triggerBulkPrintSheet(){
   if(!cachedBulkPairs.length)return;const pages=[];
@@ -1429,34 +1538,66 @@ function renderAdminInbox(){
   const listEl=$('admin-inbox-list'),filtered=getFilteredApplications();$('admin-match-count-badge').textContent=`कुल परिणाम: ${filtered.length}`;updateBulkToolbarUI(filtered);
   if(!filtered.length){listEl.innerHTML=`<div class="text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500"><div class="text-3xl mb-1.5">📭</div><div class="text-xs font-extrabold text-slate-700">इस श्रेणी में कोई कर्मचारी आवेदन नहीं है।</div></div>`;return;}
   listEl.innerHTML=filtered.map((app)=>{
+    const et=app.empType||'regular',tl=EMP_TYPE_LABELS[et]||'नियमित';
     const sb=app.status==='approved'?`<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✅ स्वीकृत • ${escapeHtml(app.idNo)}</span>`:app.status==='rejected'?'<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">❌ अस्वीकृत</span>':'<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">⏳ लंबित</span>';
     const thumb=sanitizeImageDataUrl(app.photoDataUrl,DEFAULT_AVATAR_SVG),sid=escapeHtml(app.id),chk=selectedBulkIds.has(app.id);
-    return`<div class="bg-white rounded-2xl border ${chk?'border-violet-400 ring-2 ring-violet-100':'border-slate-200'} p-3.5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"><div class="flex items-start gap-3 min-w-0">${app.status==='approved'?`<input type="checkbox" ${chk?'checked':''} onchange="toggleBulkSelectApp('${sid}',this.checked)" class="mt-4 w-4 h-4 accent-violet-600 cursor-pointer shrink-0"/>`:''}<img src="${thumb}" alt="Photo" class="w-12 h-14 rounded-lg object-cover border shrink-0 bg-slate-100"/><div class="min-w-0 space-y-0.5"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs sm:text-sm font-extrabold">${escapeHtml(app.nameEn)}</span>${sb}</div><div class="text-xs font-bold text-slate-700">${escapeHtml(app.nameHi)} • <span class="text-teal-700">${escapeHtml(app.designation)}</span></div><div class="text-[10.5px] text-slate-500 font-semibold">Emp: <strong class="text-slate-800">${escapeHtml(app.empCode)}</strong> • मोबाइल: <strong class="text-slate-800">+91-${escapeHtml(app.mobile)}</strong> • रक्त: <strong class="text-rose-700">${escapeHtml(app.blood)}</strong></div></div></div><div class="flex flex-wrap items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end"><button type="button" onclick="openApplicationDetailModal('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">👁️ विवरण</button>${app.status!=='approved'?`<button type="button" onclick="startProcessingApplication('${sid}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">⚙️ प्रोसेस</button>`:`<button type="button" onclick="editApprovedCard('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold cursor-pointer">✏️ एडिट</button><button type="button" onclick="sendApprovedOnWhatsApp('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp</button>`}${app.status==='pending'?`<button type="button" onclick="rejectApplicationById('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">❌ अस्वीकृत</button>`:''}<button type="button" onclick="requestDeleteApplication('${sid}')" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs font-bold cursor-pointer">🗑️</button></div></div>`;
+    return`<div class="bg-white rounded-2xl border ${chk?'border-violet-400 ring-2 ring-violet-100':'border-slate-200'} p-3.5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"><div class="flex items-start gap-3 min-w-0">${app.status==='approved'?`<input type="checkbox" ${chk?'checked':''} onchange="toggleBulkSelectApp('${sid}',this.checked)" class="mt-4 w-4 h-4 accent-violet-600 cursor-pointer shrink-0"/>`:''}<img src="${thumb}" alt="Photo" class="w-12 h-14 rounded-lg object-cover border shrink-0 bg-slate-100"/><div class="min-w-0 space-y-0.5"><div class="flex flex-wrap items-center gap-1.5"><span class="text-xs sm:text-sm font-extrabold">${escapeHtml(app.nameEn)}</span>${sb}<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[9.5px] font-bold">${tl}</span></div><div class="text-xs font-bold text-slate-700">${escapeHtml(app.nameHi)} • <span class="text-teal-700">${escapeHtml(app.designation)}</span></div><div class="text-[10.5px] text-slate-500 font-semibold">${et==='daily_wages'?'Emp: <strong>दैनिक वेतनभोगी (कोड नहीं)</strong>':`Emp: <strong class="text-slate-800">${escapeHtml(app.empCode)}</strong>`} • +91-${escapeHtml(app.mobile)} • रक्त: <strong class="text-rose-700">${escapeHtml(app.blood)}</strong>${app.status==='rejected'&&app.rejectionReason?`<div class="text-rose-700 mt-0.5">कारण: ${escapeHtml(app.rejectionReason)}</div>`:''}</div></div></div><div class="flex flex-wrap items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end"><button type="button" onclick="openApplicationDetailModal('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold cursor-pointer">👁️ विवरण</button>${app.status!=='approved'?`<button type="button" onclick="startProcessingApplication('${sid}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">⚙️ प्रोसेस</button>`:`<button type="button" onclick="editApprovedCard('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold cursor-pointer">✏️ एडिट</button><button type="button" onclick="sendApprovedOnWhatsApp('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-green-600 text-white text-xs font-extrabold cursor-pointer">📲 WhatsApp</button>`}${app.status==='pending'?`<button type="button" onclick="rejectApplicationById('${sid}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">❌ अस्वीकृत</button>`:''}<button type="button" onclick="requestDeleteApplication('${sid}')" class="px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs font-bold cursor-pointer">🗑️</button></div></div>`;
   }).join('');
 }
 function openApplicationDetailModal(docId){
   if(!isAdminAuthenticated())return;const app=allApplications.find((a)=>a.id===docId);if(!app)return;
-  const dor=calculateDORFromDOB(app.dob),photo=sanitizeImageDataUrl(app.photoDataUrl,DEFAULT_AVATAR_SVG),sign=sanitizeImageDataUrl(app.signDataUrl,''),sid=escapeHtml(app.id);
-  $('app-detail-body').innerHTML=`<div class="bg-white rounded-2xl border p-4 space-y-4"><div class="flex flex-col sm:flex-row gap-4 items-center sm:items-start"><div class="flex flex-col items-center gap-2 shrink-0"><img src="${photo}" class="w-24 h-28 rounded-xl object-cover border-2 border-indigo-200"/><div class="w-28 h-12 rounded-lg border bg-slate-50 flex items-center justify-center p-1">${sign?`<img src="${sign}" class="max-w-full max-h-full object-contain"/>`:'<span class="text-[9px] text-slate-400 font-bold">हस्ताक्षर नहीं</span>'}</div></div><div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">नाम</div><div class="font-extrabold">${escapeHtml(app.nameEn)}<br/><span class="text-indigo-800">${escapeHtml(app.nameHi)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदनाम / Emp Code</div><div class="font-extrabold text-teal-800">${escapeHtml(app.designation)}<br/><span class="text-slate-800">${escapeHtml(app.empCode)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOB / DOR</div><div class="font-extrabold">${formatDateDDMMYYYY(app.dob)} • <span class="text-amber-700">${dor}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOJ / रक्त समूह</div><div class="font-extrabold">${formatDateDDMMYYYY(app.doj)} • <span class="text-rose-700">${escapeHtml(app.blood)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">मोबाइल / आपातकालीन</div><div class="font-extrabold">+91-${escapeHtml(app.mobile)}<br/><span class="text-rose-700">+91-${escapeHtml(app.emergency)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पिता / पति</div><div class="font-extrabold">${escapeHtml(app.father)}</div></div><div class="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदस्थापना</div><div class="font-extrabold">${escapeHtml(app.posting)}</div></div><div class="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">स्थायी पता</div><div class="font-extrabold">${escapeHtml(app.address)}</div></div></div></div></div>`;
-  $('app-detail-footer').innerHTML=`<button type="button" onclick="requestDeleteApplication('${sid}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">🗑️ हटाएँ</button><div class="flex flex-wrap gap-2">${app.status==='pending'?`<button type="button" onclick="rejectApplicationById('${sid}');closeModal('app-detail-modal');" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">❌ अस्वीकृत</button>`:''}${app.status!=='approved'?`<button type="button" onclick="closeModal('app-detail-modal');startProcessingApplication('${sid}');" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">⚙️ प्रोसेस करें</button>`:`<button type="button" onclick="closeModal('app-detail-modal');editApprovedCard('${sid}');" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">✏️ एडिटर में खोलें</button>`}</div>`;
+  const et=app.empType||'regular',dor=et==='contract'?formatDateDDMMYYYY(app.contractExpiry):calculateDORFromDOB(app.dob),photo=sanitizeImageDataUrl(app.photoDataUrl,DEFAULT_AVATAR_SVG),sign=sanitizeImageDataUrl(app.signDataUrl,''),sid=escapeHtml(app.id);
+  $('app-detail-body').innerHTML=`<div class="bg-white rounded-2xl border p-4 space-y-4"><div class="flex flex-col sm:flex-row gap-4 items-center sm:items-start"><div class="flex flex-col items-center gap-2 shrink-0"><img src="${photo}" class="w-24 h-28 rounded-xl object-cover border-2 border-indigo-200"/><div class="w-28 h-12 rounded-lg border bg-slate-50 flex items-center justify-center p-1">${sign?`<img src="${sign}" class="max-w-full max-h-full object-contain"/>`:'<span class="text-[9px] text-slate-400 font-bold">हस्ताक्षर नहीं</span>'}</div></div><div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">नाम / प्रकार</div><div class="font-extrabold">${escapeHtml(app.nameEn)}<br/><span class="text-indigo-800">${escapeHtml(app.nameHi)}</span> • <span class="text-[10px]">${EMP_TYPE_LABELS[et]}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदनाम / Emp Code</div><div class="font-extrabold text-teal-800">${escapeHtml(app.designation)}<br/><span class="text-slate-800">${et==='daily_wages'?'दैनिक वेतनभोगी (कोड नहीं)':escapeHtml(app.empCode)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOB / ${et==='contract'?'संविदा समाप्ति':'DOR'}</div><div class="font-extrabold">${formatDateDDMMYYYY(app.dob)} • <span class="text-amber-700">${dor}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOJ / रक्त समूह</div><div class="font-extrabold">${formatDateDDMMYYYY(app.doj)} • <span class="text-rose-700">${escapeHtml(app.blood)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">मोबाइल / आपातकालीन</div><div class="font-extrabold">+91-${escapeHtml(app.mobile)}<br/><span class="text-rose-700">+91-${escapeHtml(app.emergency)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पिता / पति</div><div class="font-extrabold">${escapeHtml(app.father)}</div></div><div class="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदस्थापना</div><div class="font-extrabold">${escapeHtml(app.posting)}</div></div><div class="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">स्थायी पता</div><div class="font-extrabold">${escapeHtml(app.address)}</div></div></div></div></div>`;
+  $('app-detail-footer').innerHTML=`<button type="button" onclick="requestDeleteApplication('${sid}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">🗑️ हटाएँ</button><div class="flex flex-wrap gap-2">${app.status==='pending'?`<button type="button" onclick="closeModal('app-detail-modal');rejectApplicationById('${sid}');" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">❌ अस्वीकृत</button>`:''}${app.status!=='approved'?`<button type="button" onclick="closeModal('app-detail-modal');startProcessingApplication('${sid}');" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">⚙️ प्रोसेस करें</button>`:`<button type="button" onclick="closeModal('app-detail-modal');editApprovedCard('${sid}');" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">✏️ एडिटर में खोलें</button>`}</div>`;
   openModal('app-detail-modal');
+}
+
+function applyEditorEmpTypeUI(){
+  const et=$('inp-emp-type')?.value||'regular',isDW=et==='daily_wages',isCt=et==='contract';
+  $('ed-emp-code-wrap')?.classList.toggle('hidden',isDW);
+  $('ed-contract-expiry-wrap')?.classList.toggle('hidden',!isCt);
+  if($('ed-dor-label'))$('ed-dor-label').textContent=isCt?'संविदा समाप्ति (Expiry)':'सेवानिवृत्ति (DOR)';
+  if($('disp-dor-label'))$('disp-dor-label').textContent=isCt?'संविदा समाप्ति (Expiry):':'सेवानिवृत्ति (DOR):';
+  $('front-emp-code-cell')?.classList.toggle('hidden',isDW);
+}
+function onEditorEmpTypeChange(){
+  const et=$('inp-emp-type')?.value||'regular';
+  if(et==='contract'){
+    if(!$('inp-contract-expiry').value)$('inp-contract-expiry').value=getOneYearExpiryISO($('inp-doj').value||'');
+    const exFmt=formatDateDDMMYYYY($('inp-contract-expiry').value);
+    $('inp-dor').value=exFmt;$('inp-valid-upto').value=exFmt;
+  }else{
+    $('inp-dor').value=calculateDORFromDOB($('inp-dob').value||'');$('inp-valid-upto').value='सेवानिवृत्ति तक';
+  }
+  applyEditorEmpTypeUI();syncCardFromEditor();
+}
+function onEditorContractExpiryChange(){
+  if(($('inp-emp-type')?.value||'regular')!=='contract')return;
+  const exFmt=formatDateDDMMYYYY($('inp-contract-expiry').value);
+  $('inp-dor').value=exFmt;$('inp-valid-upto').value=exFmt;syncCardFromEditor();
 }
 function loadAppIntoEditor(docIdOrObj){
   const app=(typeof docIdOrObj==='object'&&docIdOrObj)?docIdOrObj:allApplications.find((a)=>a.id===docIdOrObj);if(!app)return;
-  const fy=getCurrentFinancialYear();
-  $('inp-name-en').value=app.nameEn||'';$('inp-name').value=app.nameHi||'';$('inp-designation').value=app.designation||'';$('inp-emp-code').value=app.empCode||'';
-  $('inp-id-no').value=app.idNo||getNextIdNumberPreview(fy);$('inp-blood').value=app.blood||'O+';$('inp-dob').value=app.dob||'';$('inp-doj').value=app.doj||'';$('inp-dor').value=calculateDORFromDOB(app.dob);
+  const fy=getCurrentFinancialYear(),et=app.empType||'regular';
+  $('inp-emp-type').value=et;
+  $('inp-contract-expiry').value=app.contractExpiry||(et==='contract'?getOneYearExpiryISO(app.doj||''):'');
+  $('inp-name-en').value=app.nameEn||'';$('inp-name').value=app.nameHi||'';$('inp-designation').value=app.designation||'';
+  $('inp-emp-code').value=et==='daily_wages'?'':(app.empCode||'');
+  $('inp-id-no').value=app.idNo||getNextIdNumberPreview(fy);$('inp-blood').value=app.blood||'O+';$('inp-dob').value=app.dob||'';$('inp-doj').value=app.doj||'';
+  $('inp-dor').value=et==='contract'?formatDateDDMMYYYY($('inp-contract-expiry').value):calculateDORFromDOB(app.dob);
+  $('inp-valid-upto').value=app.validUptoText||(et==='contract'?$('inp-dor').value:'सेवानिवृत्ति तक');
   $('inp-mobile').value=app.mobile||'';$('inp-emergency').value=app.emergency||'';$('inp-father').value=app.father||'';$('inp-posting').value=app.posting||'';$('inp-address').value=app.address||'';
   if($('inp-photo'))$('inp-photo').value='';if($('inp-sign'))$('inp-sign').value='';
   $('disp-photo').src=sanitizeImageDataUrl(app.photoDataUrl,DEFAULT_AVATAR_SVG);
   const si=$('disp-sign'),sp=$('disp-sign-placeholder'),ss=sanitizeImageDataUrl(app.signDataUrl,'');
   if(ss){si.src=ss;si.classList.remove('hidden');sp.classList.add('hidden');}else{si.src='';si.classList.add('hidden');sp.classList.remove('hidden');}
-  syncCardFromEditor();
+  applyEditorEmpTypeUI();syncCardFromEditor();
 }
+
 function updateProcessingBannerUI(){
   const tb=$('processing-app-banner'),cb=$('btn-bottom-cancel-proc'),app=activeProcessingAppId?allApplications.find((a)=>a.id===activeProcessingAppId):null;
   if(!app){activeProcessingAppId=null;setFlexVisible(tb,false);cb?.classList.add('hidden');return;}
-  $('proc-banner-name').textContent=`${app.nameEn||''} (${app.nameHi||''})`;$('proc-banner-meta').textContent=`Ref: ${app.refId||'--'} • Emp: ${app.empCode||'--'}`;$('proc-banner-next-id').textContent=app.idNo||getNextIdNumberPreview(getCurrentFinancialYear());setFlexVisible(tb,true);cb?.classList.remove('hidden');
+  $('proc-banner-name').textContent=`${app.nameEn||''} (${app.nameHi||''})`;$('proc-banner-meta').textContent=`Ref: ${app.refId||'--'} • ${EMP_TYPE_LABELS[app.empType||'regular']}`;$('proc-banner-next-id').textContent=app.idNo||getNextIdNumberPreview(getCurrentFinancialYear());setFlexVisible(tb,true);cb?.classList.remove('hidden');
 }
 function updateApprovedActionBarUI(){
   const bar=$('approved-card-action-bar');if(!bar)return;if(activeProcessingAppId){setFlexVisible(bar,false);return;}
@@ -1472,29 +1613,31 @@ function cancelProcessingApplication(){activeProcessingAppId=null;activeApproved
 async function openFinalApprovalModal(){
   if(!isAdminAuthenticated())return;try{showToast('🪪 फाइनल कार्ड प्रीव्यू तैयार हो रहा है...');syncCardFromEditor();await captureBothCards();}catch{showToast('❌ प्रीव्यू त्रुटि।');return;}
   $('final-front-img').src=cachedFrontDataUrl;$('final-back-img').src=cachedBackDataUrl;$('direct-print-front-img').src=cachedFrontDataUrl;$('direct-print-back-img').src=cachedBackDataUrl;
-  const tid=activeProcessingAppId||activeApprovedAppId,app=tid?allApplications.find((a)=>a.id===tid):null,fy=getCurrentFinancialYear(),eid=app?($('inp-id-no').value.trim()||app.idNo||getNextIdNumberPreview(fy)):$('inp-id-no').value.trim();
+  const tid=activeProcessingAppId||activeApprovedAppId,app=tid?allApplications.find((a)=>a.id===tid):null,fy=getCurrentFinancialYear(),eid=app?($('inp-id-no').value.trim()||app.idNo||getNextIdNumberPreview(fy)):$('inp-id-no').value.trim(),et=$('inp-emp-type').value||'regular';
   $('final-approval-header').className='bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0';
   $('final-approval-badge').className='inline-flex px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold';$('final-approval-badge').textContent='👁️ अंतिम समीक्षा (FINAL REVIEW)';
   $('final-approval-title').textContent='🪪 फाइनल कार्ड प्रीव्यू एवं अंतिम स्वीकृति';$('final-approval-subtitle').innerHTML=app?`Ref: <strong class="text-amber-300 font-mono">${escapeHtml(app.refId||'--')}</strong> • ID क्र.: <strong class="text-emerald-300 font-mono">${escapeHtml(eid)}</strong>`:`ID क्र.: <strong class="text-emerald-300 font-mono">${escapeHtml(eid)}</strong>`;
   $('final-approved-stamp').classList.add('hidden');
-  $('final-summary-grid').innerHTML=`<div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">नाम</div><div class="font-extrabold">${escapeHtml($('inp-name-en').value.toUpperCase())}<br/><span class="text-indigo-800">${escapeHtml($('inp-name').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदनाम / Emp</div><div class="font-extrabold text-teal-800">${escapeHtml($('inp-designation').value)}<br/><span class="font-mono">${escapeHtml($('inp-emp-code').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOB / DOR</div><div class="font-extrabold">${formatDateDDMMYYYY($('inp-dob').value)} • <span class="text-amber-700">${escapeHtml($('inp-dor').value)}</span><br/><span class="text-rose-700">रक्त: ${escapeHtml($('inp-blood').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">मोबाइल / पदस्थापना</div><div class="font-extrabold">+91-${escapeHtml($('inp-mobile').value)}<br/><span class="text-[11px] text-slate-700">${escapeHtml($('inp-posting').value)}</span></div></div>`;
+  $('final-summary-grid').innerHTML=`<div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">नाम / प्रकार</div><div class="font-extrabold">${escapeHtml($('inp-name-en').value.toUpperCase())}<br/><span class="text-indigo-800">${escapeHtml($('inp-name').value)}</span> • <span class="text-[10px]">${EMP_TYPE_LABELS[et]}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">पदनाम / Emp</div><div class="font-extrabold text-teal-800">${escapeHtml($('inp-designation').value)}<br/><span class="font-mono">${et==='daily_wages'?'दैनिक वेतनभोगी (कोड नहीं)':escapeHtml($('inp-emp-code').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">DOB / वैधता</div><div class="font-extrabold">${formatDateDDMMYYYY($('inp-dob').value)} • <span class="text-amber-700">${escapeHtml($('inp-valid-upto').value)}</span><br/><span class="text-rose-700">रक्त: ${escapeHtml($('inp-blood').value)}</span></div></div><div class="p-2.5 rounded-xl bg-slate-50 border"><div class="text-[10px] text-slate-500 font-bold">मोबाइल / पदस्थापना</div><div class="font-extrabold">+91-${escapeHtml($('inp-mobile').value)}<br/><span class="text-[11px] text-slate-700">${escapeHtml($('inp-posting').value)}</span></div></div>`;
   setFlexVisible($('final-review-actions'),true);setFlexVisible($('final-approved-actions'),false);openModal('final-approval-modal');
 }
 async function finalizeApprovalOfActiveApp(){
   if(!isAdminAuthenticated())return;const btn=$('btn-final-approve-submit');if(btn){btn.disabled=true;btn.textContent='⏳ सुरक्षित ID आवंटित हो रहा है...';}
   try{
-    const fy=getCurrentFinancialYear(),tid=activeProcessingAppId||activeApprovedAppId,app=tid?allApplications.find((a)=>a.id===tid):null;let gid='';
+    const fy=getCurrentFinancialYear(),tid=activeProcessingAppId||activeApprovedAppId,app=tid?allApplications.find((a)=>a.id===tid):null,et=$('inp-emp-type').value||'regular';let gid='';
     if(app){
+      app.empType=et;app.contractExpiry=et==='contract'?($('inp-contract-expiry').value||''):'';app.validUptoText=$('inp-valid-upto').value.trim()||'सेवानिवृत्ति तक';
       app.nameEn=($('inp-name-en').value||'').trim().toUpperCase();app.nameHi=($('inp-name').value||'').trim();
-      app.designation=($('inp-designation').value||'').trim();app.empCode=($('inp-emp-code').value||'').trim();app.empCodeUpper=app.empCode.toUpperCase();
+      app.designation=($('inp-designation').value||'').trim();app.empCode=et==='daily_wages'?'':($('inp-emp-code').value||'').trim();app.empCodeUpper=app.empCode.toUpperCase();
       app.dob=$('inp-dob').value||'';app.doj=$('inp-doj').value||'';app.blood=$('inp-blood').value||'O+';
       app.mobile=($('inp-mobile').value||'').trim();app.emergency=($('inp-emergency').value||'').trim();
       app.father=($('inp-father').value||'').trim();app.posting=($('inp-posting').value||'').trim();app.address=($('inp-address').value||'').trim();
       const ps=sanitizeImageDataUrl($('disp-photo')?.src||'','');if(ps)app.photoDataUrl=ps;
       const si=$('disp-sign');if(si&&!si.classList.contains('hidden')){const ss=sanitizeImageDataUrl(si.src||'','');if(ss)app.signDataUrl=ss;}
       const ed=($('inp-id-no')?.value||'').trim();gid=app.idNo?(ed||app.idNo):await allocateNextIdNumber(fy);
-      app.status='approved';app.idNo=gid;app.approvedAt=app.approvedAt||new Date().toISOString();
-      saveLocalFallbackStorage();if(window.CloudBridge?.isConnected()){const{id,...patch}=app;await window.CloudBridge.updateApplication(app.id,patch).catch(()=>{});}
+      app.status='approved';app.idNo=gid;app.rejectionReason='';app.approvedAt=app.approvedAt||new Date().toISOString();
+      saveLocalFallbackStorage();
+      if(window.CloudBridge?.isConnected()){const{id,...patch}=app;await window.CloudBridge.updateApplication(app.id,patch).catch(()=>{});await syncAppPublicIndex(app);}
       activeApprovedAppId=app.id;lastApprovedManualId='';
     }else{gid=$('inp-id-no').value.trim()||await allocateNextIdNumber(fy);activeApprovedAppId=null;lastApprovedManualId=gid;}
     $('inp-id-no').value=gid;syncCardFromEditor();try{await captureBothCards();}catch{}
@@ -1502,36 +1645,42 @@ async function finalizeApprovalOfActiveApp(){
     activeProcessingAppId=null;updateProcessingBannerUI();updateApprovedActionBarUI();renderAdminInbox();
     $('final-approval-header').className='bg-gradient-to-r from-emerald-900 via-emerald-700 to-teal-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0';
     $('final-approval-badge').className='inline-flex px-2.5 py-0.5 rounded-full bg-white text-emerald-800 text-[10.5px] font-extrabold';$('final-approval-badge').textContent='✅ स्वीकृत (APPROVED)';
-    $('final-approval-title').textContent='✅ परिचय पत्र सफलतापूर्वक स्वीकृत हो गया!';$('final-approval-subtitle').textContent='अब आप प्रिंट, PDF डाउनलोड या WhatsApp पर भेज सकते हैं।';
+    $('final-approval-title').textContent='✅ परिचय पत्र सफलतापूर्वक स्वीकृत हो गया!';$('final-approval-subtitle').textContent='अब आप A4/PVC प्रिंट, PDF डाउनलोड या WhatsApp पर भेज सकते हैं।';
     $('final-issued-id-badge').textContent=gid;$('final-approved-stamp').classList.remove('hidden');
     setFlexVisible($('final-review-actions'),false);setFlexVisible($('final-approved-actions'),true);showToast(`✅ परिचय पत्र स्वीकृत! जारी ID क्र.: ${gid}`);
   }finally{if(btn){btn.disabled=false;btn.textContent='✅ अंतिम स्वीकृत करें (Final Approve)';}}
 }
 function editApprovedCard(id){if(!isAdminAuthenticated())return;activeProcessingAppId=null;activeApprovedAppId=id;lastApprovedManualId='';if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);loadAppIntoEditor(id);updateProcessingBannerUI();updateApprovedActionBarUI();switchMainView('editor');toggleMasterDesignSection(false);}
 function sendApprovedOnWhatsApp(id){editApprovedCard(id);openWhatsAppSendModal();}
-function rejectApplicationById(id){if(!isAdminAuthenticated())return;const app=allApplications.find((a)=>a.id===id);if(!app)return;app.status='rejected';saveLocalFallbackStorage();if(window.CloudBridge?.isConnected())window.CloudBridge.updateApplication(id,{status:'rejected'}).catch(()=>{});renderAdminInbox();showToast('❌ आवेदन अस्वीकृत।');}
+
+function rejectApplicationById(id){if(!isAdminAuthenticated())return;pendingRejectAppId=id;$('inp-reject-reason').value='';openModal('reject-reason-modal');setTimeout(()=>$('inp-reject-reason')?.focus(),50);}
+function setQuickRejectReason(txt){$('inp-reject-reason').value=txt;}
+async function confirmRejectWithReason(e){
+  e.preventDefault();if(!isAdminAuthenticated()||!pendingRejectAppId)return;
+  const app=allApplications.find((a)=>a.id===pendingRejectAppId),reason=($('inp-reject-reason')?.value||'').trim()||'कार्यालयीन जांच में त्रुटि पाई गई।';
+  pendingRejectAppId=null;closeModal('reject-reason-modal');if(!app)return;
+  app.status='rejected';app.rejectionReason=reason;saveLocalFallbackStorage();
+  if(window.CloudBridge?.isConnected()){await window.CloudBridge.updateApplication(app.id,{status:'rejected',rejectionReason:reason}).catch(()=>{});await syncAppPublicIndex(app);}
+  renderAdminInbox();showToast('❌ कारण सहित अस्वीकृत किया गया।');
+}
+
 function requestDeleteApplication(id){if(!isAdminAuthenticated())return;pendingDeleteAppId=id;openModal('delete-confirm-modal');}
-function confirmDeleteApplication(){
-  if(!isAdminAuthenticated()||!pendingDeleteAppId)return;const tid=pendingDeleteAppId;
+async function confirmDeleteApplication(){
+  if(!isAdminAuthenticated()||!pendingDeleteAppId)return;const tid=pendingDeleteAppId,delApp=allApplications.find((a)=>a.id===tid);
   if(tid===activeApprovedAppId)activeApprovedAppId=null;if(tid===activeProcessingAppId)activeProcessingAppId=null;
   allApplications=allApplications.filter((a)=>a.id!==tid);pendingDeleteAppId=null;
-  const fy=getCurrentFinancialYear(),prefix=`CG/FIN/DNT/${fy}/`;
-  const fyNums=allApplications.filter((a)=>a.status==='approved'&&String(a.idNo||'').startsWith(prefix)).map((a)=>parseInt(String(a.idNo).slice(prefix.length),10)).filter((n)=>!isNaN(n));
-  const maxUsed=fyNums.length?Math.max(...fyNums):0;
+  const fy=getCurrentFinancialYear(),prefix=`CG/FIN/DNT/${fy}/`,fyNums=allApplications.filter((a)=>a.status==='approved'&&String(a.idNo||'').startsWith(prefix)).map((a)=>parseInt(String(a.idNo).slice(prefix.length),10)).filter((n)=>!isNaN(n)),maxUsed=fyNums.length?Math.max(...fyNums):0;
   if(Number(fySequenceMap[fy]||0)>maxUsed){fySequenceMap[fy]=maxUsed;if(window.CloudBridge?.isConnected())window.CloudBridge.saveSettings({fySequenceMap}).catch(()=>{});}
-  saveLocalFallbackStorage();if(window.CloudBridge?.isConnected())window.CloudBridge.deleteApplication(tid).catch(()=>{});
+  saveLocalFallbackStorage();
+  if(window.CloudBridge?.isConnected()){
+    await window.CloudBridge.deleteApplication(tid).catch(()=>{});
+    if(delApp){await window.CloudBridge.deletePublicStatusHashes(collectAppStatusHashes(delApp));await window.CloudBridge.deleteDuplicateKey(makeDupKeyHash(delApp));}
+  }
   closeModal('delete-confirm-modal');closeModal('app-detail-modal');updateProcessingBannerUI();updateApprovedActionBarUI();renderAdminInbox();showToast('🗑️ आवेदन हटा दिया गया।');
 }
 
 function invalidateCardCache(){cachedFrontDataUrl='';cachedBackDataUrl='';}
-function renderAllLogos(){
-  invalidateCardCache();const safe=sanitizeImageDataUrl(customLogoDataUrl,'');
-  const lh=safe?`<img src="${safe}" alt="Logo" class="w-full h-full object-contain rounded-full"/>`:getCGEmblemSVG('w-full h-full');
-  const wh=safe?`<img src="${safe}" alt="WM" class="object-contain"/>`:getCGEmblemSVG('');
-  ['topbar-logo-slot','card-front-logo','card-back-logo'].forEach((id)=>{if($(id))$(id).innerHTML=lh;});
-  ['front-watermark-slot','back-watermark-slot'].forEach((id)=>{if($(id))$(id).innerHTML=wh;});
-  updateLogoAdjustments();
-}
+function renderAllLogos(){invalidateCardCache();const safe=sanitizeImageDataUrl(customLogoDataUrl,''),lh=safe?`<img src="${safe}" alt="Logo" class="w-full h-full object-contain rounded-full"/>`:getCGEmblemSVG('w-full h-full'),wh=safe?`<img src="${safe}" alt="WM" class="object-contain"/>`:getCGEmblemSVG('');['topbar-logo-slot','card-front-logo','card-back-logo'].forEach((id)=>{if($(id))$(id).innerHTML=lh;});['front-watermark-slot','back-watermark-slot'].forEach((id)=>{if($(id))$(id).innerHTML=wh;});updateLogoAdjustments();}
 async function reprocessCustomLogo(){if(!rawCustomLogoDataUrl)return;try{customLogoDataUrl=sanitizeImageDataUrl(logoBgRemoveEnabled?await removeLogoBackground(rawCustomLogoDataUrl,logoCleanTolerance,logoInnerWhiteEnabled):rawCustomLogoDataUrl,'');try{localStorage.setItem(STORAGE_KEY_CUSTOM_LOGO,customLogoDataUrl);}catch{}if(window.CloudBridge?.isConnected()&&isAdminAuthenticated())window.CloudBridge.saveSettings({customLogoDataUrl}).catch(()=>{});renderAllLogos();}catch{}}
 const toggleLogoBgRemove=(c)=>{logoBgRemoveEnabled=!!c;if(rawCustomLogoDataUrl)reprocessCustomLogo();};
 const toggleLogoInnerWhite=(c)=>{logoInnerWhiteEnabled=!!c;if(rawCustomLogoDataUrl&&logoBgRemoveEnabled)reprocessCustomLogo();};
@@ -1555,17 +1704,9 @@ function setSealOriginalColor(){sealUseOriginalColor=true;rawCustomSealDataUrl?r
 function updateSealCleanStrength(v){sealCleanStrength=Number(v)||68;$('lbl-seal-clean').textContent=`${sealCleanStrength}%`;if(rawCustomSealDataUrl)reprocessCustomSeal();}
 function updateSealSize(v){sealSizePx=Number(v)||46;$('lbl-seal-size').textContent=`${sealSizePx}px`;const f=$('front-seal-overlay');if(f){f.style.width=`${sealSizePx}px`;f.style.height=`${sealSizePx}px`;}}
 function resetCustomSeal(){customSealDataUrl='';rawCustomSealDataUrl='';sealUseOriginalColor=false;sealCleanStrength=68;sealSizePx=46;$('inp-seal-upload').value='';$('inp-seal-clean').value='68';$('inp-seal-size').value='46';$('lbl-seal-clean').textContent='68%';updateSealSize(46);renderOfficeSeal();}
-function updateAuthSignStyle(){
-  invalidateCardCache();authSignSizePx=Number($('inp-auth-sign-size')?.value||28);authSignOffsetY=Number($('inp-auth-sign-y')?.value??2);
-  if($('lbl-auth-sign-size'))$('lbl-auth-sign-size').textContent=`${authSignSizePx}px`;
-  if($('lbl-auth-sign-y'))$('lbl-auth-sign-y').textContent=`${authSignOffsetY>=0?'+':''}${authSignOffsetY}px`;
-  const i=$('disp-auth-sign');if(i){i.style.maxHeight=`${authSignSizePx}px`;i.style.top=`${authSignOffsetY}px`;}
-}
+function updateAuthSignStyle(){invalidateCardCache();authSignSizePx=Number($('inp-auth-sign-size')?.value||28);authSignOffsetY=Number($('inp-auth-sign-y')?.value??2);if($('lbl-auth-sign-size'))$('lbl-auth-sign-size').textContent=`${authSignSizePx}px`;if($('lbl-auth-sign-y'))$('lbl-auth-sign-y').textContent=`${authSignOffsetY>=0?'+':''}${authSignOffsetY}px`;const i=$('disp-auth-sign');if(i){i.style.maxHeight=`${authSignSizePx}px`;i.style.top=`${authSignOffsetY}px`;}}
 function clearAuthSignature(){invalidateCardCache();customAuthSignDataUrl='';const i=$('disp-auth-sign');i.src='';i.classList.add('hidden');$('inp-auth-sign').value='';}
-function buildDefaultSealSvgDataUri(color){
-  const u='sl_'+Math.random().toString(36).slice(2,6);
-  return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><path id="${u}T" d="M18,60A42,42 0 1,1 102,60"/><path id="${u}B" d="M102,62A42,42 0 1,1 18,62"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="${color}" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="${color}" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="60" cy="60" r="30" fill="none" stroke="${color}" stroke-width="1.5"/><text fill="${color}" font-size="9.5" font-weight="800" font-family="Inter,Arial,sans-serif" letter-spacing="1.2"><textPath href="#${u}T" startOffset="50%" text-anchor="middle">TREASURY OFFICER</textPath></text><text fill="${color}" font-size="9" font-weight="800" font-family="Inter,Arial,sans-serif" letter-spacing="1.2"><textPath href="#${u}B" startOffset="50%" text-anchor="middle">DANTEWADA (C.G.)</textPath></text><rect x="55" y="42" width="10" height="17" rx="2.5" fill="${color}"/><circle cx="60" cy="40" r="4.5" fill="${color}"/><rect x="51" y="60" width="18" height="3.2" rx="1.5" fill="${color}"/><text x="60" y="72" text-anchor="middle" fill="${color}" font-size="6.8" font-weight="800" font-family="Noto Sans Devanagari,sans-serif">सत्यमेव जयते</text></svg>`);
-}
+function buildDefaultSealSvgDataUri(color){const u='sl_'+Math.random().toString(36).slice(2,6);return'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><path id="${u}T" d="M18,60A42,42 0 1,1 102,60"/><path id="${u}B" d="M102,62A42,42 0 1,1 18,62"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="${color}" stroke-width="3.5"/><circle cx="60" cy="60" r="46" fill="none" stroke="${color}" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="60" cy="60" r="30" fill="none" stroke="${color}" stroke-width="1.5"/><text fill="${color}" font-size="9.5" font-weight="800" font-family="Inter,Arial,sans-serif" letter-spacing="1.2"><textPath href="#${u}T" startOffset="50%" text-anchor="middle">TREASURY OFFICER</textPath></text><text fill="${color}" font-size="9" font-weight="800" font-family="Inter,Arial,sans-serif" letter-spacing="1.2"><textPath href="#${u}B" startOffset="50%" text-anchor="middle">DANTEWADA (C.G.)</textPath></text><rect x="55" y="42" width="10" height="17" rx="2.5" fill="${color}"/><circle cx="60" cy="40" r="4.5" fill="${color}"/><rect x="51" y="60" width="18" height="3.2" rx="1.5" fill="${color}"/><text x="60" y="72" text-anchor="middle" fill="${color}" font-size="6.8" font-weight="800" font-family="Noto Sans Devanagari,sans-serif">सत्यमेव जयते</text></svg>`);}
 function renderOfficeSeal(){invalidateCardCache();const show=$('chk-show-seal')?.checked!==false,f=$('front-seal-overlay'),inl=$('seal-inline-preview'),src=sanitizeImageDataUrl(customSealDataUrl,'')||buildDefaultSealSvgDataUri(currentSealColor),img=`<img src="${src}" alt="Seal" class="w-full h-full object-contain block"/>`;if(f){f.style.width=`${sealSizePx}px`;f.style.height=`${sealSizePx}px`;f.innerHTML=show?img:'';f.style.opacity=show?'0.92':'0';}if(inl)inl.innerHTML=img;}
 
 async function handleEditorImageUpload(e,type){
@@ -1582,7 +1723,7 @@ async function handleEditorImageUpload(e,type){
 }
 
 function syncCardFromEditor(){
-  invalidateCardCache();
+  invalidateCardCache();applyEditorEmpTypeUI();
   $('disp-govt-title').textContent=$('inp-govt-title').value||'';$('disp-govt-title-en').textContent=($('inp-govt-title-en').value||'').toUpperCase();
   $('disp-office-title').textContent=$('inp-office-title').value||'';$('disp-return-address').textContent=$('inp-return-address').value||'';
   const ne=($('inp-name-en').value||'').toUpperCase(),nh=$('inp-name').value||'',dg=$('inp-designation').value||'';
@@ -1590,7 +1731,8 @@ function syncCardFromEditor(){
   nee.textContent=ne;nhe.textContent=nh;dge.textContent=dg;
   nee.style.fontSize=ne.length>34?'9.5px':ne.length>26?'10.5px':'11.5px';nhe.style.fontSize=nh.length>30?'10px':nh.length>22?'11px':'12px';dge.style.fontSize=dg.length>46?'8px':dg.length>32?'8.8px':'9.6px';
   $('disp-id-no').textContent=$('inp-id-no').value||'';$('disp-emp-code').textContent=$('inp-emp-code').value||'';$('disp-blood').textContent=$('inp-blood').value||'';
-  $('disp-dob').textContent=formatDateDDMMYYYY($('inp-dob').value);$('disp-doj').textContent=formatDateDDMMYYYY($('inp-doj').value);$('disp-dor').textContent=$('inp-dor').value||'--';
+  $('disp-dob').textContent=formatDateDDMMYYYY($('inp-dob').value);$('disp-doj').textContent=formatDateDDMMYYYY($('inp-doj').value);
+  $('disp-dor').textContent=$('inp-dor').value||'--';$('disp-valid-upto').textContent=$('inp-valid-upto').value||'सेवानिवृत्ति तक';
   $('disp-mobile').textContent=$('inp-mobile').value||'';$('disp-emergency').textContent='+91-'+($('inp-emergency').value||'');
   $('disp-father').textContent=$('inp-father').value||'';$('disp-posting').textContent=$('inp-posting').value||'';
   $('disp-address').textContent=$('inp-address').value||'';$('disp-authority').textContent=$('inp-authority').value||'';
@@ -1598,12 +1740,13 @@ function syncCardFromEditor(){
 }
 function resetEditorForm(){
   activeApprovedAppId=null;lastApprovedManualId='';updateApprovedActionBarUI();const fy=getCurrentFinancialYear();
+  $('inp-emp-type').value='regular';$('inp-contract-expiry').value='';$('inp-valid-upto').value='सेवानिवृत्ति तक';
   $('inp-name-en').value='SHRI RAJENDRA KUMAR';$('inp-name').value='श्री राजेंद्र कुमार';$('inp-designation').value='सहायक ग्रेड-2';$('inp-emp-code').value='11024589';
   $('inp-id-no').value=getNextIdNumberPreview(fy);$('inp-blood').value='O+';$('inp-dob').value='1986-05-15';$('inp-doj').value='2012-07-01';$('inp-dor').value=calculateDORFromDOB('1986-05-15');
   $('inp-mobile').value='9826100001';$('inp-emergency').value='9826100002';$('inp-father').value='श्री रामलाल वर्मा';
   $('inp-posting').value='कार्यालय जिला कोषालय अधिकारी दन्तेवाड़ा, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.)';$('inp-address').value='वार्ड क्र. 05, मेन रोड, जिला - दक्षिण बस्तर दन्तेवाड़ा (छ.ग.) - 494449';
   $('disp-photo').src=DEFAULT_AVATAR_SVG;$('disp-sign').classList.add('hidden');$('disp-sign-placeholder').classList.remove('hidden');$('inp-photo').value='';$('inp-sign').value='';
-  if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);else syncCardFromEditor();
+  applyEditorEmpTypeUI();if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);else syncCardFromEditor();
 }
 
 function renderQrMatrixToDataUrl(mc,isDark){const qz=3,tot=mc+qz*2,cell=Math.max(8,Math.floor(720/tot)),sz=tot*cell,c=document.createElement('canvas');c.width=sz;c.height=sz;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#fff';ctx.fillRect(0,0,sz,sz);ctx.fillStyle='#000';for(let r=0;r<mc;r++)for(let col=0;col<mc;col++)if(isDark(r,col))ctx.fillRect((col+qz)*cell,(r+qz)*cell,cell,cell);return c.toDataURL('image/png');}
@@ -1611,14 +1754,17 @@ function buildCrispPrintQrDataUrl(qrText,fbText){if(typeof window.qrcode!=='func
 function buildBarcodeSVG(codeText){const cl=(codeText||'00000000').toString().trim(),bars=[];let x=4;const ab=(w,bk)=>{if(bk)bars.push(`<rect x="${x}" y="2" width="${w}" height="34" fill="#0f172a"/>`);x+=w;};[2,1,1,2,1,1].forEach((w,i)=>ab(w,i%2===0));for(let i=0;i<cl.length;i++){const ch=cl.charCodeAt(i);[(ch%3)+1,((ch>>1)%2)+1,((ch>>2)%3)+1,((ch>>3)%2)+1].forEach((w,ix)=>ab(w,ix%2===0));}[2,1,2,1,1,2].forEach((w,i)=>ab(w,i%2===0));return`<svg viewBox="0 0 ${Math.max(96,x+4)} 40" class="w-full h-[38px]" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${bars.join('')}</svg><div class="text-[8.5px] font-extrabold text-slate-800 tracking-widest mt-0.5 font-mono">${escapeHtml(cl)}</div>`;}
 function renderScannableCode(){
   invalidateCardCache();const box=$('card-qr-box'),con=$('card-qr-container');if(!box)return;box.innerHTML='';
-  const mode=$('inp-qr-mode')?.value||'text',emp=($('inp-emp-code')?.value||'').trim();
-  if(mode==='barcode'){con.className='w-[122px] shrink-0 bg-white/95 rounded-lg border p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';box.className='w-full flex flex-col items-center justify-center';box.innerHTML=buildBarcodeSVG(emp||'11024589');return;}
+  const et=$('inp-emp-type')?.value||'regular',mode=$('inp-qr-mode')?.value||'text',emp=et==='daily_wages'?'':($('inp-emp-code')?.value||'').trim();
+  const idn=($('inp-id-no')?.value||'').trim(),fp=getCardSecurityFingerprint(),codeFooter=et==='daily_wages'?'DAILY WAGES':(emp||'EMP CODE');
+  if(mode==='barcode'){con.className='w-[122px] shrink-0 bg-white/95 rounded-lg border p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';box.className='w-full flex flex-col items-center justify-center';box.innerHTML=buildBarcodeSVG(emp||idn.slice(-8)||'CG-DW');return;}
   con.className='shrink-0 bg-white rounded-lg border border-slate-300 p-[3px] shadow-sm flex flex-col items-center justify-center';box.className='flex flex-col items-center justify-center';
-  const idn=($('inp-id-no')?.value||'').trim(),ne=($('inp-name-en')?.value||'').trim().toUpperCase(),dg=($('inp-designation')?.value||'').trim(),bl=($('inp-blood')?.value||'').trim(),mob=($('inp-mobile')?.value||'').trim(),dor=($('inp-dor')?.value||'').trim();
-  const ct=`CG GOVT ID\nID: ${idn}\nName: ${ne}\nEmp: ${emp}\nBlood: ${bl}\nMob: ${mob}\nValid: ${dor}`,ft=`CG GOVT ID\nID: ${idn}\nName: ${ne}\nDesig: ${dg}\nEmp: ${emp}\nBlood: ${bl}\nMob: ${mob}\nValid: ${dor}`;
+  const ne=($('inp-name-en')?.value||'').trim().toUpperCase(),dg=($('inp-designation')?.value||'').trim(),bl=($('inp-blood')?.value||'').trim(),mob=($('inp-mobile')?.value||'').trim(),val=($('inp-valid-upto')?.value||'').trim();
+  const empLine=et==='daily_wages'?'Type: Daily Wages':`Emp: ${emp}`;
+  const ct=`CG GOVT ID\nID: ${idn}\nName: ${ne}\n${empLine}\nBlood: ${bl}\nValid: ${val}\nSecHash: ${fp}`;
+  const ft=`CG GOVT ID\nID: ${idn}\nName: ${ne}\nDesig: ${dg}\n${empLine}\nBlood: ${bl}\nMob: ${mob}\nValid: ${val}\nSecHash: ${fp}`;
   const src=buildCrispPrintQrDataUrl(mode==='compact'?ct:ft,ct);
-  if(src)box.innerHTML=`<img src="${src}" alt="QR" class="w-[74px] h-[74px] block qr-crisp-img"/><div class="text-[7.5px] font-extrabold text-slate-900 tracking-widest font-mono leading-none mt-[2px] mb-[1px]">${escapeHtml(emp||'EMP CODE')}</div>`;
-  else{con.className='w-[122px] shrink-0 bg-white/95 rounded-lg border p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';box.innerHTML=buildBarcodeSVG(emp||'11024589');}
+  if(src)box.innerHTML=`<img src="${src}" alt="QR" class="w-[74px] h-[74px] block qr-crisp-img"/><div class="text-[7.5px] font-extrabold text-slate-900 tracking-widest font-mono leading-none mt-[2px] mb-[1px]">${escapeHtml(codeFooter)}</div>`;
+  else{con.className='w-[122px] shrink-0 bg-white/95 rounded-lg border p-1.5 shadow-sm flex flex-col items-center justify-center min-h-[58px]';box.innerHTML=buildBarcodeSVG(emp||idn.slice(-8)||'CG-DW');}
 }
 function updateResponsiveCardScale(){document.querySelectorAll('.card-scale-wrap').forEach((w)=>{const inn=w.querySelector('.card-scale-inner'),aw=w.clientWidth;if(!inn||!aw||aw<60)return;const sc=Math.min(1,aw/524),ox=Math.max(0,(aw-520*sc)/2);inn.style.transform=`translateX(${ox}px) scale(${sc})`;w.style.height=`${Math.ceil(334*sc)}px`;});}
 
@@ -1647,50 +1793,32 @@ async function captureCardClean(el){
 }
 async function captureBothCards(){cachedFrontDataUrl=await captureCardClean($('id-card-front'));cachedBackDataUrl=await captureCardClean($('id-card-back'));}
 function createCR80PdfFromUrls(f,b){const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('jsPDF');const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'}),w=85.6,h=54,x=(210-w)/2;pdf.setFontSize(11);pdf.text('CHHATTISGARH GOVERNMENT - OFFICIAL EMPLOYEE ID CARD (CR80 STANDARD)',105,18,{align:'center'});pdf.addImage(f,'PNG',x,28,w,h,undefined,'NONE');setPdfDashedLine(pdf);pdf.rect(x,28,w,h);pdf.addImage(b,'PNG',x,94,w,h,undefined,'NONE');pdf.rect(x,94,w,h);return pdf;}
+function createPvcCardPdfFromUrls(f,b){const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('jsPDF');const pdf=new JsPDF({orientation:'landscape',unit:'mm',format:[85.6,54]});pdf.addImage(f,'PNG',0,0,85.6,54,undefined,'NONE');pdf.addPage([85.6,54],'landscape');pdf.addImage(b,'PNG',0,0,85.6,54,undefined,'NONE');return pdf;}
 async function buildCR80PdfDoc(){await captureBothCards();return createCR80PdfFromUrls(cachedFrontDataUrl,cachedBackDataUrl);}
 async function openPrintPreview(){try{showToast('🖨️ प्रीव्यू तैयार हो रहा है...');await captureBothCards();$('print-front-img').src=cachedFrontDataUrl;$('print-back-img').src=cachedBackDataUrl;$('direct-print-front-img').src=cachedFrontDataUrl;$('direct-print-back-img').src=cachedBackDataUrl;openModal('print-preview-modal');}catch{showToast('❌ प्रीव्यू त्रुटि।');}}
 function buildPrintDocumentHtml(f,b){return`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"/><title>CR80 प्रिंट</title><style>@page{size:A4 portrait;margin:10mm}body{margin:0;background:#fff;font-family:Arial;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tb{display:flex;justify-content:center;gap:10px;padding:12px;background:#0f172a}.tb button{border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}.sh{display:flex;flex-direction:column;align-items:center;gap:10mm;padding:10mm 0}.cb{display:flex;flex-direction:column;align-items:center;gap:2mm}.cl{font-size:9pt;font-weight:700;color:#475569}.ci{width:85.6mm;height:54mm;object-fit:contain;border:.25mm dashed #94a3b8;border-radius:2mm}@media print{.tb{display:none!important}}</style></head><body><div class="tb"><button style="background:#fbbf24" onclick="window.print()">🖨️ प्रिंट करें</button><button style="background:#334155;color:#fff" onclick="window.close()">✕ बंद करें</button></div><div class="sh"><div class="cb"><div class="cl">FRONT SIDE (85.6 × 54 mm)</div><img src="${f}" class="ci"/></div><div class="cb"><div class="cl">BACK SIDE (85.6 × 54 mm)</div><img src="${b}" class="ci"/></div></div><script>window.onload=()=>setTimeout(()=>{window.focus();window.print();},250);<\/script></body></html>`;}
 function triggerPrintCards(){const go=(f,b)=>{$('direct-print-front-img').src=f;$('direct-print-back-img').src=b;const w=window.open('','_blank','width=840,height=920');if(w?.document){w.document.open();w.document.write(buildPrintDocumentHtml(f,b));w.document.close();w.focus();return;}window.print();};if(cachedFrontDataUrl&&cachedBackDataUrl){go(cachedFrontDataUrl,cachedBackDataUrl);return;}showToast('🖨️ प्रिंट तैयार हो रहा है...');captureBothCards().then(()=>go(cachedFrontDataUrl,cachedBackDataUrl)).catch(()=>showToast('❌ प्रिंट त्रुटि।'));}
-async function downloadCardPNG(side){
-  try{
-    showToast('⬇️ PNG तैयार हो रहा है...');
-    const d=await captureCardClean($(side==='front'?'id-card-front':'id-card-back'));
-    const fn=`CG_ID_${(($('inp-emp-code')?.value)||'ID').replace(/[^a-zA-Z0-9_-]/g,'_')}_${side.toUpperCase()}.png`;
-    try{const url=URL.createObjectURL(dataUrlToBlob(d));triggerAnchorDownload(url,fn,true);}
-    catch{triggerAnchorDownload(d,fn,false);}
-    showToast('✅ PNG डाउनलोड हो गया।');
-  }catch{showToast('❌ PNG त्रुटि।');}
-}
-async function downloadBothPDF(){
-  try{
-    showToast('📄 PDF तैयार हो रहा है...');
-    const pdf=await buildCR80PdfDoc();
-    savePdfReliable(pdf,`CG_ID_Card_${(($('inp-emp-code')?.value)||'ID').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`);
-    showToast('✅ PDF डाउनलोड हो गया!');
-  }catch{showToast('❌ PDF त्रुटि।');}
-}
+async function downloadCardPNG(side){try{showToast('⬇️ PNG तैयार हो रहा है...');const d=await captureCardClean($(side==='front'?'id-card-front':'id-card-back')),fn=`CG_ID_${(($('inp-emp-code')?.value)||'DW').replace(/[^a-zA-Z0-9_-]/g,'_')}_${side.toUpperCase()}.png`;try{triggerAnchorDownload(URL.createObjectURL(dataUrlToBlob(d)),fn,true);}catch{triggerAnchorDownload(d,fn,false);}showToast('✅ PNG डाउनलोड हो गया।');}catch{showToast('❌ PNG त्रुटि।');}}
+async function downloadBothPDF(){try{showToast('📄 A4 PDF तैयार हो रहा है...');const pdf=await buildCR80PdfDoc();savePdfReliable(pdf,`CG_ID_A4_${(($('inp-emp-code')?.value)||'DW').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`);showToast('✅ A4 PDF डाउनलोड हो गया!');}catch{showToast('❌ PDF त्रुटि।');}}
+async function downloadPvcCardPDF(){try{showToast('🪪 सीधा PVC कार्ड PDF (85.6×54mm) तैयार हो रहा है...');await captureBothCards();savePdfReliable(createPvcCardPdfFromUrls(cachedFrontDataUrl,cachedBackDataUrl),`CG_ID_PVC_${(($('inp-emp-code')?.value)||'DW').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`);showToast('✅ PVC PDF डाउनलोड हो गया!');}catch{showToast('❌ PVC PDF त्रुटि।');}}
 function buildWhatsAppLink(m){const c=(m||'').replace(/\D/g,'').slice(-10),n=($('inp-name')?.value||'').trim(),id=($('inp-id-no')?.value||'').trim();return`https://wa.me/91${c}?text=${encodeURIComponent(`नमस्ते ${n} जी,\nआपका शासकीय कर्मचारी परिचय पत्र (छत्तीसगढ़ शासन) स्वीकृत हो गया है।\nपरिचय पत्र क्रमांक: ${id}\nकृपया संलग्न PDF कॉपी सुरक्षित रखें।`)}`;}
 function openWhatsAppSendModal(){$('wa-emp-name').textContent=`${$('inp-name-en').value} (${$('inp-name').value})`;$('wa-emp-id').textContent=$('inp-id-no').value;const mi=$('wa-mobile-input');mi.value=$('inp-mobile').value.trim();const up=()=>{$('wa-direct-chat-link').href=buildWhatsAppLink(mi.value);};mi.oninput=up;up();openModal('whatsapp-send-modal');}
 async function shareOrSavePdf(mob=''){
-  showToast('📄 PDF तैयार हो रहा है...');
-  const pdf=await buildCR80PdfDoc(),fn=`CG_ID_Card_${(($('inp-emp-code')?.value)||'ID').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`,blob=pdf.output('blob'),f=new File([blob],fn,{type:'application/pdf'});
-  if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[f]})){
-    try{await navigator.share({title:'शासकीय कर्मचारी परिचय पत्र PDF',files:[f]});showToast('✅ PDF शेयर हो गया!');return;}
-    catch(err){if(err?.name==='AbortError')return;}
-  }
-  savePdfReliable(pdf,fn);
-  if(mob){showToast(`📥 ${fn} डाउनलोड हो गया — WhatsApp में अटैच कर भेजें।`);window.open(buildWhatsAppLink(mob),'_blank','noopener,noreferrer');}
-  else showToast(`📥 ${fn} डाउनलोड हो गया।`);
+  showToast('📄 PDF तैयार हो रहा है...');const pdf=await buildCR80PdfDoc(),fn=`CG_ID_Card_${(($('inp-emp-code')?.value)||'DW').replace(/[^a-zA-Z0-9_-]/g,'_')}.pdf`,f=new File([pdf.output('blob')],fn,{type:'application/pdf'});
+  if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[f]})){try{await navigator.share({title:'शासकीय कर्मचारी परिचय पत्र PDF',files:[f]});showToast('✅ PDF शेयर हो गया!');return;}catch(err){if(err?.name==='AbortError')return;}}
+  savePdfReliable(pdf,fn);if(mob){showToast(`📥 ${fn} डाउनलोड हो गया — WhatsApp में अटैच कर भेजें।`);window.open(buildWhatsAppLink(mob),'_blank','noopener,noreferrer');}else showToast(`📥 ${fn} डाउनलोड हो गया।`);
 }
 async function downloadPdfAndOpenWhatsApp(){const c=($('wa-mobile-input')?.value||'').replace(/\D/g,'').slice(-10);if(c.length!==10){showToast('⚠️ 10 अंकों का मान्य नंबर दर्ज करें।');return;}try{await shareOrSavePdf(c);}catch{showToast('❌ PDF त्रुटि।');}}
 async function sharePdfNativeMobile(){try{await shareOrSavePdf('');}catch{showToast('❌ PDF त्रुटि।');}}
 
 function initApp(){
-  loadLocalFallbackStorage();buildDesignPalettes();applyHeaderTheme(0);renderAllLogos();updateBackgroundTextWatermark();renderOfficeSeal();updateAuthSignStyle();
+  loadLocalFallbackStorage();buildDesignPalettes();applyHeaderTheme(0);renderAllLogos();updateBackgroundTextWatermark();renderOfficeSeal();updateAuthSignStyle();selectPublicEmpType('regular');applyEditorEmpTypeUI();
   if(savedMasterTemplate)applyMasterCardTemplate(savedMasterTemplate,false);else updateMasterTemplateStatusUI();
   const fy=getCurrentFinancialYear();$('pub-fy-label').textContent=fy;$('inp-id-no').value=getNextIdNumberPreview(fy);
-  $('pub-dob').addEventListener('change',(e)=>{$('pub-dor-hint').textContent=`सेवानिवृत्ति (DOR): ${calculateDORFromDOB(e.target.value)}`;});
-  EDITOR_FIELD_IDS.forEach((id)=>{const el=$(id);if(!el)return;el.addEventListener('input',()=>{if(id==='inp-dob')$('inp-dor').value=calculateDORFromDOB(el.value);syncCardFromEditor();});el.addEventListener('change',syncCardFromEditor);});
+  $('pub-dob').addEventListener('change',updatePublicDorHint);
+  $('pub-doj').addEventListener('change',()=>{if($('pub-emp-type').value==='contract')$('pub-contract-expiry').value=getOneYearExpiryISO($('pub-doj').value);updatePublicDorHint();});
+  $('pub-contract-expiry').addEventListener('change',updatePublicDorHint);
+  EDITOR_FIELD_IDS.forEach((id)=>{const el=$(id);if(!el||id==='inp-emp-type'||id==='inp-contract-expiry')return;el.addEventListener('input',()=>{if(id==='inp-dob'&&($('inp-emp-type').value||'regular')!=='contract')$('inp-dor').value=calculateDORFromDOB(el.value);syncCardFromEditor();});el.addEventListener('change',syncCardFromEditor);});
   bindAutoHindi('pub-name-en','pub-name-hi','pub-auto-hindi-chk');bindAutoHindi('inp-name-en','inp-name','inp-auto-hindi-chk',syncCardFromEditor);
   $('disp-photo').src=DEFAULT_AVATAR_SVG;syncCardFromEditor();
   window.addEventListener('resize',updateResponsiveCardScale);
