@@ -219,6 +219,7 @@ body>*:not(#direct-print-sheet){display:none!important}
         <button type="button" onclick="closeDashboardMenu();exportPortalDataBackup();" class="mi"><span>💾</span><span>डेटा बैकअप (.json)</span></button>
         <label class="mi"><span>📂</span><span>रीस्टोर (.json)</span><input type="file" accept=".json,application/json" onchange="importPortalDataBackup(event);closeDashboardMenu();" class="hidden" /></label>
         <div class="my-1 border-t border-slate-100"></div>
+        <button type="button" onclick="closeDashboardMenu();rebuildAllPublicStatusIndexes(true);" class="mi text-sky-800"><span>🔄</span><span>स्टेटस इंडेक्स सिंक करें (Rebuild)</span></button>
         <button type="button" onclick="closeDashboardMenu();openCloudConfigModal();" class="mi text-emerald-800"><span>☁️</span><span>क्लाउड कनेक्शन व Firestore Rules</span></button>
         <button type="button" onclick="closeDashboardMenu();openAdminCredsModal();" class="mi text-indigo-800"><span>🔑</span><span>Firebase Admin पासवर्ड बदलें</span></button>
         <button type="button" onclick="closeDashboardMenu();logoutAdminToGateway(false);" class="mi text-rose-700"><span>🚪</span><span>लॉगआउट (बाहर जाएँ)</span></button>
@@ -809,13 +810,13 @@ async function connectCloudDatabase(ov=null){
     await new Promise((resolve)=>{const u=onAuthStateChanged(fbAuth,()=>{u();resolve();});});
     try{if(!fbAuth.currentUser){if(source==='sandbox'&&typeof __initial_auth_token!=='undefined'&&__initial_auth_token)await signInWithCustomToken(fbAuth,__initial_auth_token);else await signInAnonymously(fbAuth);}fbUser=fbAuth.currentUser;}catch(e){aw=e?.code||e?.message||'auth-error';}
     unsubSettings=onSnapshot(settingsDoc(),(ds)=>{firestoreConnected=true;reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (प्राइवेसी-लॉक्ड सिंक सक्रिय)`);window.onCloudSettingsUpdated?.(ds.exists()?ds.data():{});},(err)=>{firestoreConnected=false;reportCloudStatus(false,aw?`Auth त्रुटि (${aw})`:`Firestore नियम त्रुटि (${err.code||'permission-denied'})`);});
-    if(fbUser){firestoreConnected=true;reportCloudStatus(true,`प्रोजेक्ट: ${config.projectId} (प्राइवेसी-लॉक्ड सिंक सक्रिय)`);if(isPasswordAdminUser(fbUser))window.onCloudAdminAuthState?.(true,fbUser.email||'');}
+   if(fbUser&&isPasswordAdminUser(fbUser))window.onCloudAdminAuthState?.(true,fbUser.email||'');
     if(ov?.apiKey&&ov?.projectId){try{localStorage.setItem(STORAGE_KEY_SAVED_FB_CONFIG,JSON.stringify(ov));}catch{}}
     return true;
   }catch(err){fbDb=null;fbUser=null;firestoreConnected=false;reportCloudStatus(false,'कनेक्शन विफल: '+(err.message||'Error'));return false;}
 }
 window.CloudBridge={
-  isConnected:()=>Boolean(fbDb&&(firestoreConnected||fbUser)),
+  isConnected:()=>Boolean(fbDb&&firestoreConnected),
   isAdminSignedIn:()=>isPasswordAdminUser(fbAuth?.currentUser||fbUser),
   getAdminEmail:()=>(fbAuth?.currentUser&&!fbAuth.currentUser.isAnonymous)?(fbAuth.currentUser.email||''):'',
   getStatus:()=>({...lastCloudState}),
@@ -851,14 +852,25 @@ window.CloudBridge={
     if(!fbDb||!isPasswordAdminUser(fbAuth?.currentUser||fbUser)||!keyHash)return false;
     await deleteDoc(dupDoc(keyHash)).catch(()=>{});return true;
   },
-  async getPublicStatusByHash(lookupHash){
-    if(!fbDb||(!firestoreConnected&&!fbUser)||!lookupHash)return null;
-    try{const sn=await getDoc(statusDoc(lookupHash));return sn.exists()?sn.data():null;}catch{return null;}
+async getPublicStatusByHash(lookupHash){
+    if(!fbDb||!lookupHash)return{found:false,data:null,error:'cloud-not-ready'};
+    try{
+      if(!fbAuth?.currentUser)await ensureAnonymousPublicAuth();
+      const sn=await getDoc(statusDoc(lookupHash));
+      return{found:sn.exists(),data:sn.exists()?sn.data():null,error:null};
+    }catch(err){
+      return{found:false,data:null,error:err?.code||err?.message||'firestore-error'};
+    }
   },
   async upsertPublicStatusHashes(hashes,payload){
-    if(!fbDb||(!firestoreConnected&&!fbUser)||!Array.isArray(hashes))return false;
-    await Promise.all(hashes.filter(Boolean).map((h)=>setDoc(statusDoc(h),payload,{merge:true}).catch(()=>null)));
-    return true;
+    if(!fbDb||!Array.isArray(hashes))return{ok:false,error:'cloud-not-ready'};
+    try{
+      if(!fbAuth?.currentUser)await ensureAnonymousPublicAuth();
+      await Promise.all(hashes.filter(Boolean).map((h)=>setDoc(statusDoc(h),payload,{merge:true})));
+      return{ok:true,error:null};
+    }catch(err){
+      return{ok:false,error:err?.code||err?.message||'firestore-error'};
+    }
   },
   async deletePublicStatusHashes(hashes){
     if(!fbDb||!isPasswordAdminUser(fbAuth?.currentUser||fbUser)||!Array.isArray(hashes))return false;
@@ -984,7 +996,7 @@ window.onCloudAdminAuthState=function(signedIn,email=''){
   startAdminIdleMonitor();updateMasterTemplateStatusUI();window.CloudBridge?.startAdminSync();
   if(params.get('apply')!=='1')showMainAppShell('dashboard');
 };
-window.onCloudApplicationsUpdated=function(l){if(!isAdminLoggedIn)return;allApplications=Array.isArray(l)?l:[];saveLocalFallbackStorage();updatePendingBadge();if(!$('dashboard-page-view').classList.contains('hidden'))renderAdminInbox();};
+window.onCloudApplicationsUpdated=function(l){if(!isAdminLoggedIn)return;allApplications=Array.isArray(l)?l:[];saveLocalFallbackStorage();updatePendingBadge();if(!$('dashboard-page-view').classList.contains('hidden'))renderAdminInbox();rebuildAllPublicStatusIndexes(false);};
 window.onCloudSettingsUpdated=function(data){
   if(!data||typeof data!=='object')return;
   if(data.fySequenceMap&&typeof data.fySequenceMap==='object')fySequenceMap=data.fySequenceMap;
@@ -1035,28 +1047,58 @@ function toggleCollapsibleBox(bId,btnId,onOpen){
 }
 
 /* --- Public & Admin Privacy Hashing Helpers --- */
-const makeStatusLookupHash=(ident,dob)=>sha256Hex(`PUB_STATUS:${String(ident||'').trim().toUpperCase()}:${String(dob||'').trim()}`);
+function normalizeDobISO(dob){
+  const s=String(dob||'').trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s;
+}
+const makeStatusLookupHash=(ident,dob)=>sha256Hex(`PUB_STATUS:${String(ident||'').trim().toUpperCase()}:${normalizeDobISO(dob)}`);
 const makeDupKeyHash=(app)=>{
   const t=app.empType||'regular';
   if(t==='daily_wages')return sha256Hex(`DUP_DW:${String(app.mobile||'').replace(/\D/g,'').slice(-10)}`);
   return sha256Hex(`DUP_EC:${String(app.empCode||'').trim().toUpperCase()}`);
 };
 function collectAppStatusHashes(app){
-  const dob=String(app.dob||'').trim();if(!dob)return[];
+  const dob=normalizeDobISO(app.dob);if(!dob)return[];
   const ids=[app.refId,app.mobile,app.idNo];
   if((app.empType||'regular')!=='daily_wages'&&app.empCode)ids.push(app.empCode);
   return Array.from(new Set(ids.map((x)=>String(x||'').trim().toUpperCase()).filter(Boolean))).map((id)=>makeStatusLookupHash(id,dob));
 }
 async function syncAppPublicIndex(app){
-  if(!window.CloudBridge?.isConnected())return;
-  const hashes=collectAppStatusHashes(app);if(!hashes.length)return;
-  const safeStatus={refId:app.refId||'',status:app.status||'pending',idNo:app.idNo||'',empType:app.empType||'regular',empCode:app.empType==='daily_wages'?'':(app.empCode||''),nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',dob:app.dob||'',doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobileMasked:maskMobileNumber(app.mobile),rejectionReason:app.rejectionReason||'',updatedAt:new Date().toISOString()};
-  if(app.status==='approved'){safeStatus.appData={...app};}
-  else if(app.status==='rejected'){safeStatus.resubmitData={empType:app.empType||'regular',nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',empCode:app.empCode||'',dob:app.dob||'',doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobile:app.mobile||'',emergency:app.emergency||'',father:app.father||'',posting:app.posting||'',address:app.address||'',photoDataUrl:app.photoDataUrl||'',signDataUrl:app.signDataUrl||''};}
-  await window.CloudBridge.upsertPublicStatusHashes(hashes,safeStatus);
+  if(!window.CloudBridge?.isConnected())return{ok:false,error:'not-connected'};
+  const hashes=collectAppStatusHashes(app);if(!hashes.length)return{ok:false,error:'no-hashes'};
+  const dobIso=normalizeDobISO(app.dob);
+  const safeStatus={refId:app.refId||'',status:app.status||'pending',idNo:app.idNo||'',empType:app.empType||'regular',empCode:app.empType==='daily_wages'?'':(app.empCode||''),nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',dob:dobIso,doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobileMasked:maskMobileNumber(app.mobile),rejectionReason:app.rejectionReason||'',updatedAt:new Date().toISOString()};
+  if(app.status==='approved'){safeStatus.appData={...app,dob:dobIso};}
+  else if(app.status==='rejected'){safeStatus.resubmitData={empType:app.empType||'regular',nameEn:app.nameEn||'',nameHi:app.nameHi||'',designation:app.designation||'',empCode:app.empCode||'',dob:dobIso,doj:app.doj||'',contractExpiry:app.contractExpiry||'',blood:app.blood||'O+',mobile:app.mobile||'',emergency:app.emergency||'',father:app.father||'',posting:app.posting||'',address:app.address||'',photoDataUrl:app.photoDataUrl||'',signDataUrl:app.signDataUrl||''};}
+  const res=await window.CloudBridge.upsertPublicStatusHashes(hashes,safeStatus);
   await window.CloudBridge.setDuplicateKey(makeDupKeyHash(app),{status:app.status||'pending',refId:app.refId||'',updatedAt:new Date().toISOString()}).catch(()=>{});
+  return res;
 }
-
+const syncedPublicIndexCache=new Set();
+async function rebuildAllPublicStatusIndexes(showFeedback=false){
+  if(!isAdminAuthenticated()||!window.CloudBridge?.isConnected()||!Array.isArray(allApplications))return;
+  let updated=0,failed=0,lastErr='';
+  if(showFeedback)showToast('🔄 सभी कर्मचारियों का स्टेटस इंडेक्स सिंक हो रहा है...');
+  for(const app of allApplications){
+    const key=`${app.id}|${app.status}|${app.empCode||''}|${app.dob||''}|${app.idNo||''}|${app.mobile||''}`;
+    if(!showFeedback&&syncedPublicIndexCache.has(key))continue;
+    syncedPublicIndexCache.add(key);
+    try{
+      const hashes=collectAppStatusHashes(app);if(!hashes.length)continue;
+      const checkHash=((app.empType||'regular')!=='daily_wages'&&app.empCode)?makeStatusLookupHash(app.empCode,app.dob):hashes[0];
+      const chk=await window.CloudBridge.getPublicStatusByHash(checkHash);
+      if(chk.error){failed++;lastErr=chk.error;continue;}
+      if(!chk.found||chk.data?.status!==app.status||(chk.data?.idNo||'')!==(app.idNo||'')){
+        const r=await syncAppPublicIndex(app);
+        if(r?.ok)updated++;else{failed++;lastErr=r?.error||'write-failed';}
+      }
+    }catch(e){failed++;lastErr=e?.message||'err';}
+  }
+  if(showFeedback)showToast(failed?`⚠️ ${updated} सिंक हुए, ${failed} असफल (${lastErr})`:`✅ ${updated} कर्मचारियों का स्टेटस इंडेक्स सिंक हो गया!`);
+  else if(updated>0)showToast(`✅ ${updated} पुराने आवेदनों का स्टेटस इंडेक्स सिंक हो गया!`);
+}
 /* --- Master Card Template Engine --- */
 function toggleMasterDesignSection(fo){const b=$('master-design-panel-body'),btn=$('btn-toggle-master-design');if(!b||!btn)return;const o=typeof fo==='boolean'?fo:b.classList.contains('hidden');b.classList.toggle('hidden',!o);btn.textContent=o?'−':'+';}
 function updateMasterTemplateStatusUI(){
@@ -1339,20 +1381,20 @@ function resetPublicApplyForm(){
   $('pub-media-error')?.classList.add('hidden');$('public-resubmit-banner')?.classList.add('hidden');
   selectPublicEmpType('regular');$('public-apply-success-box').classList.add('hidden');$('public-apply-form-wrap').classList.remove('hidden');
 }
-
 async function handlePublicStatusSearch(e){
-  e.preventDefault();const raw=($('track-query-input')?.value||'').trim(),dob=($('track-dob-input')?.value||'').trim(),box=$('track-result-container'),btn=$('btn-track-search');
+  e.preventDefault();const raw=($('track-query-input')?.value||'').trim(),dob=normalizeDobISO($('track-dob-input')?.value||''),box=$('track-result-container'),btn=$('btn-track-search');
   if(!raw||!dob||!box)return;verifiedPublicAppsMap.clear();if(btn){btn.disabled=true;btn.textContent='⏳ सत्यापन...';}
   box.innerHTML=`<div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center text-xs font-bold text-sky-800">🔍 एन्क्रिप्टेड इंडेक्स में सत्यापित हो रहा है...</div>`;
   try{
     let rec=null;
     if(window.CloudBridge?.isConnected()){
-      const lHash=makeStatusLookupHash(raw,dob);
-      rec=await window.CloudBridge.getPublicStatusByHash(lHash);
-      if(!rec){const qd=raw.replace(/\D/g,'').slice(-10);if(qd.length===10&&qd!==raw)rec=await window.CloudBridge.getPublicStatusByHash(makeStatusLookupHash(qd,dob));}
+      const r1=await window.CloudBridge.getPublicStatusByHash(makeStatusLookupHash(raw,dob));
+      if(r1.error){box.innerHTML=`<div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-center text-xs font-extrabold text-amber-900">⚠️ डेटाबेस त्रुटि: ${escapeHtml(r1.error)}</div>`;return;}
+      rec=r1.found?r1.data:null;
+      if(!rec){const qd=raw.replace(/\D/g,'').slice(-10);if(qd.length===10&&qd!==raw){const r2=await window.CloudBridge.getPublicStatusByHash(makeStatusLookupHash(qd,dob));if(r2.found)rec=r2.data;}}
     }else{
       const ql=raw.toLowerCase(),qd=raw.replace(/\D/g,'').slice(-10);
-      const found=allApplications.find((a)=>((a.empCode&&a.empCode.toLowerCase()===ql)||(qd.length===10&&a.mobile===qd)||(a.refId&&a.refId.toLowerCase()===ql)||(a.idNo&&a.idNo.toLowerCase()===ql))&&a.dob===dob);
+      const found=allApplications.find((a)=>((a.empCode&&a.empCode.toLowerCase()===ql)||(qd.length===10&&a.mobile===qd)||(a.refId&&a.refId.toLowerCase()===ql)||(a.idNo&&a.idNo.toLowerCase()===ql))&&normalizeDobISO(a.dob)===dob);
       if(found)rec={...found,appData:found.status==='approved'?found:null,resubmitData:found.status==='rejected'?found:null,mobileMasked:maskMobileNumber(found.mobile)};
     }
     if(!rec){box.innerHTML=`<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-1"><div class="text-xl">🔒</div><div class="text-xs font-extrabold text-rose-800">सत्यापन असफल: विवरण एवं जन्म तिथि मेल नहीं खाया।</div></div>`;return;}
